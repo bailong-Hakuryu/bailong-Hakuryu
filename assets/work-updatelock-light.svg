@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="124" viewBox="0 0 360 124" role="img" aria-labelledby="wt wd">
+  <title id="wt">UpdateLock — Windows 更新守卫</title>
+  <desc id="wd">基于原生 Win32 API 与 NTFS ACL 的更新守卫，安静暂停或恢复微信等软件的自动更新。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .w-title { font-size: 15.5px; font-weight: 700; fill: #1C2E3D; }
+    .w-lang { font-size: 11.5px; font-weight: 500; fill: #6E8599; }
+    .w-body { font-size: 12.2px; font-weight: 400; fill: #3D556A; }
+    .w-meta {
+      font-family: "Cascadia Code", "SFMono-Regular", Consolas, sans-serif;
+      font-size: 10.5px;
+      fill: #6E8599;
+    }
+  </style>
+
+  <rect x="0.6" y="0.6" width="358.8" height="122.8" rx="12" fill="#FAFDFE" stroke="#DCE8EE" stroke-width="1.1"/>
+
+  <!-- Subtle minimal 14px line mark + Title + Language -->
+  <g transform="translate(22, 20)" stroke="#4F6D8E" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 1 L12.2 3.1 V7.2 C12.2 10.4 10 12.8 7 14 C4 12.8 1.8 10.4 1.8 7.2 V3.1 Z"/><path d="M5.2 7.5 L6.5 8.8 L9.1 6.1"/>
+  </g>
+  <text x="44" y="32" class="w-title">UpdateLock</text>
+  <circle cx="304" cy="27.5" r="3.2" fill="#4F6D8E"/>
+  <text x="338" y="31.5" class="w-lang" text-anchor="end">C++</text>
+
+  <!-- Two airy description lines -->
+  <text x="22" y="60" class="w-body">基于原生 Win32 API 与 NTFS ACL 的更新守卫，</text>
+  <text x="22" y="80" class="w-body">安静暂停或恢复微信等软件的自动更新。</text>
+
+  <!-- Quiet bottom metadata (no pill borders) -->
+  <text x="22" y="105" class="w-meta">Win32 API  ·  NTFS ACL  ·  PowerShell</text>
+</svg>

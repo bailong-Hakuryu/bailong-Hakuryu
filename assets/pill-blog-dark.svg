@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="136" height="32" viewBox="0 0 136 32" role="img" aria-label="Blog · 白龙.cn">
-  <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #EAF2F8; }
-  </style>
-  <rect x="0.8" y="0.8" width="134.4" height="30.4" rx="15.2" fill="#142030" stroke="#263B52" stroke-width="1.15"/>
-  <g transform="translate(13, 9)" fill="#72B8C4" stroke="#72B8C4"><circle cx="7" cy="7" r="5.5" fill="none" stroke-width="1.4"/><ellipse cx="7" cy="7" rx="2.6" ry="5.5" fill="none" stroke-width="1.2"/><line x1="1.8" y1="7" x2="12.2" y2="7" stroke-width="1.2"/></g>
-  <text x="34" y="20.2">Blog · 白龙.cn</text>
-</svg>

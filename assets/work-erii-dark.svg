@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="124" viewBox="0 0 360 124" role="img" aria-labelledby="wt wd">
+  <title id="wt">E.R.I.I — 双轨长期记忆引擎</title>
+  <desc id="wd">双轨长期记忆引擎，覆盖经验回想与印象整合，让 LLM Agent 在后续任务中复用过去的经验。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .w-title { font-size: 15.5px; font-weight: 700; fill: #E8F1F7; }
+    .w-lang { font-size: 11.5px; font-weight: 500; fill: #7C93A8; }
+    .w-body { font-size: 12.2px; font-weight: 400; fill: #B4C6D6; }
+    .w-meta {
+      font-family: "Cascadia Code", "SFMono-Regular", Consolas, sans-serif;
+      font-size: 10.5px;
+      fill: #7C93A8;
+    }
+  </style>
+
+  <rect x="0.6" y="0.6" width="358.8" height="122.8" rx="12" fill="#111822" stroke="#212F40" stroke-width="1.1"/>
+
+  <!-- Subtle minimal 14px line mark + Title + Language -->
+  <g transform="translate(22, 20)" stroke="#67B7C9" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="3" cy="3.5" r="1.8"/><circle cx="11.5" cy="3" r="1.6"/><circle cx="7" cy="11.5" r="2"/><path d="M4.8 3.4 L9.9 3.1 M4 5.2 L6.1 9.6 M10.6 4.6 L8.1 9.7"/>
+  </g>
+  <text x="44" y="32" class="w-title">E.R.I.I</text>
+  <circle cx="292" cy="27.5" r="3.2" fill="#67B7C9"/>
+  <text x="338" y="31.5" class="w-lang" text-anchor="end">Python</text>
+
+  <!-- Two airy description lines -->
+  <text x="22" y="60" class="w-body">双轨长期记忆引擎，覆盖经验回想与印象整合，</text>
+  <text x="22" y="80" class="w-body">让 LLM Agent 在后续任务中复用过去的经验。</text>
+
+  <!-- Quiet bottom metadata (no pill borders) -->
+  <text x="22" y="105" class="w-meta">Agent Memory  ·  RAG  ·  Zero-Dependency</text>
+</svg>
