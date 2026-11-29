@@ -40,8 +40,9 @@
 ### 正在做的事
 
 <p align="center">
-  <a href="https://github.com/bailong-Hakuryu/E.R.I.I"><img src="./assets/work-erii-light.svg#gh-light-mode-only" width="360" alt="E.R.I.I — 双轨长期记忆引擎"/><img src="./assets/work-erii-dark.svg#gh-dark-mode-only" width="360" alt="E.R.I.I — 双轨长期记忆引擎"/></a>
-  <a href="https://github.com/bailong-Hakuryu/UpdateLock"><img src="./assets/work-updatelock-light.svg#gh-light-mode-only" width="360" alt="UpdateLock — Windows 更新守卫"/><img src="./assets/work-updatelock-dark.svg#gh-dark-mode-only" width="360" alt="UpdateLock — Windows 更新守卫"/></a>
+  <a href="https://github.com/bailong-Hakuryu/E.R.I.I"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-erii-dark.svg"><img src="./assets/work-erii-light.svg" width="360" alt="E.R.I.I — 双轨长期记忆引擎"></picture></a>
+  &nbsp;
+  <a href="https://github.com/bailong-Hakuryu/UpdateLock"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-updatelock-dark.svg"><img src="./assets/work-updatelock-light.svg" width="360" alt="UpdateLock — Windows 更新守卫"></picture></a>
 </p>
 
 - **[Engineering Control Plane](https://github.com/bailong-Hakuryu/dsh-engineering-control-plane)** & **[Security Assurance](https://github.com/bailong-Hakuryu/dsh-security-assurance)** — DeepSeek Harness 任务编排（`/mission`）与仓库安全评估（`/security`）双插件 · `TypeScript`
@@ -94,8 +95,9 @@
 <br/><br/>
 
 <p align="center">
-  <a href="https://github.com/bailong-Hakuryu?tab=repositories"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-overview-light.svg#gh-light-mode-only" width="360" alt="工程概览"/><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-overview-dark.svg#gh-dark-mode-only" width="360" alt="工程概览"/></a>
-  <a href="https://github.com/bailong-Hakuryu?tab=repositories"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-stack-light.svg#gh-light-mode-only" width="360" alt="原创代码构成"/><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-stack-dark.svg#gh-dark-mode-only" width="360" alt="原创代码构成"/></a>
+  <a href="https://github.com/bailong-Hakuryu?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-overview-dark.svg"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-overview-light.svg" width="360" alt="工程概览"></picture></a>
+  &nbsp;
+  <a href="https://github.com/bailong-Hakuryu?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-stack-dark.svg"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-stack-light.svg" width="360" alt="原创代码构成"></picture></a>
 </p>
 
 <br/>
