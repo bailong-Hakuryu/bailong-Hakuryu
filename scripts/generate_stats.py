@@ -22,6 +22,28 @@ import urllib.request
 EXCLUDED_LANGS = {"HTML", "Standard ML"}
 MAX_DISPLAY_LANGS = 6
 
+FONT_CACHE_PATH = Path(__file__).resolve().parent / "font_subsets.json"
+FONT_CACHE: dict[str, dict[str, str]] = (
+    json.loads(FONT_CACHE_PATH.read_text(encoding="utf-8"))
+    if FONT_CACHE_PATH.exists()
+    else {}
+)
+
+
+def font_face_css(*keys: str) -> str:
+    """Emit inline base64 WOFF2 @font-face rules from the pre-subsetted offline font cache."""
+    rules = []
+    for k in keys:
+        entry = FONT_CACHE.get(k)
+        if not entry:
+            continue
+        rules.append(
+            f'    @font-face {{ font-family: "{entry["css_name"]}"; font-style: normal; '
+            f'font-weight: {entry["weight"]}; '
+            f'src: url("data:font/woff2;base64,{entry["woff2_b64"]}") format("woff2"); }}'
+        )
+    return "\n".join(rules)
+
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
         "surface": "#FFFFFF",
@@ -269,17 +291,18 @@ def render_overview_svg(m: dict[str, Any], theme_key: str) -> str:
             f'  <text x="{x}" y="{y + 31}" class="sub">{escape(sub)}</text>'
         )
 
+    ff = font_face_css("stats_ov_hd", "stats_num", "stats_mono", "stats_ov_cn")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190" role="img" aria-label="工程概览">
   <defs>
     <clipPath id="ov-clip"><rect x="1" y="1" width="353" height="182" rx="16"/></clipPath>
   </defs>
   <style>
-    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
-    .hd {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; fill: {t["cyan"]}; }}
-    .meta {{ font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 10.5px; fill: {t["muted"]}; }}
-    .num {{ font-size: 20px; font-weight: 800; fill: {t["numeral"]}; }}
-    .lbl {{ font-size: 11.5px; font-weight: 600; fill: {t["title"]}; }}
-    .sub {{ font-size: 10.5px; fill: {t["muted"]}; }}
+{ff}
+    .hd {{ font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: {t["cyan"]}; }}
+    .meta {{ font-family: "AtMono", "JetBrains Mono", Consolas, monospace; font-size: 10.2px; font-weight: 500; fill: {t["muted"]}; }}
+    .num {{ font-family: "AtOutfit", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.3px; fill: {t["numeral"]}; }}
+    .lbl {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 11.8px; font-weight: 400; fill: {t["title"]}; }}
+    .sub {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 10.6px; font-weight: 400; fill: {t["muted"]}; }}
   </style>
 
   <rect x="5" y="6" width="353" height="182" rx="16" fill="{t["shadow"]}"/>
@@ -329,18 +352,19 @@ def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
             f'  <text x="334" y="{y:.1f}" class="lpct" text-anchor="end">{item["pct"]:.1f}%</text>'
         )
 
+    ff = font_face_css("stats_st_en", "stats_mono", "stats_st_cn")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190" role="img" aria-label="原创代码构成">
   <defs>
     <clipPath id="st-clip"><rect x="1" y="1" width="353" height="182" rx="16"/></clipPath>
     <clipPath id="st-bar"><rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3.2"/></clipPath>
   </defs>
   <style>
-    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
-    .hd {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; fill: {t["cyan"]}; }}
-    .meta {{ font-size: 10.5px; fill: {t["muted"]}; }}
-    .lname {{ font-size: 11.5px; font-weight: 600; fill: {t["body"]}; }}
-    .lmeta {{ font-size: 10.5px; fill: {t["muted"]}; }}
-    .lpct {{ font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 11.2px; font-weight: 600; fill: {t["title"]}; }}
+{ff}
+    .hd {{ font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: {t["cyan"]}; }}
+    .meta {{ font-family: "AtMarker", "PingFang SC", sans-serif; font-size: 10.6px; font-weight: 400; fill: {t["muted"]}; }}
+    .lname {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11.8px; font-weight: 700; fill: {t["body"]}; }}
+    .lmeta {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.4px; font-weight: 700; fill: {t["muted"]}; }}
+    .lpct {{ font-family: "AtMono", "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 500; fill: {t["title"]}; }}
   </style>
 
   <rect x="5" y="6" width="353" height="182" rx="16" fill="{t["shadow"]}"/>

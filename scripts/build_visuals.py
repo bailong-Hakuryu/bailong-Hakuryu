@@ -14,11 +14,33 @@ from __future__ import annotations
 
 import base64
 from html import escape
+import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, features
 
 ASSETS_DIR = Path("assets")
+FONT_CACHE_PATH = Path(__file__).resolve().parent / "font_subsets.json"
+FONT_CACHE: dict[str, dict[str, str]] = (
+    json.loads(FONT_CACHE_PATH.read_text(encoding="utf-8"))
+    if FONT_CACHE_PATH.exists()
+    else {}
+)
+
+
+def font_face_css(*keys: str) -> str:
+    """Emit inline base64 WOFF2 @font-face rules for zero-network GitHub SVG rendering."""
+    rules = []
+    for k in keys:
+        entry = FONT_CACHE.get(k)
+        if not entry:
+            continue
+        rules.append(
+            f'    @font-face {{ font-family: "{entry["css_name"]}"; font-style: normal; '
+            f'font-weight: {entry["weight"]}; '
+            f'src: url("data:font/woff2;base64,{entry["woff2_b64"]}") format("woff2"); }}'
+        )
+    return "\n".join(rules)
 
 WHISPERS = [
     "Building memory for agents",
@@ -167,58 +189,77 @@ def three_eyed_cat_svg(x: float, y: float, scale: float, t: dict, animate: bool 
 
 
 def build_masthead_svg(theme_key: str) -> str:
-    """Balanced amashiro-style masthead: offset-shadow '白龙', sky bubbles left, 3-eyed cat right."""
+    """Balanced amashiro-style masthead: Quicksand eyebrow, ZCOOL KuaiLe '白龙', 3-eyed cat, ZCOOL XiaoWei tagline."""
     t = THEMES[theme_key]
-    cat = three_eyed_cat_svg(258, 48, 0.70, t, animate=True)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="320" height="86" viewBox="0 0 320 86" role="img" aria-label="白龙 Bailong Hakuryu">
+    cat = three_eyed_cat_svg(280, 48, 0.72, t, animate=True)
+    ff = font_face_css("masthead_en", "masthead_cn_display", "masthead_cn_tag")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="114" viewBox="0 0 360 114" role="img" aria-label="白龙 Bailong Hakuryu — 让 Agent 记得走过的路，也让工具安静地解决问题。">
   <style>
+{ff}
     .eyebrow {{
-      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 3.2px;
+      font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
       fill: {t["cyan"]};
     }}
     .name-shadow {{
-      font-family: "M PLUS 1p", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      font-size: 36px;
-      font-weight: 800;
+      font-family: "AtKuaiLe", "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 42px;
+      font-weight: 400;
       letter-spacing: 8px;
       fill: {t["ink_shadow"]};
       text-anchor: middle;
     }}
     .name {{
-      font-family: "M PLUS 1p", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      font-size: 36px;
-      font-weight: 800;
+      font-family: "AtKuaiLe", "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 42px;
+      font-weight: 400;
       letter-spacing: 8px;
       fill: {t["ink"]};
       text-anchor: middle;
     }}
+    .tagline {{
+      font-family: "AtXiaoWei", "ZCOOL XiaoWei", "PingFang SC", "Microsoft YaHei", serif;
+      font-size: 13.0px;
+      font-weight: 400;
+      letter-spacing: 0.35px;
+      fill: {t["body"]};
+      text-anchor: middle;
+    }}
+    .tag-en {{
+      font-family: "AtQuick", "Quicksand", sans-serif;
+      font-size: 12.6px;
+      font-weight: 700;
+      fill: {t["cyan_deep"]};
+    }}
   </style>
 
-  <!-- Wide-tracked sky-cyan subtitle -->
-  <text x="148" y="18" class="eyebrow" text-anchor="end">Bailong</text>
-  <g transform="translate(160, 14)" fill="{t["cyan"]}">
+  <!-- Wide-tracked rounded sky-cyan subtitle -->
+  <text x="167" y="18" class="eyebrow" text-anchor="end">Bailong</text>
+  <g transform="translate(180, 14)" fill="{t["cyan"]}">
     <path d="{SPARKLE}">
       <animate attributeName="opacity" values="0.5;1;0.5" dur="3.2s" repeatCount="indefinite"/>
     </path>
   </g>
-  <text x="172" y="18" class="eyebrow" text-anchor="start">Hakuryu</text>
+  <text x="193" y="18" class="eyebrow" text-anchor="start">Hakuryu</text>
 
   <!-- Left balancing sunlit sky-bubbles & sparkle -->
-  <circle cx="62" cy="52" r="5.5" fill="{t["cyan_soft"]}" stroke="{t["cyan"]}" stroke-width="1" opacity="0.85"/>
-  <circle cx="49" cy="40" r="2.8" fill="{t["blush"]}" opacity="0.65"/>
-  <g transform="translate(76, 36) scale(0.75)" fill="{t["cyan"]}" opacity="0.8">
+  <circle cx="80" cy="52" r="5.5" fill="{t["cyan_soft"]}" stroke="{t["cyan"]}" stroke-width="1" opacity="0.85"/>
+  <circle cx="67" cy="40" r="2.8" fill="{t["blush"]}" opacity="0.72"/>
+  <g transform="translate(95, 36) scale(0.75)" fill="{t["cyan"]}" opacity="0.82">
     <path d="{SPARKLE}"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.8s" repeatCount="indefinite"/></path>
   </g>
 
-  <!-- Chunky friendly display name with subtle tactile cyan offset shadow -->
-  <text x="166" y="68" class="name-shadow">白龙</text>
-  <text x="164" y="65.5" class="name">白龙</text>
+  <!-- Hand-crafted rounded display name with subtle tactile cyan offset shadow -->
+  <text x="186" y="70.5" class="name-shadow">白龙</text>
+  <text x="184" y="68" class="name">白龙</text>
 
   <!-- Right floating cute 3-eyed black cat -->
 {cat}
+
+  <!-- Editorial poetic tagline folded cleanly into hero -->
+  <text x="180" y="102" class="tagline">让 <tspan class="tag-en">Agent</tspan> 记得走过的路，也让工具安静地解决问题。</text>
 </svg>
 '''
 
@@ -226,10 +267,11 @@ def build_masthead_svg(theme_key: str) -> str:
 def build_whisper_svg(theme_key: str) -> str:
     """True character-by-character stepped SMIL typewriter + fast backspace + blinking sky-cyan cursor.
 
-    Each character is placed in an exact fixed-pitch cell via <tspan x="..."> with text-anchor="middle",
-    so the mask boundary and blinking cursor align cleanly between glyphs across Windows, macOS, iOS, and Android.
+    Uses embedded JetBrains Mono (English) and ZCOOL XiaoWei (CJK) with per-cell <tspan x="..."> centering,
+    ensuring zero glyph clipping and consistent custom typography across Windows, macOS, iOS, and Android.
     """
     t = THEMES[theme_key]
+    ff = font_face_css("whisper_mono", "whisper_cn")
     font_size = 13.0
     slot = 4.4
     total = slot * len(WHISPERS)
@@ -237,7 +279,7 @@ def build_whisper_svg(theme_key: str) -> str:
 
     def char_width(ch: str) -> float:
         if ord(ch) > 0x2E80:
-            return 13.8
+            return 14.4
         return 7.9
 
     def kt(sec: float) -> str:
@@ -247,6 +289,9 @@ def build_whisper_svg(theme_key: str) -> str:
     groups_xml = []
 
     for idx, text in enumerate(WHISPERS):
+        is_cn = any(ord(ch) > 0x2E80 for ch in text)
+        line_cls = "line-cn" if is_cn else "line"
+
         # Cumulative cell boundaries after each character
         cum = [0.0]
         for ch in text:
@@ -336,7 +381,7 @@ def build_whisper_svg(theme_key: str) -> str:
             f'  <g class="t-grp t-grp-{idx}" opacity="{init_op}">\n'
             f'    <animate attributeName="opacity" dur="{total:.1f}s" calcMode="discrete" repeatCount="indefinite"\n'
             f'             values="{vis_vals}" keyTimes="{vis_times}"/>\n'
-            f'    <text y="19" class="line" mask="url(#tm{idx})">{tspans_str}</text>\n'
+            f'    <text y="19" class="{line_cls}" mask="url(#tm{idx})">{tspans_str}</text>\n'
             f'    <rect class="cursor" x="{start_x:.2f}" y="6.5" width="2" height="15.5" rx="1">\n'
             f'      <animateTransform attributeName="transform" type="translate" dur="{total:.1f}s" calcMode="discrete" repeatCount="indefinite"\n'
             f'                        values="{c_str}" keyTimes="{kt_str}"/>\n'
@@ -350,10 +395,18 @@ def build_whisper_svg(theme_key: str) -> str:
 {chr(10).join(masks_xml)}
   </defs>
   <style>
+{ff}
     .line {{
-      font-family: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+      font-family: "AtMono", "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
       font-size: {font_size:.1f}px;
       font-weight: 500;
+      fill: {t["whisper"]};
+      text-anchor: middle;
+    }}
+    .line-cn {{
+      font-family: "AtXiaoWei", "ZCOOL XiaoWei", "PingFang SC", "Microsoft YaHei", serif;
+      font-size: 13.8px;
+      font-weight: 400;
       fill: {t["whisper"]};
       text-anchor: middle;
     }}
@@ -371,14 +424,17 @@ def build_whisper_svg(theme_key: str) -> str:
 
 
 def build_sns_btn_svg(theme_key: str, short_label: str, aria_label: str, icon_svg: str) -> str:
-    """amashiro.com offset-shadow sky-cyan rounded square + crisp mobile-friendly micro-label (56x60)."""
+    """amashiro.com offset-shadow sky-cyan rounded square + crisp Quicksand micro-label (56x60)."""
     t = THEMES[theme_key]
+    ff = font_face_css("sns_en")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="56" height="60" viewBox="0 0 56 60" role="img" aria-label="{escape(aria_label)}">
   <style>
+{ff}
     .lbl {{
-      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
-      font-size: 10px;
-      font-weight: 600;
+      font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 10.6px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
       fill: {t["muted"]};
       text-anchor: middle;
     }}
@@ -392,9 +448,10 @@ def build_sns_btn_svg(theme_key: str, short_label: str, aria_label: str, icon_sv
 
 
 def build_section_rule_svg(theme_key: str, en_label: str, cn_label: str) -> str:
-    """Centered 340px amashiro-style cyan winged sparkle title — dead-centered on desktop & 1:1 on mobile."""
+    """Centered 340px amashiro-style cyan winged sparkle title — Quicksand + ZCOOL XiaoWei."""
     t = THEMES[theme_key]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="340" height="32" viewBox="0 0 340 32" role="img" aria-label="{escape(en_label)} {escape(cn_label)}">
+    ff = font_face_css("sec_en", "sec_cn")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="340" height="36" viewBox="0 0 340 36" role="img" aria-label="{escape(en_label)} {escape(cn_label)}">
   <defs>
     <linearGradient id="wl" x1="12" y1="0" x2="108" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0"/>
@@ -406,35 +463,38 @@ def build_section_rule_svg(theme_key: str, en_label: str, cn_label: str) -> str:
     </linearGradient>
   </defs>
   <style>
+{ff}
     .en {{
-      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 11.5px;
+      font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 2.6px;
       fill: {t["cyan"]};
       text-anchor: middle;
     }}
     .cn {{
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 11px;
-      font-weight: 500;
+      font-family: "AtXiaoWei", "ZCOOL XiaoWei", "PingFang SC", "Microsoft YaHei", serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
       fill: {t["muted"]};
       text-anchor: middle;
     }}
   </style>
-  <line x1="12" y1="12" x2="104" y2="12" stroke="url(#wl)" stroke-width="1.2" stroke-linecap="round"/>
-  <g transform="translate(112, 12) scale(0.75)" fill="{t["cyan"]}"><path d="{SPARKLE}"/></g>
-  <text x="170" y="15.5" class="en">{escape(en_label)}</text>
-  <g transform="translate(228, 12) scale(0.75)" fill="{t["cyan"]}"><path d="{SPARKLE}"/></g>
-  <line x1="236" y1="12" x2="328" y2="12" stroke="url(#wr)" stroke-width="1.2" stroke-linecap="round"/>
-  <text x="170" y="29.5" class="cn">{escape(cn_label)}</text>
+  <line x1="12" y1="12" x2="100" y2="12" stroke="url(#wl)" stroke-width="1.2" stroke-linecap="round"/>
+  <g transform="translate(108, 12) scale(0.75)" fill="{t["cyan"]}"><path d="{SPARKLE}"/></g>
+  <text x="170" y="16" class="en">{escape(en_label)}</text>
+  <g transform="translate(232, 12) scale(0.75)" fill="{t["cyan"]}"><path d="{SPARKLE}"/></g>
+  <line x1="240" y1="12" x2="328" y2="12" stroke="url(#wr)" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="170" y="32" class="cn">{escape(cn_label)}</text>
 </svg>
 '''
 
 
 def build_profile_dossier_svg(theme_key: str) -> str:
-    """Left 360x240 amashiro STATUS + two-tone LIKES circular medallion card with paper-cut sky shadow."""
+    """Left 360x240 amashiro STATUS + two-tone LIKES circular medallion card with Quicksand & LXGW Marker Gothic."""
     t = THEMES[theme_key]
+    ff = font_face_css("dossier_en", "dossier_cn")
     medallions = [
         (
             70,
@@ -475,11 +535,13 @@ def build_profile_dossier_svg(theme_key: str) -> str:
     <clipPath id="pd-clip"><rect x="1" y="1" width="353" height="232" rx="16"/></clipPath>
   </defs>
   <style>
-    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
-    .sec {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; fill: {t["cyan"]}; }}
-    .key {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.6px; font-weight: 700; letter-spacing: 0.7px; fill: {t["cyan"]}; }}
-    .val {{ font-size: 11.8px; font-weight: 600; fill: {t["ink"]}; }}
-    .med-lbl {{ font-size: 11px; font-weight: 600; fill: {t["body"]}; }}
+{ff}
+    text {{ font-family: "AtQuick", "AtMarker", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }}
+    .sec {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; fill: {t["cyan"]}; }}
+    .key {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.6px; font-weight: 700; letter-spacing: 0.9px; fill: {t["cyan"]}; }}
+    .val {{ font-family: "AtQuick", "AtMarker", sans-serif; font-size: 11.8px; font-weight: 700; fill: {t["ink"]}; }}
+    .val-cn {{ font-family: "AtMarker", "LXGW Marker Gothic", sans-serif; font-size: 12px; font-weight: 400; fill: {t["ink"]}; }}
+    .med-lbl {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11.2px; font-weight: 700; fill: {t["body"]}; }}
   </style>
 
   <!-- Tactile paper-cut sky offset shadow -->
@@ -495,11 +557,11 @@ def build_profile_dossier_svg(theme_key: str) -> str:
   </g>
 
   <text x="26" y="58" class="key">ROLE</text>
-  <text x="92" y="58" class="val">Agent &amp; Windows 开发者</text>
+  <text x="90" y="58" class="val">Agent &amp; Windows <tspan class="val-cn">开发者</tspan></text>
   <text x="26" y="79" class="key">FOCUS</text>
-  <text x="92" y="79" class="val">Agent Memory · RAG · Eval</text>
+  <text x="90" y="79" class="val">Agent Memory · RAG · Eval</text>
   <text x="26" y="100" class="key">STACK</text>
-  <text x="92" y="100" class="val">Python · TS · C++ · PowerShell</text>
+  <text x="90" y="100" class="val">Python · TS · C++ · PowerShell</text>
 
   <!-- LIKES section -->
   <text x="26" y="129" class="sec">LIKES</text>
@@ -514,8 +576,9 @@ def build_profile_dossier_svg(theme_key: str) -> str:
 
 
 def build_profile_nacho_svg(theme_key: str, sticker_uri: str) -> str:
-    """Right 360x240 companion card with Nachoneko-directed speech balloon & sunlit sky wash."""
+    """Right 360x240 companion card with ZCOOL XiaoWei speech note, JetBrains Mono motto, and Caveat autograph."""
     t = THEMES[theme_key]
+    ff = font_face_css("nacho_en", "nacho_cn", "nacho_mono", "nacho_sign")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" role="img" aria-label="关于白龙与 Nachoneko">
   <defs>
     <clipPath id="pn-clip"><rect x="1" y="1" width="353" height="232" rx="16"/></clipPath>
@@ -525,11 +588,12 @@ def build_profile_nacho_svg(theme_key: str, sticker_uri: str) -> str:
     </radialGradient>
   </defs>
   <style>
-    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
-    .tag {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; fill: {t["cyan"]}; }}
-    .quote {{ font-size: 11.9px; font-weight: 500; fill: {t["body"]}; }}
-    .quote-b {{ font-size: 12.4px; font-weight: 700; fill: {t["ink"]}; }}
-    .credit {{ font-size: 10px; fill: {t["muted"]}; }}
+{ff}
+    .tag {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; fill: {t["cyan"]}; }}
+    .quote-b {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 14px; font-weight: 400; letter-spacing: 0.4px; fill: {t["ink"]}; stroke: {t["ink"]}; stroke-width: 0.35; paint-order: stroke; }}
+    .quote {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 12.6px; font-weight: 400; letter-spacing: 0.2px; fill: {t["body"]}; }}
+    .motto {{ font-family: "AtMono", "JetBrains Mono", monospace; font-size: 7.9px; font-weight: 500; fill: {t["muted"]}; }}
+    .autograph {{ font-family: "AtCaveat", "Caveat", cursive; font-size: 12.6px; font-weight: 600; fill: {t["muted"]}; }}
   </style>
 
   <!-- Tactile paper-cut sky offset shadow -->
@@ -558,11 +622,11 @@ def build_profile_nacho_svg(theme_key: str, sticker_uri: str) -> str:
   <path d="M30,24 H192 Q204,24 204,36 V96 L214,104 L204,112 V160 Q204,172 192,172 H30 Q18,172 18,160 V36 Q18,24 30,24 Z"
         fill="{t["bubble_bg"]}" stroke="{t["bubble_border"]}" stroke-width="1.2"/>
   <text x="32" y="45" class="tag">ABOUT ME</text>
-  <text x="32" y="69" class="quote-b">你好，我是白龙</text>
-  <text x="32" y="92" class="quote">比起堆叠功能，更在意系统</text>
-  <text x="32" y="111" class="quote">能否真正复用过去的经验，</text>
-  <text x="32" y="130" class="quote">也偏爱原生、克制、随时可</text>
-  <text x="32" y="149" class="quote">回退的工具与清亮猫系世界。</text>
+  <text x="32" y="70" class="quote-b">你好，我是白龙</text>
+  <text x="32" y="93" class="quote">比起堆叠功能，更在意系统</text>
+  <text x="32" y="112" class="quote">能否真正复用过去的经验，</text>
+  <text x="32" y="131" class="quote">也偏爱原生、克制、随时可</text>
+  <text x="32" y="150" class="quote">回退的工具与清亮猫系世界。</text>
 
   <!-- Smiling Nachoneko sticker with gentle fuwafuwa float -->
   <g>
@@ -571,16 +635,19 @@ def build_profile_nacho_svg(theme_key: str, sticker_uri: str) -> str:
     <image href="{sticker_uri}" x="216" y="40" width="128" height="156" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <!-- Bottom philosophy & inspiration -->
-  <text x="20" y="214" class="credit">Context first · Evidence driven · Reversible</text>
-  <text x="338" y="214" class="credit" text-anchor="end">Insp. Nachoneko ♡</text>
+  <!-- Bottom engineering motto & handwritten artist signature -->
+  <text x="18" y="214" class="motto">Context first · Evidence driven · Reversible</text>
+  <text x="331" y="215" class="autograph" text-anchor="end">Insp. Nachoneko</text>
+  <path d="M338.5,210.5 C338.5,209.1 336.7,208.6 336.1,209.8 C335.5,208.6 333.7,209.1 333.7,210.5 C333.7,212.1 336.1,213.7 336.1,213.7 C336.1,213.7 338.5,212.1 338.5,210.5 Z"
+        fill="{t["blush"]}" opacity="0.9"/>
 </svg>
 '''
 
 
 def build_flagship_work_svg(theme_key: str, cfg: dict) -> str:
-    """Tier-1 Flagship work card (360x142): paper-cut sky shadow, sunlit cloud corner, circular medallion."""
+    """Tier-1 Flagship work card (360x142): Outfit title, Quicksand pill, LXGW Marker Gothic body, JetBrains Mono meta."""
     t = THEMES[theme_key]
+    ff = font_face_css("works_title", "works_pill", "works_mono", f"work_{cfg['slug']}_cn")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="142" viewBox="0 0 360 142" role="img" aria-labelledby="wt wd">
   <title id="wt">{escape(cfg["title"])} — {escape(cfg["subtitle"])}</title>
   <desc id="wd">{escape(cfg["line1"] + cfg["line2"])}</desc>
@@ -588,12 +655,12 @@ def build_flagship_work_svg(theme_key: str, cfg: dict) -> str:
     <clipPath id="wk-clip"><rect x="1" y="1" width="353" height="134" rx="16"/></clipPath>
   </defs>
   <style>
-    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
-    .w-title {{ font-size: 15.5px; font-weight: 800; fill: {t["ink"]}; }}
-    .w-sub {{ font-size: 10.6px; font-weight: 500; fill: {t["muted"]}; }}
-    .w-body {{ font-size: 12px; font-weight: 400; fill: {t["body"]}; }}
-    .w-pill {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; fill: {t["cyan_deep"]}; }}
-    .w-meta {{ font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 10.3px; fill: {t["muted"]}; }}
+{ff}
+    .w-title {{ font-family: "AtOutfit", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16.5px; font-weight: 700; letter-spacing: -0.2px; fill: {t["ink"]}; }}
+    .w-sub {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 10.8px; font-weight: 400; fill: {t["muted"]}; }}
+    .w-body {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 12px; font-weight: 400; fill: {t["body"]}; }}
+    .w-pill {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.4px; font-weight: 700; fill: {t["cyan_deep"]}; }}
+    .w-meta {{ font-family: "AtMono", "JetBrains Mono", Consolas, monospace; font-size: 10px; font-weight: 500; fill: {t["muted"]}; }}
   </style>
 
   <rect x="5" y="6" width="353" height="134" rx="16" fill="{t["card_shadow"]}"/>
@@ -626,17 +693,18 @@ def build_flagship_work_svg(theme_key: str, cfg: dict) -> str:
 
 
 def build_companion_work_svg(theme_key: str, cfg: dict) -> str:
-    """Tier-2 Sleek companion work card (360x120): quieter surface, clear visual hierarchy below flagship row."""
+    """Tier-2 Sleek companion work card (360x120): Outfit title, Quicksand pill, LXGW Marker Gothic body."""
     t = THEMES[theme_key]
+    ff = font_face_css("works_title", "works_pill", f"work_{cfg['slug']}_cn")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" role="img" aria-labelledby="ct cd">
   <title id="ct">{escape(cfg["title"])} — {escape(cfg["subtitle"])}</title>
   <desc id="cd">{escape(cfg["line1"] + cfg["line2"])}</desc>
   <style>
-    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
-    .w-title {{ font-size: 14.5px; font-weight: 700; fill: {t["ink"]}; }}
-    .w-sub {{ font-size: 10.4px; font-weight: 500; fill: {t["muted"]}; }}
-    .w-body {{ font-size: 11.8px; font-weight: 400; fill: {t["body"]}; }}
-    .w-lang {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; fill: {t["cyan_deep"]}; }}
+{ff}
+    .w-title {{ font-family: "AtOutfit", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.2px; fill: {t["ink"]}; }}
+    .w-sub {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 10.6px; font-weight: 400; fill: {t["muted"]}; }}
+    .w-body {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 11.8px; font-weight: 400; fill: {t["body"]}; }}
+    .w-lang {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.2px; font-weight: 700; fill: {t["cyan_deep"]}; }}
   </style>
 
   <rect x="4" y="5" width="354" height="113" rx="14" fill="{t["card_shadow"]}"/>
@@ -660,13 +728,15 @@ def build_companion_work_svg(theme_key: str, cfg: dict) -> str:
 
 
 def build_signoff_svg(theme_key: str) -> str:
-    """amashiro.com Hennyano-style balloon with soft offset shadow + bobbing 3-eyed spirit cat (340x90)."""
+    """amashiro.com Hennyano-style balloon with ZCOOL XiaoWei whisper & ZCOOL KuaiLe farewell + bobbing 3-eyed cat."""
     t = THEMES[theme_key]
     cat = three_eyed_cat_svg(288, 49, 0.92, t, animate=True)
+    ff = font_face_css("signoff_sub", "signoff_main")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="340" height="90" viewBox="0 0 340 90" role="img" aria-label="谢谢你路过这间小小的代码房间，またね，下一段记忆见">
   <style>
-    .b-sub {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: {t["muted"]}; text-anchor: middle; }}
-    .b-main {{ font-family: "M PLUS 1p", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: 1px; fill: {t["ink"]}; text-anchor: middle; }}
+{ff}
+    .b-sub {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 11.6px; font-weight: 400; letter-spacing: 0.4px; fill: {t["muted"]}; text-anchor: middle; }}
+    .b-main {{ font-family: "AtKuaiLe", "ZCOOL KuaiLe", sans-serif; font-size: 16.8px; font-weight: 400; letter-spacing: 1px; fill: {t["ink"]}; text-anchor: middle; }}
   </style>
 
   <!-- Soft offset shadow behind speech balloon -->
@@ -674,8 +744,10 @@ def build_signoff_svg(theme_key: str) -> str:
         fill="{t["card_shadow"]}"/>
   <path d="M22,14 H228 Q240,14 240,26 V40 L250,46 L240,52 V62 Q240,74 228,74 H22 Q10,74 10,62 V26 Q10,14 22,14 Z"
         fill="{t["bubble_bg"]}" stroke="{t["bubble_border"]}" stroke-width="1.2"/>
-  <text x="125" y="37" class="b-sub">谢谢你路过这间小小的代码房间 ♡</text>
-  <text x="125" y="59" class="b-main">またね，下一段记忆见</text>
+  <text x="120" y="37" class="b-sub">谢谢你路过这间小小的代码房间</text>
+  <path d="M214.2,32.5 C214.2,31.1 212.4,30.6 211.8,31.8 C211.2,30.6 209.4,31.1 209.4,32.5 C209.4,34.1 211.8,35.7 211.8,35.7 C211.8,35.7 214.2,34.1 214.2,32.5 Z"
+        fill="{t["blush"]}" opacity="0.9"/>
+  <text x="125" y="60" class="b-main">またね，下一段记忆见</text>
 
   <!-- Twinkling sparkle beside the floating cat -->
   <g transform="translate(316, 20) scale(0.68)" fill="{t["cyan"]}">

@@ -4,9 +4,9 @@
 
   <br><br>
 
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/masthead-dark.svg"><img src="./assets/masthead-light.svg" alt="白龙 · Bailong Hakuryu" width="320"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/masthead-dark.svg"><img src="./assets/masthead-light.svg" alt="白龙 · Bailong Hakuryu — 让 Agent 记得走过的路，也让工具安静地解决问题。" width="360"></picture>
 
-  <p>让 Agent 记得走过的路，也让工具安静地解决问题。</p>
+  <br>
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/whisper-dark.svg"><img src="./assets/whisper-light.svg" alt="白龙的动态打字介绍" width="400"></picture>
 
