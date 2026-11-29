@@ -1,15 +1,21 @@
 name: Profile Assets
 
-# 每天北京时间早 8 点 + 推送 main 分支 + 手动触发
+# 每 2 小时自动刷新 + 推送 main 分支 + 跨仓库触发 + 手动触发
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [refresh-profile]
   push:
     branches: [main]
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
 
 jobs:
   build-and-publish:
@@ -24,13 +30,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate ice-blue dual-theme stats cards
+      - name: Generate sky-cyan dual-theme stats cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: python scripts/generate_stats.py --user bailong-Hakuryu --out-dir dist
 
-      - name: Generate Nachoneko contribution snake
+      - name: Generate Nachoneko sky-cyan contribution snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: bailong-Hakuryu

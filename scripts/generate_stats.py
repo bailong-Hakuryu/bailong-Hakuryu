@@ -233,7 +233,7 @@ def collect_profile_metrics(user: str, token: str | None) -> dict[str, Any]:
         "total_code_mb": total_code_bytes / (1024 * 1024),
         "languages": display_langs,
         "contributions": fetch_graphql_contributions(user, token),
-        "updated_date": dt.datetime.now(cst_tz).strftime("%Y-%m-%d"),
+        "updated_date": dt.datetime.now(cst_tz).strftime("%m-%d %H:%M CST"),
     }
 
 

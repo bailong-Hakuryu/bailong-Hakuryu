@@ -8,7 +8,7 @@
 
   <p>让 Agent 记得走过的路，也让工具安静地解决问题。</p>
 
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/whisper-dark.svg"><img src="./assets/whisper-light.svg" alt="Building long-term memory for agents" width="360"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/whisper-dark.svg"><img src="./assets/whisper-light.svg" alt="白龙的动态打字介绍" width="400"></picture>
 
   <p align="center">
     <a href="https://xn--9wyy09f.cn"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-blog-dark.svg"><img src="./assets/sns-blog-light.svg" width="56" alt="Blog · 白龙.cn"></picture></a>

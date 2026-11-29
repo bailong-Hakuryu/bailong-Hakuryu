@@ -21,11 +21,17 @@ from PIL import Image, ImageDraw, features
 ASSETS_DIR = Path("assets")
 
 WHISPERS = [
-    "Building long-term memory for agents",
-    "Quiet, native, reversible tools for Windows",
-    "代码、记忆，还有一点猫",
-    "Context first · Evidence driven · Reversible",
+    "Building memory for agents",
+    "Quiet tools for Windows",
     "Coding until Nachoneko says I'm doing well.",
+    "代码、记忆，还有一点猫",
+    "Powered by code, curiosity, and cat energy.",
+    "Context first · Evidence driven · Reversible",
+    "sudo make me a better developer",
+    "Writing code while waiting for headpats.",
+    "Compiling experience into lasting memory...",
+    "Probably polishing a tool at 3 AM.",
+    "It works on my machine. Probably.",
     "One more clean commit won't hurt.",
 ]
 
@@ -218,47 +224,148 @@ def build_masthead_svg(theme_key: str) -> str:
 
 
 def build_whisper_svg(theme_key: str) -> str:
-    """Borderless gentle crossfading subtitle — first phrase visible at t=0."""
+    """True character-by-character stepped SMIL typewriter + fast backspace + blinking sky-cyan cursor.
+
+    Each character is placed in an exact fixed-pitch cell via <tspan x="..."> with text-anchor="middle",
+    so the mask boundary and blinking cursor align cleanly between glyphs across Windows, macOS, iOS, and Android.
+    """
     t = THEMES[theme_key]
-    slot = 5.5
+    font_size = 13.0
+    slot = 4.4
     total = slot * len(WHISPERS)
+    center_x = 210.0
+
+    def char_width(ch: str) -> float:
+        if ord(ch) > 0x2E80:
+            return 13.8
+        return 7.9
 
     def kt(sec: float) -> str:
-        return f"{sec / total:.6f}"
+        return f"{min(1.0, max(0.0, sec / total)):.6f}"
 
-    lines_xml = []
+    masks_xml = []
+    groups_xml = []
+
     for idx, text in enumerate(WHISPERS):
-        if idx == 0:
-            lines_xml.append(
-                f'  <text x="180" y="17.5" class="line line-0" opacity="1">{escape(text)}'
-                f'<animate attributeName="opacity" dur="{total:.1f}s" repeatCount="indefinite" '
-                f'values="1;1;0;0;1" keyTimes="0;{kt(4.35)};{kt(5.25)};{kt(total - 0.85)};1"/>'
-                f'</text>'
-            )
-        else:
-            s0 = idx * slot
-            lines_xml.append(
-                f'  <text x="180" y="17.5" class="line line-{idx}" opacity="0">{escape(text)}'
-                f'<animate attributeName="opacity" dur="{total:.1f}s" repeatCount="indefinite" '
-                f'values="0;0;1;1;0;0" keyTimes="0;{kt(s0)};{kt(s0 + 0.85)};{kt(s0 + 4.35)};{kt(s0 + 5.25)};1"/>'
-                f'</text>'
-            )
+        # Cumulative cell boundaries after each character
+        cum = [0.0]
+        for ch in text:
+            cum.append(round(cum[-1] + char_width(ch), 2))
+        total_w = cum[-1]
+        start_x = round(center_x - total_w / 2.0, 2)
+        n = len(text)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="24" viewBox="0 0 360 24" role="img" aria-label="关于记忆、工具与猫的短句">
+        # Render each non-space glyph centered in its exact cell [cum[i], cum[i+1]]
+        tspans = []
+        for i, ch in enumerate(text):
+            if ch == " ":
+                continue
+            cx = round(start_x + (cum[i] + cum[i + 1]) / 2.0, 2)
+            tspans.append(f'<tspan x="{cx:.2f}">{escape(ch)}</tspan>')
+        tspans_str = "".join(tspans)
+
+        s0 = idx * slot
+        type_dur = 1.90
+        hold_end = s0 + 3.50
+        erase_end = s0 + 4.18
+        slot_end = s0 + 4.30
+
+        # Build strictly monotonically increasing discrete keyTimes (< 1.0 per SMIL discrete spec)
+        times: list[float] = []
+        w_vals: list[float] = []
+        c_vals: list[str] = []
+
+        if idx == 0:
+            # Start immediately at t=0 with char 1 visible so first paint is never empty
+            times.append(0.0)
+            w_vals.append(round(cum[1] + 1.0, 2))
+            c_vals.append(f"{round(cum[1] + 2.0, 2)} 0")
+            first_step = 2
+        else:
+            times.append(0.0)
+            w_vals.append(0.0)
+            c_vals.append("0 0")
+            times.append(s0)
+            w_vals.append(0.0)
+            c_vals.append("0 0")
+            first_step = 1
+
+        # Type forward character-by-character
+        for step in range(first_step, n + 1):
+            ts = s0 + (type_dur * step / n)
+            w = cum[step]
+            times.append(ts)
+            w_vals.append(round(w + 1.0, 2))
+            c_vals.append(f"{round(w + 2.0, 2)} 0")
+
+        # Backspace swiftly (~2 chars per step) after hold
+        erase_steps = list(range(n - 2, -1, -2))
+        if not erase_steps or erase_steps[-1] != 0:
+            erase_steps.append(0)
+        for j, ch_idx in enumerate(erase_steps, start=1):
+            ts = hold_end + ((erase_end - hold_end) * j / len(erase_steps))
+            w = cum[ch_idx]
+            times.append(ts)
+            w_vals.append(round(w + (1.0 if ch_idx > 0 else 0.0), 2))
+            c_vals.append(f"{round(w + (2.0 if ch_idx > 0 else 0.0), 2)} 0")
+
+        kt_str = ";".join(kt(sec) for sec in times)
+        w_str = ";".join(f"{v:.2f}" for v in w_vals)
+        c_str = ";".join(c_vals)
+
+        init_w = w_vals[0]
+        masks_xml.append(
+            f'    <mask id="tm{idx}">\n'
+            f'      <rect x="{start_x - 1.0:.2f}" y="0" width="{init_w:.2f}" height="28" fill="#FFFFFF">\n'
+            f'        <animate attributeName="width" dur="{total:.1f}s" calcMode="discrete" repeatCount="indefinite"\n'
+            f'                 values="{w_str}" keyTimes="{kt_str}"/>\n'
+            f'      </rect>\n'
+            f'    </mask>'
+        )
+
+        if idx == 0:
+            vis_vals = "1;0"
+            vis_times = f"0;{kt(slot_end)}"
+            init_op = "1"
+        else:
+            vis_vals = "0;1;0"
+            vis_times = f"0;{kt(s0)};{kt(slot_end)}"
+            init_op = "0"
+
+        groups_xml.append(
+            f'  <g class="t-grp t-grp-{idx}" opacity="{init_op}">\n'
+            f'    <animate attributeName="opacity" dur="{total:.1f}s" calcMode="discrete" repeatCount="indefinite"\n'
+            f'             values="{vis_vals}" keyTimes="{vis_times}"/>\n'
+            f'    <text y="19" class="line" mask="url(#tm{idx})">{tspans_str}</text>\n'
+            f'    <rect class="cursor" x="{start_x:.2f}" y="6.5" width="2" height="15.5" rx="1">\n'
+            f'      <animateTransform attributeName="transform" type="translate" dur="{total:.1f}s" calcMode="discrete" repeatCount="indefinite"\n'
+            f'                        values="{c_str}" keyTimes="{kt_str}"/>\n'
+            f'      <animate attributeName="opacity" values="1;0;1" dur="0.78s" calcMode="discrete" repeatCount="indefinite"/>\n'
+            f'    </rect>\n'
+            f'  </g>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="28" viewBox="0 0 420 28" role="img" aria-label="白龙的动态打字介绍">
+  <defs>
+{chr(10).join(masks_xml)}
+  </defs>
   <style>
     .line {{
       font-family: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "PingFang SC", "Microsoft YaHei", monospace;
-      font-size: 11.8px;
+      font-size: {font_size:.1f}px;
       font-weight: 500;
       fill: {t["whisper"]};
       text-anchor: middle;
     }}
+    .cursor {{ fill: {t["cyan"]}; }}
     @media (prefers-reduced-motion: reduce) {{
-      .line {{ display: none; }}
-      .line-0 {{ display: inline; opacity: 1 !important; }}
+      .t-grp {{ display: none; }}
+      .t-grp-0 {{ display: inline; opacity: 1 !important; }}
+      .t-grp-0 .line {{ mask: none !important; }}
+      .cursor {{ display: none; }}
     }}
   </style>
-{chr(10).join(lines_xml)}
+{chr(10).join(groups_xml)}
 </svg>
 '''
 
