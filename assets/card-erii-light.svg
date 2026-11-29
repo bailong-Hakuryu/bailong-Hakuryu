@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="156" viewBox="0 0 375 156" role="img" aria-labelledby="ct cd">
+  <title id="ct">E.R.I.I · 双轨长期记忆引擎 · Agent Memory</title>
+  <desc id="cd">解耦、零依赖的 LLM Agent 长期记忆引擎，覆盖经验回想与印象整合，让任务复用过往经验。</desc>
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="375" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBFDFF"/>
+      <stop offset="100%" stop-color="#F1F8FB"/>
+    </linearGradient>
+    <linearGradient id="cbar" x1="0" y1="0" x2="375" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2F7F90"/>
+      <stop offset="100%" stop-color="#72B8C4"/>
+    </linearGradient>
+    <radialGradient id="cglow" cx="88%" cy="14%" r="48%">
+      <stop offset="0%" stop-color="#72B8C4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#72B8C4" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cclip"><rect x="0.8" y="0.8" width="373.4" height="154.4" rx="15"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .c-title { font-size: 15.5px; font-weight: 700; fill: #1C2E3F; }
+    .c-sub { font-size: 11px; font-weight: 500; fill: #5A738B; }
+    .c-body { font-size: 11.8px; fill: #364F65; }
+    .c-lang { font-size: 11.5px; font-weight: 600; fill: #1C2E3F; }
+    .chip { font-size: 10px; font-weight: 600; fill: #2E6D7F; }
+  </style>
+
+  <rect x="0.8" y="0.8" width="373.4" height="154.4" rx="15" fill="url(#cbg)" stroke="#D4E5EF" stroke-width="1.2"/>
+  <rect x="0.8" y="0.8" width="373.4" height="154.4" rx="15" fill="url(#cglow)" clip-path="url(#cclip)"/>
+  <rect x="0" y="0" width="375" height="3.5" fill="url(#cbar)" clip-path="url(#cclip)"/>
+  
+    <g transform="translate(332, 102) rotate(-18) scale(1.35)" fill="#72B8C4" opacity="0.06">
+      <ellipse cx="0" cy="7" rx="10" ry="7.5"/>
+      <circle cx="-11" cy="-3" r="4.2"/>
+      <circle cx="-3.8" cy="-8.5" r="4.4"/>
+      <circle cx="4.5" cy="-8.2" r="4.4"/>
+      <circle cx="11.2" cy="-2.5" r="4.1"/>
+    </g>
+
+
+  <!-- Icon & Title -->
+  <rect x="18" y="19" width="38" height="38" rx="11" fill="#E3F3F7"/>
+  <g transform="translate(27, 28)"><circle cx="4.5" cy="5" r="2.6" fill="#2F7F90"/><circle cx="15.5" cy="4.5" r="2.2" fill="#72B8C4"/><circle cx="10" cy="15" r="2.8" fill="#536F9D"/><path d="M6.8 6.4 L13.4 5 M6 7.4 L9 12.6 M14.4 6.6 L11.4 12.6" stroke="#72B8C4" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="67" y="34.5" class="c-title">E.R.I.I</text>
+  <text x="67" y="51" class="c-sub">双轨长期记忆引擎 · Agent Memory</text>
+
+  <!-- Arrow -->
+  <circle cx="345" cy="36" r="12" fill="#EAF4F8"/>
+  <path d="M341.5 39.5 L348.5 32.5 M343 32.5 H348.5 V38" fill="none" stroke="#2F7F90" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Two-line description -->
+  <text x="20" y="79" class="c-body">解耦、零依赖的 LLM Agent 长期记忆引擎，</text>
+  <text x="20" y="98" class="c-body">覆盖经验回想与印象整合，让任务复用过往经验。</text>
+
+  <!-- Divider & Footer -->
+  <line x1="20" y1="113" x2="355" y2="113" stroke="#E1EEF4" stroke-width="1"/>
+  <circle cx="26" cy="133.5" r="4.2" fill="#2F7F90"/>
+  <text x="36" y="137.5" class="c-lang">Python</text>
+  <rect x="294.3" y="124" width="61.7" height="19" rx="9.5" fill="#E7F3F8"/>
+  <text x="325.2" y="136.8" class="chip" text-anchor="middle">Zero-Dep</text>
+  <rect x="254.1" y="124" width="34.2" height="19" rx="9.5" fill="#E7F3F8"/>
+  <text x="271.2" y="136.8" class="chip" text-anchor="middle">RAG</text>
+  <rect x="163.6" y="124" width="84.5" height="19" rx="9.5" fill="#E7F3F8"/>
+  <text x="205.9" y="136.8" class="chip" text-anchor="middle">Agent Memory</text>
+</svg>

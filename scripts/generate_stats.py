@@ -26,14 +26,15 @@ MAX_DISPLAY_LANGS = 6
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
         "filename": "github-stats-light.svg",
-        "bg": "#F8FBFD",
-        "border": "#D8E6EE",
-        "divider": "#E2EDF3",
-        "title": "#1E293B",
+        "bg": "#FBFDFF",
+        "bg2": "#F1F8FB",
+        "border": "#D4E5EF",
+        "divider": "#E1EEF4",
+        "title": "#1C2E3F",
         "value": "#1F3447",
-        "label": "#5B7288",
-        "muted": "#7A90A4",
-        "pill_bg": "#EAF3F7",
+        "label": "#5A738B",
+        "muted": "#72899F",
+        "pill_bg": "#E7F3F8",
         "pill_text": "#2F7F90",
         "icon": "#4A7C9B",
         "bar_bg": "#E4EEF3",
@@ -50,15 +51,16 @@ THEMES: dict[str, dict[str, Any]] = {
     },
     "dark": {
         "filename": "github-stats-dark.svg",
-        "bg": "#111822",
-        "border": "#243447",
-        "divider": "#1D2B3C",
-        "title": "#E6EDF3",
+        "bg": "#121B27",
+        "bg2": "#0F1722",
+        "border": "#23364B",
+        "divider": "#1D2E42",
+        "title": "#EAF2F8",
         "value": "#DCE6F0",
-        "label": "#8B9EB3",
-        "muted": "#6F849A",
-        "pill_bg": "#1A2736",
-        "pill_text": "#72B8C4",
+        "label": "#8CA3BA",
+        "muted": "#758CA3",
+        "pill_bg": "#1A2B3D",
+        "pill_text": "#85CAD7",
         "icon": "#72B8C4",
         "bar_bg": "#1C2938",
         "lang_colors": {
@@ -358,13 +360,21 @@ def render_svg(metrics: dict[str, Any], theme_key: str) -> str:
         f'  <title id="stats-title">{escape(metrics["display_name"])} · Engineering Footprint</title>\n'
         f'  <desc id="stats-desc">Original repositories, community stats, and log-balanced code stack for {escape(metrics["user"])}.</desc>\n\n'
         f'  <defs>\n'
+        f'    <linearGradient id="card-bg" x1="0" y1="0" x2="760" y2="234" gradientUnits="userSpaceOnUse">\n'
+        f'      <stop offset="0%" stop-color="{t["bg"]}"/>\n'
+        f'      <stop offset="100%" stop-color="{t["bg2"]}"/>\n'
+        f'    </linearGradient>\n'
+        f'    <radialGradient id="corner-glow" cx="92%" cy="10%" r="42%">\n'
+        f'      <stop offset="0%" stop-color="#72B8C4" stop-opacity="0.16"/>\n'
+        f'      <stop offset="100%" stop-color="#72B8C4" stop-opacity="0"/>\n'
+        f'    </radialGradient>\n'
         f'    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">\n'
         f'      <stop offset="0%" stop-color="#2F7F90"/>\n'
         f'      <stop offset="52%" stop-color="#536F9D"/>\n'
         f'      <stop offset="100%" stop-color="#72B8C4"/>\n'
         f'    </linearGradient>\n'
         f'    <clipPath id="card-clip">\n'
-        f'      <rect x="0.6" y="0.6" width="758.8" height="232.8" rx="14"/>\n'
+        f'      <rect x="0.6" y="0.6" width="758.8" height="232.8" rx="15"/>\n'
         f'    </clipPath>\n'
         f'    <clipPath id="bar-clip">\n'
         f'      <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="5"/>\n'
@@ -383,8 +393,16 @@ def render_svg(metrics: dict[str, Any], theme_key: str) -> str:
         f'    .lang-meta {{ font-size: 11px; fill: {t["muted"]}; }}\n'
         f'    .lang-pct {{ font-size: 12px; font-weight: 600; fill: {t["title"]}; font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; }}\n'
         f'  </style>\n\n'
-        f'  <rect x="0.6" y="0.6" width="758.8" height="232.8" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>\n'
-        f'  <rect x="0" y="0" width="760" height="4" fill="url(#accent-line)" clip-path="url(#card-clip)"/>\n\n'
+        f'  <rect x="0.6" y="0.6" width="758.8" height="232.8" rx="15" fill="url(#card-bg)" stroke="{t["border"]}" stroke-width="1.2"/>\n'
+        f'  <rect x="0.6" y="0.6" width="758.8" height="232.8" rx="15" fill="url(#corner-glow)" clip-path="url(#card-clip)"/>\n'
+        f'  <rect x="0" y="0" width="760" height="3.8" fill="url(#accent-line)" clip-path="url(#card-clip)"/>\n'
+        f'  <g transform="translate(332, 186) rotate(-16) scale(1.75)" fill="#72B8C4" opacity="0.045">\n'
+        f'    <ellipse cx="0" cy="7" rx="10" ry="7.5"/>\n'
+        f'    <circle cx="-11" cy="-3" r="4.2"/>\n'
+        f'    <circle cx="-3.8" cy="-8.5" r="4.4"/>\n'
+        f'    <circle cx="4.5" cy="-8.2" r="4.4"/>\n'
+        f'    <circle cx="11.2" cy="-2.5" r="4.1"/>\n'
+        f'  </g>\n\n'
         f'  <!-- Header -->\n'
         f'  <circle cx="34" cy="30" r="4" fill="#72B8C4"/>\n'
         f'  <text x="46" y="34.5" class="header-title">{escape(metrics["display_name"])} · Engineering Footprint</text>\n'
