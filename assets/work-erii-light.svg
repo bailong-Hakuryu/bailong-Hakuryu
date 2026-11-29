@@ -1,42 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="136" viewBox="0 0 360 136" role="img" aria-labelledby="wt wd">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="142" viewBox="0 0 360 142" role="img" aria-labelledby="wt wd">
   <title id="wt">E.R.I.I — 双轨长期记忆引擎 · Agent Memory</title>
   <desc id="wd">双轨长期记忆引擎，覆盖经验回想与印象整合，让 LLM Agent 在后续任务中直接复用过去经验。</desc>
   <defs>
-    <clipPath id="wk-clip"><rect x="0.8" y="0.8" width="358.4" height="134.4" rx="16"/></clipPath>
+    <clipPath id="wk-clip"><rect x="1" y="1" width="353" height="134" rx="16"/></clipPath>
   </defs>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-    .w-title { font-size: 15.5px; font-weight: 800; fill: #223244; }
-    .w-sub { font-size: 10.8px; font-weight: 500; fill: #72899E; }
-    .w-body { font-size: 12.1px; font-weight: 400; fill: #3B5268; }
-    .w-pill { font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; fill: #1498C6; }
-    .w-meta { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 10.4px; fill: #72899E; }
+    .w-title { font-size: 15.5px; font-weight: 800; fill: #203142; }
+    .w-sub { font-size: 10.6px; font-weight: 500; fill: #6E879C; }
+    .w-body { font-size: 12px; font-weight: 400; fill: #3B5368; }
+    .w-pill { font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; fill: #1293C0; }
+    .w-meta { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 10.3px; fill: #6E879C; }
   </style>
 
-  <rect x="0.8" y="0.8" width="358.4" height="134.4" rx="16" fill="#FFFFFF" stroke="#D4ECF7" stroke-width="1.2"/>
-  <path d="M250,0 L360,0 L360,72 Q305,62 272,32 Q256,16 250,0 Z" fill="#EAF7FD" clip-path="url(#wk-clip)"/>
+  <rect x="5" y="6" width="353" height="134" rx="16" fill="#DFF2FB"/>
+  <rect x="1" y="1" width="353" height="134" rx="16" fill="#FFFFFF" stroke="#CFE9F6" stroke-width="1.2"/>
+  <path d="M242,1 L354,1 L354,74 Q298,62 266,32 Q250,16 242,1 Z" fill="#ECF8FE" clip-path="url(#wk-clip)"/>
 
-  <!-- Circular line-art medallion matching LIKES aesthetic -->
-  <circle cx="38" cy="36" r="19" fill="#FFFFFF" stroke="#D5EAF5" stroke-width="1.25"/>
-  <g transform="translate(38, 36)" fill="none" stroke="#223244" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="0" cy="-6" r="2.3"/><circle cx="-6.8" cy="4.8" r="2.1"/><circle cx="6.8" cy="4.8" r="2.1"/><path d="M-1.4,-3.8 L-5.4,2.8 M1.4,-3.8 L5.4,2.8 M-4.5,4.8 L4.5,4.8"/>
+  <!-- Circular two-tone line-art medallion -->
+  <circle cx="38" cy="36" r="19" fill="#FFFFFF" stroke="#D0E8F5" stroke-width="1.25"/>
+  <g transform="translate(38, 36)" fill="none" stroke="#203142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="-6" r="2.3" stroke="#1DB7E8"/><circle cx="-6.8" cy="4.8" r="2.1"/><circle cx="6.8" cy="4.8" r="2.1"/><path d="M-1.4,-3.8 L-5.4,2.8 M1.4,-3.8 L5.4,2.8 M-4.5,4.8 L4.5,4.8"/>
   </g>
 
   <text x="68" y="33" class="w-title">E.R.I.I</text>
   <text x="68" y="49" class="w-sub">双轨长期记忆引擎 · Agent Memory</text>
 
   <!-- Soft sky-cyan language tag -->
-  <rect x="284" y="20" width="54" height="20" rx="10" fill="#E6F6FD"/>
-  <text x="311.0" y="33.5" class="w-pill" text-anchor="middle">Python</text>
+  <rect x="280" y="20" width="54" height="20" rx="10" fill="#E6F6FD"/>
+  <text x="307.0" y="33.5" class="w-pill" text-anchor="middle">Python</text>
 
-  <!-- Description -->
   <text x="22" y="79" class="w-body">双轨长期记忆引擎，覆盖经验回想与印象整合，</text>
   <text x="22" y="98" class="w-body">让 LLM Agent 在后续任务中直接复用过去经验。</text>
 
-  <!-- Footer tag line + sparkle -->
-  <line x1="22" y1="109" x2="338" y2="109" stroke="#E5F3FA" stroke-width="1"/>
-  <text x="22" y="125" class="w-meta">Agent Memory · RAG · Zero-Dependency</text>
-  <g transform="translate(334, 121.5) scale(0.68)" fill="#1DB7E8" opacity="0.85">
+  <line x1="22" y1="109" x2="334" y2="109" stroke="#E5F3FA" stroke-width="1"/>
+  <text x="22" y="124.5" class="w-meta">Agent Memory · RAG · Zero-Dependency</text>
+  <g transform="translate(330, 121) scale(0.68)" fill="#1DB7E8" opacity="0.85">
     <path d="M0,-5.5 C0.6,-1.8 1.8,-0.6 5.5,0 C1.8,0.6 0.6,1.8 0,5.5 C-0.6,1.8 -1.8,0.6 -5.5,0 C-1.8,-0.6 -0.6,-1.8 0,-5.5 Z"/>
   </g>
 </svg>

@@ -1,23 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="340" height="30" viewBox="0 0 340 30" role="img" aria-label="WORKS 正在做的事">
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="32" viewBox="0 0 340 32" role="img" aria-label="WORKS 正在做的事">
+  <defs>
+    <linearGradient id="wl" x1="12" y1="0" x2="108" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38C6F0" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#38C6F0" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="wr" x1="232" y1="0" x2="328" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38C6F0" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38C6F0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
   <style>
     .en {
       font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 1.6px;
+      letter-spacing: 2px;
       fill: #38C6F0;
+      text-anchor: middle;
     }
     .cn {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      fill: #7C97AE;
+      font-size: 11px;
+      font-weight: 500;
+      fill: #7D98AF;
+      text-anchor: middle;
     }
   </style>
-  <text x="16" y="15" class="en">WORKS</text>
-  <text x="334" y="15" class="cn" text-anchor="end">正在做的事</text>
-  <line x1="8" y1="23" x2="336" y2="23" stroke="#38C6F0" stroke-width="1.2" opacity="0.85"/>
-  <g transform="translate(7, 23)" fill="#38C6F0">
-    <path d="M0,-4.5 C0.5,-1.5 1.5,-0.5 4.5,0 C1.5,0.5 0.5,1.5 0,4.5 C-0.5,1.5 -1.5,0.5 -4.5,0 C-1.5,-0.5 -0.5,-1.5 0,-4.5 Z"/>
-  </g>
+  <line x1="12" y1="12" x2="104" y2="12" stroke="url(#wl)" stroke-width="1.2" stroke-linecap="round"/>
+  <g transform="translate(112, 12) scale(0.75)" fill="#38C6F0"><path d="M0,-5.5 C0.6,-1.8 1.8,-0.6 5.5,0 C1.8,0.6 0.6,1.8 0,5.5 C-0.6,1.8 -1.8,0.6 -5.5,0 C-1.8,-0.6 -0.6,-1.8 0,-5.5 Z"/></g>
+  <text x="170" y="15.5" class="en">WORKS</text>
+  <g transform="translate(228, 12) scale(0.75)" fill="#38C6F0"><path d="M0,-5.5 C0.6,-1.8 1.8,-0.6 5.5,0 C1.8,0.6 0.6,1.8 0,5.5 C-0.6,1.8 -1.8,0.6 -5.5,0 C-1.8,-0.6 -0.6,-1.8 0,-5.5 Z"/></g>
+  <line x1="236" y1="12" x2="328" y2="12" stroke="url(#wr)" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="170" y="29.5" class="cn">正在做的事</text>
 </svg>

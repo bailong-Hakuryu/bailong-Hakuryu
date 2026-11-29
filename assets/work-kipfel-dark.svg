@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" role="img" aria-labelledby="ct cd">
+  <title id="ct">Kipfel Wardrobe — L4D2 创意工坊装扮管理工具</title>
+  <desc id="cd">L4D2 Kipfel 模组桌面端装扮管理工具，支持实时 3D 预览、配饰开关、染色、夜光与一键恢复。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .w-title { font-size: 14.5px; font-weight: 700; fill: #F0F8FC; }
+    .w-sub { font-size: 10.4px; font-weight: 500; fill: #7D98AF; }
+    .w-body { font-size: 11.8px; font-weight: 400; fill: #BED0DF; }
+    .w-lang { font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; fill: #6AD7F6; }
+  </style>
+
+  <rect x="4" y="5" width="354" height="113" rx="14" fill="#07101A"/>
+  <rect x="1" y="1" width="354" height="113" rx="14" fill="#0F1824" stroke="#20384F" stroke-width="1.15"/>
+
+  <circle cx="34" cy="31" r="15.5" fill="#122131" stroke="#25405B" stroke-width="1.2"/>
+  <g transform="translate(34, 31) scale(0.86)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0,-8.5 L7.2,-4.2 V4.2 L0,8.5 L-7.2,4.2 V-4.2 Z"/><path d="M0,-8.5 V0 M0,0 L7.2,-4.2 M0,0 L-7.2,-4.2 M0,0 V8.5" stroke="#38C6F0"/><circle cx="0" cy="0" r="2" fill="#F4AFC4" stroke="none"/>
+  </g>
+
+  <text x="59" y="29" class="w-title">Kipfel Wardrobe</text>
+  <text x="59" y="44" class="w-sub">L4D2 创意工坊装扮管理工具</text>
+
+  <rect x="282" y="18" width="54" height="19" rx="9.5" fill="#162E43"/>
+  <text x="309.0" y="30.8" class="w-lang" text-anchor="middle">Python</text>
+
+  <text x="20" y="72" class="w-body">L4D2 Kipfel 模组桌面端装扮管理工具，支持</text>
+  <text x="20" y="92" class="w-body">实时 3D 预览、配饰开关、染色、夜光与一键恢复。</text>
+</svg>

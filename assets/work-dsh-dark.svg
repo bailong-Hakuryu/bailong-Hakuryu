@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" role="img" aria-labelledby="ct cd">
+  <title id="ct">DeepSeek Harness — 工程编排 &amp; 安全门禁双插件</title>
+  <desc id="cd">面向 AI 研发流程的控制面双插件：支持 /mission任务编排发布门禁，以及 /security 策略评估裁决。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .w-title { font-size: 14.5px; font-weight: 700; fill: #F0F8FC; }
+    .w-sub { font-size: 10.4px; font-weight: 500; fill: #7D98AF; }
+    .w-body { font-size: 11.8px; font-weight: 400; fill: #BED0DF; }
+    .w-lang { font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; fill: #6AD7F6; }
+  </style>
+
+  <rect x="4" y="5" width="354" height="113" rx="14" fill="#07101A"/>
+  <rect x="1" y="1" width="354" height="113" rx="14" fill="#0F1824" stroke="#20384F" stroke-width="1.15"/>
+
+  <circle cx="34" cy="31" r="15.5" fill="#122131" stroke="#25405B" stroke-width="1.2"/>
+  <g transform="translate(34, 31) scale(0.86)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-8" y="-6.5" width="6" height="5" rx="1.4"/><rect x="2" y="1.5" width="6" height="5" rx="1.4" stroke="#38C6F0"/><circle cx="5" cy="-4" r="2.2" stroke="#38C6F0"/><path d="M-2,-4 H2.6 M-5,-1.5 V4 H2"/>
+  </g>
+
+  <text x="59" y="29" class="w-title">DeepSeek Harness</text>
+  <text x="59" y="44" class="w-sub">工程编排 &amp; 安全门禁双插件</text>
+
+  <rect x="268" y="18" width="68" height="19" rx="9.5" fill="#162E43"/>
+  <text x="302.0" y="30.8" class="w-lang" text-anchor="middle">TypeScript</text>
+
+  <text x="20" y="72" class="w-body">面向 AI 研发流程的控制面双插件：支持 /mission</text>
+  <text x="20" y="92" class="w-body">任务编排发布门禁，以及 /security 策略评估裁决。</text>
+</svg>

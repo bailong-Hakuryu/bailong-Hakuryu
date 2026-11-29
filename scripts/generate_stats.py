@@ -25,8 +25,9 @@ MAX_DISPLAY_LANGS = 6
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
         "surface": "#FFFFFF",
-        "cloud": "#EAF7FD",
-        "border": "#D4ECF7",
+        "shadow": "#DFF2FB",
+        "cloud": "#ECF8FE",
+        "border": "#CFE9F6",
         "divider": "#E5F3FA",
         "cyan": "#1DB7E8",
         "title": "#223244",
@@ -47,8 +48,9 @@ THEMES: dict[str, dict[str, Any]] = {
     },
     "dark": {
         "surface": "#0F1824",
-        "cloud": "#142638",
-        "border": "#1F354C",
+        "shadow": "#07101A",
+        "cloud": "#14273A",
+        "border": "#20384F",
         "divider": "#1B2E42",
         "cyan": "#38C6F0",
         "title": "#EFF7FB",
@@ -267,9 +269,9 @@ def render_overview_svg(m: dict[str, Any], theme_key: str) -> str:
             f'  <text x="{x}" y="{y + 31}" class="sub">{escape(sub)}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="184" viewBox="0 0 360 184" role="img" aria-label="工程概览">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190" role="img" aria-label="工程概览">
   <defs>
-    <clipPath id="ov-clip"><rect x="0.8" y="0.8" width="358.4" height="182.4" rx="16"/></clipPath>
+    <clipPath id="ov-clip"><rect x="1" y="1" width="353" height="182" rx="16"/></clipPath>
   </defs>
   <style>
     text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
@@ -280,11 +282,12 @@ def render_overview_svg(m: dict[str, Any], theme_key: str) -> str:
     .sub {{ font-size: 10.5px; fill: {t["muted"]}; }}
   </style>
 
-  <rect x="0.8" y="0.8" width="358.4" height="182.4" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
-  <path d="M0,0 L150,0 Q118,38 66,46 Q26,52 0,80 Z" fill="{t["cloud"]}" clip-path="url(#ov-clip)"/>
+  <rect x="5" y="6" width="353" height="182" rx="16" fill="{t["shadow"]}"/>
+  <rect x="1" y="1" width="353" height="182" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <path d="M1,1 L150,1 Q118,38 66,46 Q26,52 1,80 Z" fill="{t["cloud"]}" clip-path="url(#ov-clip)"/>
   <text x="26" y="29" class="hd">OVERVIEW</text>
-  <text x="338" y="29" class="meta" text-anchor="end">{escape(m["updated_date"])}</text>
-  <line x1="20" y1="36" x2="340" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
+  <text x="334" y="29" class="meta" text-anchor="end">{escape(m["updated_date"])}</text>
+  <line x1="20" y1="36" x2="336" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
   <g transform="translate(20, 36)" fill="{t["cyan"]}">
     <path d="M0,-3.6 C0.4,-1.2 1.2,-0.4 3.6,0 C1.2,0.4 0.4,1.2 0,3.6 C-0.4,1.2 -1.2,0.4 -3.6,0 C-1.2,-0.4 -0.4,-1.2 0,-3.6 Z"/>
   </g>
@@ -296,7 +299,7 @@ def render_overview_svg(m: dict[str, Any], theme_key: str) -> str:
 def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
     t = THEMES[theme_key]
     langs = m["languages"]
-    bar_x, bar_y, bar_w, bar_h = 22.0, 52.0, 316.0, 6.5
+    bar_x, bar_y, bar_w, bar_h = 22.0, 52.0, 312.0, 6.5
 
     segs = []
     cx = bar_x
@@ -322,13 +325,13 @@ def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
         rows.append(
             f'  <circle cx="26" cy="{y - 3.6:.1f}" r="3.4" fill="{col}"/>\n'
             f'  <text x="37" y="{y:.1f}" class="lname">{escape(item["name"])}</text>\n'
-            f'  <text x="278" y="{y:.1f}" class="lmeta" text-anchor="end">{escape(meta)}</text>\n'
-            f'  <text x="338" y="{y:.1f}" class="lpct" text-anchor="end">{item["pct"]:.1f}%</text>'
+            f'  <text x="274" y="{y:.1f}" class="lmeta" text-anchor="end">{escape(meta)}</text>\n'
+            f'  <text x="334" y="{y:.1f}" class="lpct" text-anchor="end">{item["pct"]:.1f}%</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="184" viewBox="0 0 360 184" role="img" aria-label="原创代码构成">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190" role="img" aria-label="原创代码构成">
   <defs>
-    <clipPath id="st-clip"><rect x="0.8" y="0.8" width="358.4" height="182.4" rx="16"/></clipPath>
+    <clipPath id="st-clip"><rect x="1" y="1" width="353" height="182" rx="16"/></clipPath>
     <clipPath id="st-bar"><rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3.2"/></clipPath>
   </defs>
   <style>
@@ -340,11 +343,12 @@ def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
     .lpct {{ font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 11.2px; font-weight: 600; fill: {t["title"]}; }}
   </style>
 
-  <rect x="0.8" y="0.8" width="358.4" height="182.4" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
-  <path d="M235,0 L360,0 L360,64 Q305,54 270,28 Q248,12 235,0 Z" fill="{t["cloud"]}" clip-path="url(#st-clip)"/>
+  <rect x="5" y="6" width="353" height="182" rx="16" fill="{t["shadow"]}"/>
+  <rect x="1" y="1" width="353" height="182" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <path d="M235,1 L354,1 L354,64 Q305,54 270,28 Q248,12 235,1 Z" fill="{t["cloud"]}" clip-path="url(#st-clip)"/>
   <text x="26" y="29" class="hd">CODE STACK</text>
-  <text x="338" y="29" class="meta" text-anchor="end">{m["original_count"]} 个原创项目加权</text>
-  <line x1="20" y1="36" x2="340" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
+  <text x="334" y="29" class="meta" text-anchor="end">{m["original_count"]} 个原创项目加权</text>
+  <line x1="20" y1="36" x2="336" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
   <g transform="translate(20, 36)" fill="{t["cyan"]}">
     <path d="M0,-3.6 C0.4,-1.2 1.2,-0.4 3.6,0 C1.2,0.4 0.4,1.2 0,3.6 C-0.4,1.2 -1.2,0.4 -3.6,0 C-1.2,-0.4 -0.4,-1.2 0,-3.6 Z"/>
   </g>

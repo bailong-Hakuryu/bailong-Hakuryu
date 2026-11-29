@@ -1,47 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236" role="img" aria-label="白龙 STATUS 与 LIKES">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" role="img" aria-label="白龙 STATUS 与 LIKES">
   <defs>
-    <clipPath id="pd-clip"><rect x="0.8" y="0.8" width="358.4" height="234.4" rx="16"/></clipPath>
+    <clipPath id="pd-clip"><rect x="1" y="1" width="353" height="232" rx="16"/></clipPath>
   </defs>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
     .sec { font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; fill: #38C6F0; }
-    .key { font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.8px; font-weight: 700; letter-spacing: 0.7px; fill: #38C6F0; }
-    .val { font-size: 12px; font-weight: 600; fill: #EFF7FB; }
-    .med-lbl { font-size: 11px; font-weight: 600; fill: #BDD0DF; }
+    .key { font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.6px; font-weight: 700; letter-spacing: 0.7px; fill: #38C6F0; }
+    .val { font-size: 11.8px; font-weight: 600; fill: #F0F8FC; }
+    .med-lbl { font-size: 11px; font-weight: 600; fill: #BED0DF; }
   </style>
 
-  <rect x="0.8" y="0.8" width="358.4" height="234.4" rx="16" fill="#0F1824" stroke="#1F354C" stroke-width="1.2"/>
-  <!-- Soft sky-cloud corner wave -->
-  <path d="M0,0 L165,0 Q130,44 74,52 Q30,58 0,92 Z" fill="#142638" clip-path="url(#pd-clip)"/>
+  <!-- Tactile paper-cut sky offset shadow -->
+  <rect x="5" y="6" width="353" height="232" rx="16" fill="#07101A"/>
+  <rect x="1" y="1" width="353" height="232" rx="16" fill="#0F1824" stroke="#20384F" stroke-width="1.2"/>
+  <path d="M1,1 L162,1 Q128,44 72,52 Q28,58 1,90 Z" fill="#14273A" clip-path="url(#pd-clip)"/>
 
   <!-- STATUS section -->
   <text x="26" y="29" class="sec">STATUS</text>
-  <line x1="20" y1="36" x2="340" y2="36" stroke="#38C6F0" stroke-width="1.1" opacity="0.75"/>
+  <line x1="20" y1="36" x2="336" y2="36" stroke="#38C6F0" stroke-width="1.1" opacity="0.75"/>
   <g transform="translate(20, 36)" fill="#38C6F0">
     <path d="M0,-3.8 C0.4,-1.2 1.2,-0.4 3.8,0 C1.2,0.4 0.4,1.2 0,3.8 C-0.4,1.2 -1.2,0.4 -3.8,0 C-1.2,-0.4 -0.4,-1.2 0,-3.8 Z"/>
   </g>
 
   <text x="26" y="58" class="key">ROLE</text>
-  <text x="106" y="58" class="val">Agent &amp; Windows 开发者</text>
+  <text x="92" y="58" class="val">Agent &amp; Windows 开发者</text>
   <text x="26" y="79" class="key">FOCUS</text>
-  <text x="106" y="79" class="val">Agent Memory · RAG · Eval</text>
+  <text x="92" y="79" class="val">Agent Memory · RAG · Eval</text>
   <text x="26" y="100" class="key">STACK</text>
-  <text x="106" y="100" class="val">Python · TypeScript · C++ · PS</text>
+  <text x="92" y="100" class="val">Python · TS · C++ · PowerShell</text>
 
   <!-- LIKES section -->
-  <text x="26" y="130" class="sec">LIKES</text>
-  <line x1="20" y1="137" x2="340" y2="137" stroke="#38C6F0" stroke-width="1.1" opacity="0.75"/>
-  <g transform="translate(20, 137)" fill="#38C6F0">
+  <text x="26" y="129" class="sec">LIKES</text>
+  <line x1="20" y1="136" x2="336" y2="136" stroke="#38C6F0" stroke-width="1.1" opacity="0.75"/>
+  <g transform="translate(20, 136)" fill="#38C6F0">
     <path d="M0,-3.8 C0.4,-1.2 1.2,-0.4 3.8,0 C1.2,0.4 0.4,1.2 0,3.8 C-0.4,1.2 -1.2,0.4 -3.8,0 C-1.2,-0.4 -0.4,-1.2 0,-3.8 Z"/>
   </g>
 
-  <circle cx="70" cy="176" r="26" fill="#122030" stroke="#243D56" stroke-width="1.3"/>
-  <g transform="translate(70, 176)" fill="none" stroke="#EFF7FB" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-6.5" r="2.6"/><circle cx="-7.5" cy="5" r="2.3"/><circle cx="7.5" cy="5" r="2.3"/><path d="M-1.5,-4.2 L-6,3 M1.5,-4.2 L6,3 M-5,5 L5,5"/><path d="M9,-9 C9.4,-7.5 10,-6.9 11.5,-6.5 C10,-6.1 9.4,-5.5 9,-4 C8.6,-5.5 8,-6.1 6.5,-6.5 C8,-6.9 8.6,-7.5 9,-9 Z" fill="#1DB7E8" stroke="none"/></g>
-  <text x="70" y="218" class="med-lbl" text-anchor="middle">Memory</text>
-  <circle cx="180" cy="176" r="26" fill="#122030" stroke="#243D56" stroke-width="1.3"/>
-  <g transform="translate(180, 176)" fill="none" stroke="#EFF7FB" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-10 L8,-6.8 V0.5 C8,5.5 4.6,9.2 0,10.8 C-4.6,9.2 -8,5.5 -8,0.5 V-6.8 Z"/><rect x="-3.2" y="-0.6" width="6.4" height="5.2" rx="1.2"/><path d="M-1.8,-0.6 V-2.6 A1.8,1.8 0 0 1 1.8,-2.6 V-0.6"/></g>
-  <text x="180" y="218" class="med-lbl" text-anchor="middle">Win32 Tools</text>
-  <circle cx="290" cy="176" r="26" fill="#122030" stroke="#243D56" stroke-width="1.3"/>
-  <g transform="translate(290, 176)" fill="none" stroke="#EFF7FB" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M-9,5 L-7,-6.5 L-2,-2.2 Q0,-3 2,-2.2 L7,-6.5 L9,5 C9,9.5 5,11 0,11 C-5,11 -9,9.5 -9,5 Z"/><path d="M-4,3.5 Q-2.8,2.2 -1.6,3.5 M1.6,3.5 Q2.8,2.2 4,3.5"/><path d="M-1.8,6.2 Q0,7.8 1.8,6.2"/></g>
-  <text x="290" y="218" class="med-lbl" text-anchor="middle">Nachoneko</text>
+  <circle cx="71.5" cy="177.5" r="25" fill="#07101A"/>
+  <circle cx="70" cy="175" r="25" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
+  <g transform="translate(70, 175)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-6.5" r="2.6" stroke="#38C6F0"/><circle cx="-7.5" cy="5" r="2.3"/><circle cx="7.5" cy="5" r="2.3"/><path d="M-1.5,-4.2 L-6,3 M1.5,-4.2 L6,3 M-5,5 L5,5"/><path d="M9,-9 C9.4,-7.5 10,-6.9 11.5,-6.5 C10,-6.1 9.4,-5.5 9,-4 C8.6,-5.5 8,-6.1 6.5,-6.5 C8,-6.9 8.6,-7.5 9,-9 Z" fill="#38C6F0" stroke="none"/></g>
+  <text x="70" y="216" class="med-lbl" text-anchor="middle">Memory</text>
+  <circle cx="181.5" cy="177.5" r="25" fill="#07101A"/>
+  <circle cx="180" cy="175" r="25" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
+  <g transform="translate(180, 175)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-10 L8,-6.8 V0.5 C8,5.5 4.6,9.2 0,10.8 C-4.6,9.2 -8,5.5 -8,0.5 V-6.8 Z"/><rect x="-3.2" y="-0.6" width="6.4" height="5.2" rx="1.2" stroke="#38C6F0"/><path d="M-1.8,-0.6 V-2.6 A1.8,1.8 0 0 1 1.8,-2.6 V-0.6" stroke="#38C6F0"/></g>
+  <text x="180" y="216" class="med-lbl" text-anchor="middle">Win32 Tools</text>
+  <circle cx="291.5" cy="177.5" r="25" fill="#07101A"/>
+  <circle cx="290" cy="175" r="25" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
+  <g transform="translate(290, 175)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M-9,5 L-7,-6.5 L-2,-2.2 Q0,-3 2,-2.2 L7,-6.5 L9,5 C9,9.5 5,11 0,11 C-5,11 -9,9.5 -9,5 Z"/><path d="M-4.2,3.2 Q-3,2 -1.8,3.2 M1.8,3.2 Q3,2 4.2,3.2"/><path d="M-1.8,6.2 Q0,7.8 1.8,6.2"/><circle cx="-5.5" cy="5.8" r="1.4" fill="#F4AFC4" stroke="none" opacity="0.85"/><circle cx="5.5" cy="5.8" r="1.4" fill="#F4AFC4" stroke="none" opacity="0.85"/><circle cx="5.4" cy="-3.2" r="1.3" fill="#38C6F0" stroke="none"/></g>
+  <text x="290" y="216" class="med-lbl" text-anchor="middle">Nachoneko</text>
 </svg>

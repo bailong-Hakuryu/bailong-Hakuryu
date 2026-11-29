@@ -11,11 +11,11 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/whisper-dark.svg"><img src="./assets/whisper-light.svg" alt="Building long-term memory for agents" width="360"></picture>
 
   <p align="center">
-    <a href="https://xn--9wyy09f.cn"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-blog-dark.svg"><img src="./assets/sns-blog-light.svg" width="44" alt="Blog · 白龙.cn"></picture></a>
+    <a href="https://xn--9wyy09f.cn"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-blog-dark.svg"><img src="./assets/sns-blog-light.svg" width="56" alt="Blog · 白龙.cn"></picture></a>
     &nbsp;&nbsp;
-    <a href="https://x.com/Hakuryubailong"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-x-dark.svg"><img src="./assets/sns-x-light.svg" width="44" alt="X · @Hakuryubailong"></picture></a>
+    <a href="https://x.com/Hakuryubailong"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-x-dark.svg"><img src="./assets/sns-x-light.svg" width="56" alt="X · @Hakuryubailong"></picture></a>
     &nbsp;&nbsp;
-    <a href="mailto:bailong996633@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-mail-dark.svg"><img src="./assets/sns-mail-light.svg" width="44" alt="Mail · bailong996633@gmail.com"></picture></a>
+    <a href="mailto:bailong996633@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-mail-dark.svg"><img src="./assets/sns-mail-light.svg" width="56" alt="Mail · bailong996633@gmail.com"></picture></a>
   </p>
 
   <br>
@@ -26,30 +26,33 @@
     <a href="https://amashiro.com/profile/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-nacho-dark.svg"><img src="./assets/profile-nacho-light.svg" width="360" alt="关于白龙与 Nachoneko"></picture></a>
   </p>
 
-</div>
+  <br>
 
-<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-works-dark.svg"><img src="./assets/sec-works-light.svg" width="340" alt="WORKS 正在做的事"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-works-dark.svg"><img src="./assets/sec-works-light.svg" width="340" alt="WORKS 正在做的事"></picture>
+  <br><br>
 
-<br><br>
+  <p align="center">
+    <a href="https://github.com/bailong-Hakuryu/E.R.I.I"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-erii-dark.svg"><img src="./assets/work-erii-light.svg" width="360" alt="E.R.I.I — 双轨长期记忆引擎"></picture></a>
+    &nbsp;
+    <a href="https://github.com/bailong-Hakuryu/UpdateLock"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-updatelock-dark.svg"><img src="./assets/work-updatelock-light.svg" width="360" alt="UpdateLock — Windows 更新守卫"></picture></a>
+  </p>
 
-<p align="center">
-  <a href="https://github.com/bailong-Hakuryu/E.R.I.I"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-erii-dark.svg"><img src="./assets/work-erii-light.svg" width="360" alt="E.R.I.I — 双轨长期记忆引擎"></picture></a>
-  &nbsp;
-  <a href="https://github.com/bailong-Hakuryu/UpdateLock"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-updatelock-dark.svg"><img src="./assets/work-updatelock-light.svg" width="360" alt="UpdateLock — Windows 更新守卫"></picture></a>
-</p>
+  <p align="center">
+    <a href="https://github.com/bailong-Hakuryu?tab=repositories&q=dsh-"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-dsh-dark.svg"><img src="./assets/work-dsh-light.svg" width="360" alt="DeepSeek Harness — 工程编排与安全门禁双插件"></picture></a>
+    &nbsp;
+    <a href="https://github.com/bailong-Hakuryu/kipfel-wardrobe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-kipfel-dark.svg"><img src="./assets/work-kipfel-light.svg" width="360" alt="Kipfel Wardrobe — L4D2 创意工坊装扮管理工具"></picture></a>
+  </p>
 
-- **[Engineering Control Plane](https://github.com/bailong-Hakuryu/dsh-engineering-control-plane)** & **[Security Assurance](https://github.com/bailong-Hakuryu/dsh-security-assurance)** — DeepSeek Harness 任务编排（`/mission`）与仓库安全评估（`/security`）双插件 · `TypeScript`
-- **[Kipfel Wardrobe](https://github.com/bailong-Hakuryu/kipfel-wardrobe)** — L4D2 创意工坊装扮工具，支持 3D 预览、配饰开关、染色、夜光与一键恢复 · `Python`
+  <p>
+    <sub>DeepSeek Harness 独立仓库：<a href="https://github.com/bailong-Hakuryu/dsh-engineering-control-plane">Engineering Control Plane</a> · <a href="https://github.com/bailong-Hakuryu/dsh-security-assurance">Security Assurance</a></sub>
+  </p>
 
-<br>
+  <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-footprint-dark.svg"><img src="./assets/sec-footprint-light.svg" width="340" alt="FOOTPRINT 足迹与统计"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-footprint-dark.svg"><img src="./assets/sec-footprint-light.svg" width="340" alt="FOOTPRINT 足迹与统计"></picture>
 
-<br><br>
-
-<div align="center">
+  <br><br>
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-contribution-grid-snake-dark.svg"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-contribution-grid-snake.svg" alt="白龙的 GitHub 贡献动画" width="100%"></picture>
 
