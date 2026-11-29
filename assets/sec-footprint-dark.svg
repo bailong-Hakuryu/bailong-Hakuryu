@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="30" viewBox="0 0 340 30" role="img" aria-label="FOOTPRINT 足迹与统计">
+  <style>
+    .en {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      fill: #38C6F0;
+    }
+    .cn {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      fill: #7C97AE;
+    }
+  </style>
+  <text x="16" y="15" class="en">FOOTPRINT</text>
+  <text x="334" y="15" class="cn" text-anchor="end">足迹与统计</text>
+  <line x1="8" y1="23" x2="336" y2="23" stroke="#38C6F0" stroke-width="1.2" opacity="0.85"/>
+  <g transform="translate(7, 23)" fill="#38C6F0">
+    <path d="M0,-4.5 C0.5,-1.5 1.5,-0.5 4.5,0 C1.5,0.5 0.5,1.5 0,4.5 C-0.5,1.5 -1.5,0.5 -4.5,0 C-1.5,-0.5 -0.5,-1.5 0,-4.5 Z"/>
+  </g>
+</svg>

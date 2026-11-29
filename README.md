@@ -1,43 +1,38 @@
 <div align="center">
 
-  <a href="https://github.com/bailong-Hakuryu">
-    <img src="./assets/banner-framed.webp" alt="Nachoneko 猫系主题横幅" width="100%"/>
-  </a>
+  <a href="https://github.com/bailong-Hakuryu"><img src="./assets/banner-framed.webp" alt="Nachoneko 猫系主题横幅" width="100%"></a>
 
-  <br/><br/>
+  <br><br>
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/wordmark-dark.svg"/>
-    <img src="./assets/wordmark-light.svg" alt="白龙 · Hakuryu" width="280"/>
-  </picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/masthead-dark.svg"><img src="./assets/masthead-light.svg" alt="白龙 · Bailong Hakuryu" width="320"></picture>
 
   <p>让 Agent 记得走过的路，也让工具安静地解决问题。</p>
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/whisper-dark.svg"/>
-    <img src="./assets/whisper-light.svg" alt="Building long-term memory for agents" width="400"/>
-  </picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/whisper-dark.svg"><img src="./assets/whisper-light.svg" alt="Building long-term memory for agents" width="360"></picture>
 
-  <p>
-    <sub>
-      <a href="https://xn--9wyy09f.cn">白龙.cn</a>&nbsp; · &nbsp;
-      <a href="https://x.com/Hakuryubailong">X @Hakuryubailong</a>&nbsp; · &nbsp;
-      <a href="mailto:bailong996633@gmail.com">Email</a>
-    </sub>
+  <p align="center">
+    <a href="https://xn--9wyy09f.cn"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-blog-dark.svg"><img src="./assets/sns-blog-light.svg" width="44" alt="Blog · 白龙.cn"></picture></a>
+    &nbsp;&nbsp;
+    <a href="https://x.com/Hakuryubailong"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-x-dark.svg"><img src="./assets/sns-x-light.svg" width="44" alt="X · @Hakuryubailong"></picture></a>
+    &nbsp;&nbsp;
+    <a href="mailto:bailong996633@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-mail-dark.svg"><img src="./assets/sns-mail-light.svg" width="44" alt="Mail · bailong996633@gmail.com"></picture></a>
   </p>
 
-  <br/>
+  <br>
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg"/>
-    <img src="./assets/divider-light.svg" alt="" width="480"/>
-  </picture>
+  <p align="center">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dossier-dark.svg"><img src="./assets/profile-dossier-light.svg" width="360" alt="白龙 STATUS 与 LIKES"></picture>
+    &nbsp;
+    <a href="https://amashiro.com/profile/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-nacho-dark.svg"><img src="./assets/profile-nacho-light.svg" width="360" alt="关于白龙与 Nachoneko"></picture></a>
+  </p>
 
 </div>
 
-<br/>
+<br>
 
-### 正在做的事
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-works-dark.svg"><img src="./assets/sec-works-light.svg" width="340" alt="WORKS 正在做的事"></picture>
+
+<br><br>
 
 <p align="center">
   <a href="https://github.com/bailong-Hakuryu/E.R.I.I"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-erii-dark.svg"><img src="./assets/work-erii-light.svg" width="360" alt="E.R.I.I — 双轨长期记忆引擎"></picture></a>
@@ -48,72 +43,37 @@
 - **[Engineering Control Plane](https://github.com/bailong-Hakuryu/dsh-engineering-control-plane)** & **[Security Assurance](https://github.com/bailong-Hakuryu/dsh-security-assurance)** — DeepSeek Harness 任务编排（`/mission`）与仓库安全评估（`/security`）双插件 · `TypeScript`
 - **[Kipfel Wardrobe](https://github.com/bailong-Hakuryu/kipfel-wardrobe)** — L4D2 创意工坊装扮工具，支持 3D 预览、配饰开关、染色、夜光与一键恢复 · `Python`
 
-<br/>
+<br>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg"/>
-    <img src="./assets/divider-light.svg" alt="" width="480"/>
-  </picture>
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sec-footprint-dark.svg"><img src="./assets/sec-footprint-light.svg" width="340" alt="FOOTPRINT 足迹与统计"></picture>
 
-<br/>
-
-### 关于我
-
-<a href="https://amashiro.com/profile/">
-  <img align="right" width="96" src="./assets/nachoneko-sticker.png" alt="Nachoneko 猫娘贴纸"/>
-</a>
-
-你好，我是白龙，在研究 **Agent 长期记忆** 与 **工程控制面**，也会做一些 **Windows 原生小工具**。
-
-比起堆叠功能，更在意系统能否真正复用过去的经验，以及工具是否原生、克制、随时可回退。写代码之外，喜欢 [Nachoneko / 甘城なつき](https://amashiro.com/profile/) 笔下柔软、清亮的猫系世界。
-
-<sub>常用栈：Python · TypeScript · C++ · PowerShell &nbsp;—&nbsp; Context first, evidence driven, quiet tooling, reversible.</sub>
-
-<br clear="both"/>
-<br/>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg"/>
-    <img src="./assets/divider-light.svg" alt="" width="480"/>
-  </picture>
-</div>
-
-<br/>
-
-### 足迹
+<br><br>
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-contribution-grid-snake-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-contribution-grid-snake.svg" alt="白龙的 GitHub 贡献动画" width="100%"/>
-</picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-contribution-grid-snake-dark.svg"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-contribution-grid-snake.svg" alt="白龙的 GitHub 贡献动画" width="100%"></picture>
 
-<br/><br/>
+  <br><br>
 
-<p align="center">
-  <a href="https://github.com/bailong-Hakuryu?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-overview-dark.svg"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-overview-light.svg" width="360" alt="工程概览"></picture></a>
-  &nbsp;
-  <a href="https://github.com/bailong-Hakuryu?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-stack-dark.svg"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-stack-light.svg" width="360" alt="原创代码构成"></picture></a>
-</p>
+  <p align="center">
+    <a href="https://github.com/bailong-Hakuryu?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-overview-dark.svg"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-overview-light.svg" width="360" alt="OVERVIEW 工程概览"></picture></a>
+    &nbsp;
+    <a href="https://github.com/bailong-Hakuryu?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-stack-dark.svg"><img src="https://raw.githubusercontent.com/bailong-Hakuryu/bailong-Hakuryu/output/github-stack-light.svg" width="360" alt="CODE STACK 原创代码构成"></picture></a>
+  </p>
 
-<br/>
+  <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/signoff-dark.svg"/>
-  <img src="./assets/signoff-light.svg" alt="谢谢你路过这间小小的代码房间，またね，下一段记忆见" width="280"/>
-</picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/signoff-dark.svg"><img src="./assets/signoff-light.svg" width="340" alt="谢谢你路过这间小小的代码房间，またね，下一段记忆见"></picture>
 
-<p>
-  <sub>
-    <a href="https://xn--9wyy09f.cn">Blog</a>&nbsp; · &nbsp;
-    <a href="https://x.com/Hakuryubailong">X</a>&nbsp; · &nbsp;
-    <a href="mailto:bailong996633@gmail.com">Mail</a>&nbsp; · &nbsp;
-    <a href="https://github.com/bailong-Hakuryu">GitHub</a>
-  </sub>
-</p>
+  <p>
+    <sub>
+      <a href="https://xn--9wyy09f.cn">白龙.cn</a>&nbsp; · &nbsp;
+      <a href="https://x.com/Hakuryubailong">X</a>&nbsp; · &nbsp;
+      <a href="mailto:bailong996633@gmail.com">Mail</a>&nbsp; · &nbsp;
+      <a href="https://github.com/bailong-Hakuryu">GitHub</a>
+      <br>
+      Visual inspiration: <a href="https://amashiro.com/profile/">Nachoneko / 甘城なつき</a> ♡
+    </sub>
+  </p>
 
 </div>

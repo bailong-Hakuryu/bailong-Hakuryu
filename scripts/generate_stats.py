@@ -24,43 +24,47 @@ MAX_DISPLAY_LANGS = 6
 
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
-        "surface": "#FAFDFE",
-        "border": "#DCE8EE",
-        "divider": "#E8F1F5",
-        "title": "#1C2E3D",
-        "numeral": "#215B6E",
-        "body": "#3D556A",
-        "muted": "#6E8599",
-        "bar_bg": "#E9F1F5",
+        "surface": "#FFFFFF",
+        "cloud": "#EAF7FD",
+        "border": "#D4ECF7",
+        "divider": "#E5F3FA",
+        "cyan": "#1DB7E8",
+        "title": "#223244",
+        "numeral": "#1498C6",
+        "body": "#3B5268",
+        "muted": "#72899E",
+        "bar_bg": "#E9F5FB",
         "lang_colors": {
-            "TypeScript": "#26657A",
-            "Python": "#4F6D8E",
-            "C++": "#67B7C9",
-            "JavaScript": "#8AA8C0",
-            "PowerShell": "#A7BECF",
-            "CSS": "#9AB6C7",
-            "CMake": "#B5C8D6",
-            "Other": "#C8D6E0",
+            "TypeScript": "#1DB7E8",
+            "Python": "#3A8FD6",
+            "C++": "#5ECDF0",
+            "JavaScript": "#7FA8D4",
+            "PowerShell": "#9EC2DF",
+            "CSS": "#96C7E0",
+            "CMake": "#B2D3E6",
+            "Other": "#C8DFEC",
         },
     },
     "dark": {
-        "surface": "#111822",
-        "border": "#212F40",
-        "divider": "#1B2838",
-        "title": "#E8F1F7",
-        "numeral": "#9AD4E2",
-        "body": "#B4C6D6",
-        "muted": "#7C93A8",
-        "bar_bg": "#1B2838",
+        "surface": "#0F1824",
+        "cloud": "#142638",
+        "border": "#1F354C",
+        "divider": "#1B2E42",
+        "cyan": "#38C6F0",
+        "title": "#EFF7FB",
+        "numeral": "#5CD4F6",
+        "body": "#BDD0DF",
+        "muted": "#7C97AE",
+        "bar_bg": "#182A3D",
         "lang_colors": {
-            "TypeScript": "#76C2D3",
-            "Python": "#5594B0",
-            "C++": "#89A6C4",
-            "JavaScript": "#A9C4D9",
-            "PowerShell": "#64829E",
-            "CSS": "#7F9DB5",
-            "CMake": "#5D778F",
-            "Other": "#475E73",
+            "TypeScript": "#38C6F0",
+            "Python": "#4DA6E0",
+            "C++": "#76D8F6",
+            "JavaScript": "#8AB6DB",
+            "PowerShell": "#5E87AD",
+            "CSS": "#76A0C4",
+            "CMake": "#53799B",
+            "Other": "#3F5E7A",
         },
     },
 }
@@ -263,20 +267,27 @@ def render_overview_svg(m: dict[str, Any], theme_key: str) -> str:
             f'  <text x="{x}" y="{y + 31}" class="sub">{escape(sub)}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="182" viewBox="0 0 360 182" role="img" aria-label="工程概览">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="184" viewBox="0 0 360 184" role="img" aria-label="工程概览">
+  <defs>
+    <clipPath id="ov-clip"><rect x="0.8" y="0.8" width="358.4" height="182.4" rx="16"/></clipPath>
+  </defs>
   <style>
     text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
-    .hd {{ font-size: 13px; font-weight: 700; fill: {t["title"]}; }}
+    .hd {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; fill: {t["cyan"]}; }}
     .meta {{ font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 10.5px; fill: {t["muted"]}; }}
-    .num {{ font-size: 20px; font-weight: 700; fill: {t["numeral"]}; }}
-    .lbl {{ font-size: 11.5px; font-weight: 600; fill: {t["body"]}; }}
+    .num {{ font-size: 20px; font-weight: 800; fill: {t["numeral"]}; }}
+    .lbl {{ font-size: 11.5px; font-weight: 600; fill: {t["title"]}; }}
     .sub {{ font-size: 10.5px; fill: {t["muted"]}; }}
   </style>
 
-  <rect x="0.6" y="0.6" width="358.8" height="180.8" rx="12" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.1"/>
-  <text x="22" y="29" class="hd">工程概览</text>
+  <rect x="0.8" y="0.8" width="358.4" height="182.4" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <path d="M0,0 L150,0 Q118,38 66,46 Q26,52 0,80 Z" fill="{t["cloud"]}" clip-path="url(#ov-clip)"/>
+  <text x="26" y="29" class="hd">OVERVIEW</text>
   <text x="338" y="29" class="meta" text-anchor="end">{escape(m["updated_date"])}</text>
-  <line x1="22" y1="43" x2="338" y2="43" stroke="{t["divider"]}" stroke-width="1"/>
+  <line x1="20" y1="36" x2="340" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
+  <g transform="translate(20, 36)" fill="{t["cyan"]}">
+    <path d="M0,-3.6 C0.4,-1.2 1.2,-0.4 3.6,0 C1.2,0.4 0.4,1.2 0,3.6 C-0.4,1.2 -1.2,0.4 -3.6,0 C-1.2,-0.4 -0.4,-1.2 0,-3.6 Z"/>
+  </g>
 {chr(10).join(cells_xml)}
 </svg>
 '''
@@ -285,7 +296,7 @@ def render_overview_svg(m: dict[str, Any], theme_key: str) -> str:
 def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
     t = THEMES[theme_key]
     langs = m["languages"]
-    bar_x, bar_y, bar_w, bar_h = 22.0, 56.0, 316.0, 6.0
+    bar_x, bar_y, bar_w, bar_h = 22.0, 52.0, 316.0, 6.5
 
     segs = []
     cx = bar_x
@@ -301,7 +312,7 @@ def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
 
     rows = []
     for idx, item in enumerate(langs[:MAX_DISPLAY_LANGS]):
-        y = 82 + idx * 16.5
+        y = 79 + idx * 17.0
         col = t["lang_colors"].get(item["name"], t["lang_colors"]["Other"])
         meta = (
             item.get("label") or "Misc"
@@ -315,25 +326,30 @@ def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
             f'  <text x="338" y="{y:.1f}" class="lpct" text-anchor="end">{item["pct"]:.1f}%</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="182" viewBox="0 0 360 182" role="img" aria-label="原创代码构成">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="184" viewBox="0 0 360 184" role="img" aria-label="原创代码构成">
   <defs>
-    <clipPath id="st-bar"><rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3"/></clipPath>
+    <clipPath id="st-clip"><rect x="0.8" y="0.8" width="358.4" height="182.4" rx="16"/></clipPath>
+    <clipPath id="st-bar"><rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3.2"/></clipPath>
   </defs>
   <style>
     text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }}
-    .hd {{ font-size: 13px; font-weight: 700; fill: {t["title"]}; }}
+    .hd {{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; fill: {t["cyan"]}; }}
     .meta {{ font-size: 10.5px; fill: {t["muted"]}; }}
     .lname {{ font-size: 11.5px; font-weight: 600; fill: {t["body"]}; }}
     .lmeta {{ font-size: 10.5px; fill: {t["muted"]}; }}
     .lpct {{ font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 11.2px; font-weight: 600; fill: {t["title"]}; }}
   </style>
 
-  <rect x="0.6" y="0.6" width="358.8" height="180.8" rx="12" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.1"/>
-  <text x="22" y="29" class="hd">原创代码构成</text>
+  <rect x="0.8" y="0.8" width="358.4" height="182.4" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <path d="M235,0 L360,0 L360,64 Q305,54 270,28 Q248,12 235,0 Z" fill="{t["cloud"]}" clip-path="url(#st-clip)"/>
+  <text x="26" y="29" class="hd">CODE STACK</text>
   <text x="338" y="29" class="meta" text-anchor="end">{m["original_count"]} 个原创项目加权</text>
-  <line x1="22" y1="43" x2="338" y2="43" stroke="{t["divider"]}" stroke-width="1"/>
+  <line x1="20" y1="36" x2="340" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
+  <g transform="translate(20, 36)" fill="{t["cyan"]}">
+    <path d="M0,-3.6 C0.4,-1.2 1.2,-0.4 3.6,0 C1.2,0.4 0.4,1.2 0,3.6 C-0.4,1.2 -1.2,0.4 -3.6,0 C-1.2,-0.4 -0.4,-1.2 0,-3.6 Z"/>
+  </g>
 
-  <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3" fill="{t["bar_bg"]}"/>
+  <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3.2" fill="{t["bar_bg"]}"/>
   <g clip-path="url(#st-bar)">
 {chr(10).join(segs)}
   </g>

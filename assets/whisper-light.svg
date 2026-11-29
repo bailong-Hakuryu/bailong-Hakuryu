@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="26" viewBox="0 0 400 26" role="img" aria-label="关于记忆、工具与猫的短句">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="24" viewBox="0 0 360 24" role="img" aria-label="关于记忆、工具与猫的短句">
   <style>
     .line {
       font-family: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "PingFang SC", "Microsoft YaHei", monospace;
-      font-size: 12.2px;
+      font-size: 11.8px;
       font-weight: 500;
-      fill: #4A6B80;
+      fill: #4A7288;
       text-anchor: middle;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -12,10 +12,10 @@
       .line-0 { display: inline; opacity: 1 !important; }
     }
   </style>
-  <text x="200" y="18.5" class="line line-0" opacity="1">Building long-term memory for agents<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.131818;0.159091;0.974242;1"/></text>
-  <text x="200" y="18.5" class="line line-1" opacity="0">Quiet, native, reversible tools for Windows<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.166667;0.192424;0.298485;0.325758;1"/></text>
-  <text x="200" y="18.5" class="line line-2" opacity="0">代码、记忆，还有一点猫<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.333333;0.359091;0.465152;0.492424;1"/></text>
-  <text x="200" y="18.5" class="line line-3" opacity="0">Context first · Evidence driven · Reversible<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.500000;0.525758;0.631818;0.659091;1"/></text>
-  <text x="200" y="18.5" class="line line-4" opacity="0">Coding until Nachoneko says I&#x27;m doing well.<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.666667;0.692424;0.798485;0.825758;1"/></text>
-  <text x="200" y="18.5" class="line line-5" opacity="0">One more clean commit won&#x27;t hurt.<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.833333;0.859091;0.965152;0.992424;1"/></text>
+  <text x="180" y="17.5" class="line line-0" opacity="1">Building long-term memory for agents<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.131818;0.159091;0.974242;1"/></text>
+  <text x="180" y="17.5" class="line line-1" opacity="0">Quiet, native, reversible tools for Windows<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.166667;0.192424;0.298485;0.325758;1"/></text>
+  <text x="180" y="17.5" class="line line-2" opacity="0">代码、记忆，还有一点猫<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.333333;0.359091;0.465152;0.492424;1"/></text>
+  <text x="180" y="17.5" class="line line-3" opacity="0">Context first · Evidence driven · Reversible<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.500000;0.525758;0.631818;0.659091;1"/></text>
+  <text x="180" y="17.5" class="line line-4" opacity="0">Coding until Nachoneko says I&#x27;m doing well.<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.666667;0.692424;0.798485;0.825758;1"/></text>
+  <text x="180" y="17.5" class="line line-5" opacity="0">One more clean commit won&#x27;t hurt.<animate attributeName="opacity" dur="33.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.833333;0.859091;0.965152;0.992424;1"/></text>
 </svg>

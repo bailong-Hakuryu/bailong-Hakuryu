@@ -1,32 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="124" viewBox="0 0 360 124" role="img" aria-labelledby="wt wd">
-  <title id="wt">UpdateLock — Windows 更新守卫</title>
-  <desc id="wd">基于原生 Win32 API 与 NTFS ACL 的更新守卫，安静暂停或恢复微信等软件的自动更新。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="136" viewBox="0 0 360 136" role="img" aria-labelledby="wt wd">
+  <title id="wt">UpdateLock — Windows 更新守卫 · Native ACL</title>
+  <desc id="wd">基于原生 Win32 API 与 NTFS ACL 的更新守卫，安静暂停或恢复微信等软件自动更新，清晰可逆。</desc>
+  <defs>
+    <clipPath id="wk-clip"><rect x="0.8" y="0.8" width="358.4" height="134.4" rx="16"/></clipPath>
+  </defs>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-    .w-title { font-size: 15.5px; font-weight: 700; fill: #1C2E3D; }
-    .w-lang { font-size: 11.5px; font-weight: 500; fill: #6E8599; }
-    .w-body { font-size: 12.2px; font-weight: 400; fill: #3D556A; }
-    .w-meta {
-      font-family: "Cascadia Code", "SFMono-Regular", Consolas, sans-serif;
-      font-size: 10.5px;
-      fill: #6E8599;
-    }
+    .w-title { font-size: 15.5px; font-weight: 800; fill: #223244; }
+    .w-sub { font-size: 10.8px; font-weight: 500; fill: #72899E; }
+    .w-body { font-size: 12.1px; font-weight: 400; fill: #3B5268; }
+    .w-pill { font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; fill: #1498C6; }
+    .w-meta { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 10.4px; fill: #72899E; }
   </style>
 
-  <rect x="0.6" y="0.6" width="358.8" height="122.8" rx="12" fill="#FAFDFE" stroke="#DCE8EE" stroke-width="1.1"/>
+  <rect x="0.8" y="0.8" width="358.4" height="134.4" rx="16" fill="#FFFFFF" stroke="#D4ECF7" stroke-width="1.2"/>
+  <path d="M250,0 L360,0 L360,72 Q305,62 272,32 Q256,16 250,0 Z" fill="#EAF7FD" clip-path="url(#wk-clip)"/>
 
-  <!-- Subtle minimal 14px line mark + Title + Language -->
-  <g transform="translate(22, 20)" stroke="#4F6D8E" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 1 L12.2 3.1 V7.2 C12.2 10.4 10 12.8 7 14 C4 12.8 1.8 10.4 1.8 7.2 V3.1 Z"/><path d="M5.2 7.5 L6.5 8.8 L9.1 6.1"/>
+  <!-- Circular line-art medallion matching LIKES aesthetic -->
+  <circle cx="38" cy="36" r="19" fill="#FFFFFF" stroke="#D5EAF5" stroke-width="1.25"/>
+  <g transform="translate(38, 36)" fill="none" stroke="#223244" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0,-9 L7.2,-6 V0.6 C7.2,5 4.2,8.4 0,9.8 C-4.2,8.4 -7.2,5 -7.2,0.6 V-6 Z"/><path d="M-2.6,0.8 L-0.6,2.8 L3.2,-1.4"/>
   </g>
-  <text x="44" y="32" class="w-title">UpdateLock</text>
-  <circle cx="304" cy="27.5" r="3.2" fill="#4F6D8E"/>
-  <text x="338" y="31.5" class="w-lang" text-anchor="end">C++</text>
 
-  <!-- Two airy description lines -->
-  <text x="22" y="60" class="w-body">基于原生 Win32 API 与 NTFS ACL 的更新守卫，</text>
-  <text x="22" y="80" class="w-body">安静暂停或恢复微信等软件的自动更新。</text>
+  <text x="68" y="33" class="w-title">UpdateLock</text>
+  <text x="68" y="49" class="w-sub">Windows 更新守卫 · Native ACL</text>
 
-  <!-- Quiet bottom metadata (no pill borders) -->
-  <text x="22" y="105" class="w-meta">Win32 API  ·  NTFS ACL  ·  PowerShell</text>
+  <!-- Soft sky-cyan language tag -->
+  <rect x="294" y="20" width="44" height="20" rx="10" fill="#E6F6FD"/>
+  <text x="316.0" y="33.5" class="w-pill" text-anchor="middle">C++</text>
+
+  <!-- Description -->
+  <text x="22" y="79" class="w-body">基于原生 Win32 API 与 NTFS ACL 的更新守卫，</text>
+  <text x="22" y="98" class="w-body">安静暂停或恢复微信等软件自动更新，清晰可逆。</text>
+
+  <!-- Footer tag line + sparkle -->
+  <line x1="22" y1="109" x2="338" y2="109" stroke="#E5F3FA" stroke-width="1"/>
+  <text x="22" y="125" class="w-meta">Win32 API · NTFS ACL · PowerShell</text>
+  <g transform="translate(334, 121.5) scale(0.68)" fill="#1DB7E8" opacity="0.85">
+    <path d="M0,-5.5 C0.6,-1.8 1.8,-0.6 5.5,0 C1.8,0.6 0.6,1.8 0,5.5 C-0.6,1.8 -1.8,0.6 -5.5,0 C-1.8,-0.6 -0.6,-1.8 0,-5.5 Z"/>
+  </g>
 </svg>
