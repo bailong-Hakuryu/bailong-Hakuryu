@@ -1,0 +1,2 @@
+scripts/** linguist-detectable=false
+*.svg linguist-detectable=false

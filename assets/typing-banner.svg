@@ -1,194 +1,245 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="64" viewBox="0 0 760 64" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="60" viewBox="0 0 760 60" role="img" aria-labelledby="title desc">
   <title id="title">白龙的动态打字介绍</title>
-  <desc id="desc">十六句关于开发、好奇心、Nachoneko 与猫的短句交错显示。</desc>
+  <desc id="desc">十二句关于 Agent 记忆、Windows 原生工具、工程门禁与猫系世界的短句交错显示。</desc>
 
   <defs>
-    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="640" y2="0">
-      <stop offset="0" stop-color="#2F7F90"/>
-      <stop offset=".54" stop-color="#536F9D"/>
-      <stop offset="1" stop-color="#72B8C4"/>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="660" y2="0">
+      <stop offset="0%" stop-color="#236B7B"/>
+      <stop offset="52%" stop-color="#486592"/>
+      <stop offset="100%" stop-color="#5BA3B0"/>
     </linearGradient>
-    <clipPath id="clip1"><rect class="reveal reveal1" x="216" y="0" width="328" height="64"/></clipPath>
-    <clipPath id="clip2"><rect class="reveal reveal2" x="186" y="0" width="389" height="64"/></clipPath>
-    <clipPath id="clip3"><rect class="reveal reveal3" x="113" y="0" width="535" height="64"/></clipPath>
-    <clipPath id="clip4"><rect class="reveal reveal4" x="216" y="0" width="328" height="64"/></clipPath>
-    <clipPath id="clip5"><rect class="reveal reveal5" x="113" y="0" width="535" height="64"/></clipPath>
-    <clipPath id="clip6"><rect class="reveal reveal6" x="168" y="0" width="425" height="64"/></clipPath>
-    <clipPath id="clip7"><rect class="reveal reveal7" x="235" y="0" width="291" height="64"/></clipPath>
-    <clipPath id="clip8"><rect class="reveal reveal8" x="204" y="0" width="352" height="64"/></clipPath>
-    <clipPath id="clip9"><rect class="reveal reveal9" x="88" y="0" width="584" height="64"/></clipPath>
-    <clipPath id="clip10"><rect class="reveal reveal10" x="46" y="0" width="669" height="64"/></clipPath>
-    <clipPath id="clip11"><rect class="reveal reveal11" x="62" y="0" width="636" height="64"/></clipPath>
-    <clipPath id="clip12"><rect class="reveal reveal12" x="168" y="0" width="425" height="64"/></clipPath>
-    <clipPath id="clip13"><rect class="reveal reveal13" x="265" y="0" width="230" height="64"/></clipPath>
-    <clipPath id="clip14"><rect class="reveal reveal14" x="174" y="0" width="413" height="64"/></clipPath>
-    <clipPath id="clip15"><rect class="reveal reveal15" x="101" y="0" width="559" height="64"/></clipPath>
-    <clipPath id="clip16"><rect class="reveal reveal16" x="210" y="0" width="340" height="64"/></clipPath>
+    <mask id="m0">
+      <rect x="170.1" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;419.8;419.8;0;0"
+                 keyTimes="0;0.000208;0.044792;0.073958;0.081667;1"/>
+      </rect>
+    </mask>
+    <mask id="m1">
+      <rect x="130.1" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;499.8;499.8;0;0"
+                 keyTimes="0;0.083333;0.128125;0.157292;0.165000;1"/>
+      </rect>
+    </mask>
+    <mask id="m2">
+      <rect x="130.1" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;499.8;499.8;0;0"
+                 keyTimes="0;0.166667;0.211458;0.240625;0.248333;1"/>
+      </rect>
+    </mask>
+    <mask id="m3">
+      <rect x="124.4" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;511.2;511.2;0;0"
+                 keyTimes="0;0.250000;0.294792;0.323958;0.331667;1"/>
+      </rect>
+    </mask>
+    <mask id="m4">
+      <rect x="130.1" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;499.8;499.8;0;0"
+                 keyTimes="0;0.333333;0.378125;0.407292;0.415000;1"/>
+      </rect>
+    </mask>
+    <mask id="m5">
+      <rect x="118.6" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;522.7;522.7;0;0"
+                 keyTimes="0;0.416667;0.461458;0.490625;0.498333;1"/>
+      </rect>
+    </mask>
+    <mask id="m6">
+      <rect x="267.3" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;225.4;225.4;0;0"
+                 keyTimes="0;0.500000;0.544792;0.573958;0.581667;1"/>
+      </rect>
+    </mask>
+    <mask id="m7">
+      <rect x="198.7" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;362.6;362.6;0;0"
+                 keyTimes="0;0.583333;0.628125;0.657292;0.665000;1"/>
+      </rect>
+    </mask>
+    <mask id="m8">
+      <rect x="147.2" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;465.5;465.5;0;0"
+                 keyTimes="0;0.666667;0.711458;0.740625;0.748333;1"/>
+      </rect>
+    </mask>
+    <mask id="m9">
+      <rect x="130.1" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;499.8;499.8;0;0"
+                 keyTimes="0;0.750000;0.794792;0.823958;0.831667;1"/>
+      </rect>
+    </mask>
+    <mask id="m10">
+      <rect x="181.6" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;396.9;396.9;0;0"
+                 keyTimes="0;0.833333;0.878125;0.907292;0.915000;1"/>
+      </rect>
+    </mask>
+    <mask id="m11">
+      <rect x="187.2" y="0" width="0" height="60" fill="#FFFFFF">
+        <animate attributeName="width" dur="48s" repeatCount="indefinite"
+                 values="0;0;385.5;385.5;0;0"
+                 keyTimes="0;0.916667;0.961458;0.990625;0.998333;1"/>
+      </rect>
+    </mask>
   </defs>
 
   <style>
     .copy {
       fill: url(#ink);
-      font-family: "Cascadia Code", "SFMono-Regular", "Microsoft YaHei", monospace;
+      font-family: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "Microsoft YaHei", monospace;
       font-weight: 600;
-      letter-spacing: .1px;
       text-anchor: middle;
     }
-    .item { opacity: 0; animation: show 64s linear var(--delay) infinite; }
     .cursor { fill: #2F7F90; }
-    .item1 { --delay: -2.8s; opacity: 1; }
-    .reveal1 { --delay: -2.8s; animation: reveal1 64s steps(26, end) var(--delay) infinite; }
-    .cursor1 { animation: move1 64s steps(26, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal1 { 0% { width: 0; } 4.14063% , 5.96875% { width: 328px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move1 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(328px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item2 { --delay: 1.2000000000000002s;  }
-    .reveal2 { --delay: 1.2000000000000002s; animation: reveal2 64s steps(31, end) var(--delay) infinite; }
-    .cursor2 { animation: move2 64s steps(31, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal2 { 0% { width: 0; } 4.14063% , 5.96875% { width: 389px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move2 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(389px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item3 { --delay: 5.2s;  }
-    .reveal3 { --delay: 5.2s; animation: reveal3 64s steps(43, end) var(--delay) infinite; }
-    .cursor3 { animation: move3 64s steps(43, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal3 { 0% { width: 0; } 4.14063% , 5.96875% { width: 535px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move3 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(535px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item4 { --delay: 9.2s;  }
-    .reveal4 { --delay: 9.2s; animation: reveal4 64s steps(26, end) var(--delay) infinite; }
-    .cursor4 { animation: move4 64s steps(26, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal4 { 0% { width: 0; } 4.14063% , 5.96875% { width: 328px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move4 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(328px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item5 { --delay: 13.2s;  }
-    .reveal5 { --delay: 13.2s; animation: reveal5 64s steps(43, end) var(--delay) infinite; }
-    .cursor5 { animation: move5 64s steps(43, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal5 { 0% { width: 0; } 4.14063% , 5.96875% { width: 535px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move5 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(535px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item6 { --delay: 17.2s;  }
-    .reveal6 { --delay: 17.2s; animation: reveal6 64s steps(34, end) var(--delay) infinite; }
-    .cursor6 { animation: move6 64s steps(34, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal6 { 0% { width: 0; } 4.14063% , 5.96875% { width: 425px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move6 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(425px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item7 { --delay: 21.2s;  }
-    .reveal7 { --delay: 21.2s; animation: reveal7 64s steps(23, end) var(--delay) infinite; }
-    .cursor7 { animation: move7 64s steps(23, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal7 { 0% { width: 0; } 4.14063% , 5.96875% { width: 291px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move7 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(291px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item8 { --delay: 25.2s;  }
-    .reveal8 { --delay: 25.2s; animation: reveal8 64s steps(28, end) var(--delay) infinite; }
-    .cursor8 { animation: move8 64s steps(28, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal8 { 0% { width: 0; } 4.14063% , 5.96875% { width: 352px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move8 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(352px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item9 { --delay: 29.2s;  }
-    .reveal9 { --delay: 29.2s; animation: reveal9 64s steps(47, end) var(--delay) infinite; }
-    .cursor9 { animation: move9 64s steps(47, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal9 { 0% { width: 0; } 4.14063% , 5.96875% { width: 584px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move9 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(584px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item10 { --delay: 33.2s;  }
-    .reveal10 { --delay: 33.2s; animation: reveal10 64s steps(60, end) var(--delay) infinite; }
-    .cursor10 { animation: move10 64s steps(60, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal10 { 0% { width: 0; } 4.14063% , 5.96875% { width: 669px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move10 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(669px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item11 { --delay: 37.2s;  }
-    .reveal11 { --delay: 37.2s; animation: reveal11 64s steps(54, end) var(--delay) infinite; }
-    .cursor11 { animation: move11 64s steps(54, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal11 { 0% { width: 0; } 4.14063% , 5.96875% { width: 636px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move11 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(636px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item12 { --delay: 41.2s;  }
-    .reveal12 { --delay: 41.2s; animation: reveal12 64s steps(34, end) var(--delay) infinite; }
-    .cursor12 { animation: move12 64s steps(34, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal12 { 0% { width: 0; } 4.14063% , 5.96875% { width: 425px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move12 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(425px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item13 { --delay: 45.2s;  }
-    .reveal13 { --delay: 45.2s; animation: reveal13 64s steps(12, end) var(--delay) infinite; }
-    .cursor13 { animation: move13 64s steps(12, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal13 { 0% { width: 0; } 4.14063% , 5.96875% { width: 230px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move13 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(230px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item14 { --delay: 49.2s;  }
-    .reveal14 { --delay: 49.2s; animation: reveal14 64s steps(33, end) var(--delay) infinite; }
-    .cursor14 { animation: move14 64s steps(33, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal14 { 0% { width: 0; } 4.14063% , 5.96875% { width: 413px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move14 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(413px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item15 { --delay: 53.2s;  }
-    .reveal15 { --delay: 53.2s; animation: reveal15 64s steps(45, end) var(--delay) infinite; }
-    .cursor15 { animation: move15 64s steps(45, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal15 { 0% { width: 0; } 4.14063% , 5.96875% { width: 559px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move15 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(559px); } 6.23438%, 100% { transform: translateX(0); } }
-    .item16 { --delay: 57.2s;  }
-    .reveal16 { --delay: 57.2s; animation: reveal16 64s steps(27, end) var(--delay) infinite; }
-    .cursor16 { animation: move16 64s steps(27, end) var(--delay) infinite, blink .8s step-end infinite; }
-    @keyframes reveal16 { 0% { width: 0; } 4.14063% , 5.96875% { width: 340px; } 6.23438%, 100% { width: 0; } }
-    @keyframes move16 { 0% { transform: translateX(0); } 4.14063%, 5.96875% { transform: translateX(340px); } 6.23438%, 100% { transform: translateX(0); } }
-    @keyframes show { 0%, 5.96875% { opacity: 1; } 6.23438%, 100% { opacity: 0; } }
-    @keyframes blink { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
-
     @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; }
       .item { display: none; }
-      .item1 { display: inline; opacity: 1; }
+      .item-0 { display: inline; opacity: 1 !important; }
+      .item-0 .copy { mask: none !important; }
       .cursor { display: none; }
     }
   </style>
 
-  <g class="item item1">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip1)">Building memory for agents</text>
-    <rect class="cursor cursor1" x="214" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-0" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.000208;0.001667;0.073958;0.081667;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m0)">Building long-term memory for agents</text>
+    <rect class="cursor" x="172.6" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;415.8 0;415.8 0;0 0;0 0"
+                        keyTimes="0;0.000208;0.044792;0.073958;0.081667;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item2">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip2)">sudo make me a better developer</text>
-    <rect class="cursor cursor2" x="184" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-1" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.083333;0.085000;0.157292;0.165000;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m1)">Quiet, native, reversible tools for Windows</text>
+    <rect class="cursor" x="132.6" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;495.8 0;495.8 0;0 0;0 0"
+                        keyTimes="0;0.083333;0.128125;0.157292;0.165000;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item3">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip3)">Coding until Nachoneko says I'm doing well.</text>
-    <rect class="cursor cursor3" x="111" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-2" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.166667;0.168333;0.240625;0.248333;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m2)">Coding until Nachoneko says I&#x27;m doing well.</text>
+    <rect class="cursor" x="132.6" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;495.8 0;495.8 0;0 0;0 0"
+                        keyTimes="0;0.166667;0.211458;0.240625;0.248333;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item4">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip4)">404: Motivation not found.</text>
-    <rect class="cursor cursor4" x="214" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-3" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.250000;0.251667;0.323958;0.331667;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m3)">Context first · Evidence driven · Reversible</text>
+    <rect class="cursor" x="126.9" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;507.2 0;507.2 0;0 0;0 0"
+                        keyTimes="0;0.250000;0.294792;0.323958;0.331667;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item5">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip5)">Powered by code, curiosity, and cat energy.</text>
-    <rect class="cursor cursor5" x="111" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-4" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.333333;0.335000;0.407292;0.415000;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m4)">Powered by code, curiosity, and cat energy.</text>
+    <rect class="cursor" x="132.6" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;495.8 0;495.8 0;0 0;0 0"
+                        keyTimes="0;0.333333;0.378125;0.407292;0.415000;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item6">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip6)">Compiling thoughts into reality...</text>
-    <rect class="cursor cursor6" x="166" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-5" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.416667;0.418333;0.490625;0.498333;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m5)">Guarding releases &amp; security with quiet rigor</text>
+    <rect class="cursor" x="121.1" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;518.7 0;518.7 0;0 0;0 0"
+                        keyTimes="0;0.416667;0.461458;0.490625;0.498333;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item7">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip7)">Quiet tools for Windows</text>
-    <rect class="cursor cursor7" x="233" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-6" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.500000;0.501667;0.573958;0.581667;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m6)">代码、记忆，还有一点猫</text>
+    <rect class="cursor" x="269.8" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;221.4 0;221.4 0;0 0;0 0"
+                        keyTimes="0;0.500000;0.544792;0.573958;0.581667;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item8">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip8)">Currently debugging my life.</text>
-    <rect class="cursor cursor8" x="202" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-7" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.583333;0.585000;0.657292;0.665000;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m7)">sudo make me a better developer</text>
+    <rect class="cursor" x="201.2" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;358.6 0;358.6 0;0 0;0 0"
+                        keyTimes="0;0.583333;0.628125;0.657292;0.665000;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item9">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip9)">Professional developer. Amateur cat enthusiast.</text>
-    <rect class="cursor cursor9" x="86" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-8" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.666667;0.668333;0.740625;0.748333;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m8)">Writing code while waiting for headpats.</text>
+    <rect class="cursor" x="149.7" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;461.5 0;461.5 0;0 0;0 0"
+                        keyTimes="0;0.666667;0.711458;0.740625;0.748333;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item10">
-    <text class="copy" x="380" y="42" font-size="18" clip-path="url(#clip10)">Powered by curiosity, Nachoneko, and questionable decisions.</text>
-    <rect class="cursor cursor10" x="44" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-9" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.750000;0.751667;0.823958;0.831667;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m9)">Compiling experience into lasting memory...</text>
+    <rect class="cursor" x="132.6" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;495.8 0;495.8 0;0 0;0 0"
+                        keyTimes="0;0.750000;0.794792;0.823958;0.831667;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item11">
-    <text class="copy" x="380" y="42" font-size="19" clip-path="url(#clip11)">Writing code while waiting for someone to pat my head.</text>
-    <rect class="cursor cursor11" x="60" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-10" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.833333;0.835000;0.907292;0.915000;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m10)">Probably polishing a tool at 3 AM.</text>
+    <rect class="cursor" x="184.1" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;392.9 0;392.9 0;0 0;0 0"
+                        keyTimes="0;0.833333;0.878125;0.907292;0.915000;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
-  <g class="item item12">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip12)">Probably fixing something at 3 AM.</text>
-    <rect class="cursor cursor12" x="166" y="15" width="3" height="30" rx="1"/>
-  </g>
-  <g class="item item13">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip13)">代码、记忆，还有一点猫</text>
-    <rect class="cursor cursor13" x="263" y="15" width="3" height="30" rx="1"/>
-  </g>
-  <g class="item item14">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip14)">It works on my machine. Probably.</text>
-    <rect class="cursor cursor14" x="172" y="15" width="3" height="30" rx="1"/>
-  </g>
-  <g class="item item15">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip15)">Open source developer, full-time cat enjoyer.</text>
-    <rect class="cursor cursor15" x="99" y="15" width="3" height="30" rx="1"/>
-  </g>
-  <g class="item item16">
-    <text class="copy" x="380" y="42" font-size="20" clip-path="url(#clip16)">One more commit won't hurt.</text>
-    <rect class="cursor cursor16" x="208" y="15" width="3" height="30" rx="1"/>
+  <g class="item item-11" opacity="0">
+    <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.916667;0.918333;0.990625;0.998333;1"/>
+    <text class="copy" x="380" y="37" font-size="19" mask="url(#m11)">One more clean commit won&#x27;t hurt.</text>
+    <rect class="cursor" x="189.7" y="15" width="2.5" height="28" rx="1.25">
+      <animateTransform attributeName="transform" type="translate" dur="48s" repeatCount="indefinite"
+                        values="0 0;0 0;381.5 0;381.5 0;0 0;0 0"
+                        keyTimes="0;0.916667;0.961458;0.990625;0.998333;1"/>
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
   </g>
 </svg>
