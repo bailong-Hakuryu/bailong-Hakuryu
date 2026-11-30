@@ -24,7 +24,13 @@ OUT_PATH = Path("scripts/font_subsets.json")
 
 # Exact character sets per logical SVG group (deduped & sorted when fetching)
 FONT_SPECS: dict[str, dict[str, str]] = {
-    # Masthead: Bailong · Hakuryu + 白龙 + hero tagline
+    # Masthead: PROFILE watermark + Bailong · Hakuryu + 白龙 + hero tagline
+    "masthead_wm": {
+        "family": "Outfit:wght@800",
+        "css_name": "AtWm",
+        "weight": "800",
+        "text": "PROFILE",
+    },
     "masthead_en": {
         "family": "Quicksand:wght@700",
         "css_name": "AtQuick",
@@ -247,9 +253,20 @@ def fetch_subset(family: str, text: str) -> bytes:
 
 
 def main() -> None:
-    out: dict[str, dict[str, str]] = {}
+    import sys
+
+    force = "--force" in sys.argv
+    out: dict[str, dict[str, str]] = (
+        json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        if OUT_PATH.exists() and not force
+        else {}
+    )
     total_raw = 0
     for key, spec in FONT_SPECS.items():
+        if key in out and out[key].get("family") == spec["family"] and not force:
+            raw_len = len(base64.b64decode(out[key]["woff2_b64"]))
+            total_raw += raw_len
+            continue
         raw = fetch_subset(spec["family"], spec["text"])
         total_raw += len(raw)
         out[key] = {

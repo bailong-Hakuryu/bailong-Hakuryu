@@ -1,54 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" role="img" aria-label="白龙 STATUS 与 LIKES">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="248" viewBox="0 0 360 248" role="img" aria-label="白龙 STATUS 与 LIKES">
   <defs>
-    <clipPath id="pd-clip"><rect x="1" y="1" width="353" height="232" rx="16"/></clipPath>
+    <radialGradient id="pd-wash" cx="22%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#102133" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#102133" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#102133" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <style>
     @font-face { font-family: "AtQuick"; font-style: normal; font-weight: 700; src: url("data:font/woff2;base64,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") format("woff2"); }
     @font-face { font-family: "AtMarker"; font-style: normal; font-weight: 400; src: url("data:font/woff2;base64,d09GMgABAAAAAARgABAAAAAACEQAAAQKAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSGx4cHgZgAEwRCAqENINYCwwAATYCJAMQBCAFhFIHIBckGAwbxQbIBAL6TftZoAbkTCuceZoTNVJaTxo/MdUveSIaJq6pi8I+T5Kp/S8yLLoJZtNZprUmwsB4ICCezegbo76DAPKJ5wwKse06dDNp5Bs7bACVQ8MC/akc9g6K0Ki/d5CXRgO8IwZRmViMWTIKlSnPGJJvoNJvXYxCBNERDEDIuxC0IjdVYXW9CGEpQCBg7BUBcneEfZ2NEV8wP+ILjoj4A4OHDR446GW4SiKJiBwN8Sh/UNp2OlW82K7IN8USYkCaJ6UDXXchIheXcBVCFUMwdguS3eTxgPEKuC6XdEvvaHEFY0qM/MpuIpYrc4ThUcT6jbdBRKW/wGgg10PIjl9MAyV3MRQalWdyPBISRt+neUyJKQv3lGZ/OJC6VZ5sf8wJwgXCtlElVpFA+AU1/gHE337ArJmSuFxDJRRFUZITbGK8ESxXGK+hDlKgvkfTym5/3vX8YTFVnffCRC37+rU2/yVTDjzotONAYqn+H503Nq5Q7HgrzRyghd1ZDjOtm9vsbnl75lu65RBg00z1otBrK+W1cEgDtC1G4gvT/dpK2VzBIWmyJlQRWAhtipn4gjf5HOhCOMhsJLy6sDShWj1MVajoOOil4zC7W5ImHGhyAcvh+qm12+2+Z/JUd+SoJ9Ojzk+sr57a8rbGlBEd2vWXRyR5dGXukEljAoOsXhUH+SrsPVS9rNb0/SX1y/8/Y8YMnNdGdS07cCl/pO2P/yh1MvRTs0evX7U0t+FK74tzL56eKXy0YbET/38fbT7jc+dj3+sMLfJpvf9Nhk5wgdJW6lVQ6tW8YV9fnUtZ3sHFJ1bs6S5arU/pRZMHd+84zzNvjXNN35HOEs59TUWfFKmX3PYaPSecC5xbGToXunq6efLCbYtqzx/x2Lly9tDrx1bm7vbsznBmDP7Uk8O/Pbie1a28J/Gc4ZlQNLt7lFG6TtDG2HK8dl7BZr/Hy/JXwvH+zYsy6sjPisYb0QbR35WFyhvAkcP+gT36Bu+INrCrKAvHCyiDaUx28RfIX9GTDjR4OVwMxylJNrGfskaoIZ7gQa4k6KQroiZdUFHE0yUK8A9dpgMn6Ar1mGKNoUwa9FicNOAXcE6BMCMYwRCG04Q61GGw7gwwiCDpgxjBACL4bk4dToDaDGYYIbqRTkcsuuPVyP0JMMw9mBGEP9XXoo/mDjGSAS/hacbhRFJcZJBKbZw4SU2l2dCbDZ2RUfCjtKne26blKXFRdRmEbVtGP5ZhkjDUanoDl5zsoh4GJmF6YdQmuBfDGEw/hL40jK0Z+QJs2/7DMajaK8YQEUaPJJ/a+BjMQOqI7DGEGE0duh0qqruw2uoHmCo7ZeUsHYSKQkg9/j82PqOia/6dqYyfCwWSQIzgFHkIbfBQDw==") format("woff2"); }
     text { font-family: "AtQuick", "AtMarker", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
-    .sec { font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; fill: #38C6F0; }
-    .key { font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.6px; font-weight: 700; letter-spacing: 0.9px; fill: #38C6F0; }
-    .val { font-family: "AtQuick", "AtMarker", sans-serif; font-size: 11.8px; font-weight: 700; fill: #F0F8FC; }
-    .val-cn { font-family: "AtMarker", "LXGW Marker Gothic", sans-serif; font-size: 12px; font-weight: 400; fill: #F0F8FC; }
-    .med-lbl { font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11.2px; font-weight: 700; fill: #BED0DF; }
+    .sec { font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11.2px; font-weight: 700; letter-spacing: 2.2px; fill: #38C6F0; }
+    .key { font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.8px; font-weight: 700; letter-spacing: 1px; fill: #38C6F0; }
+    .val { font-family: "AtQuick", "AtMarker", sans-serif; font-size: 12.2px; font-weight: 700; fill: #F0F8FC; }
+    .val-cn { font-family: "AtMarker", "LXGW Marker Gothic", sans-serif; font-size: 12.4px; font-weight: 400; fill: #F0F8FC; }
+    .med-lbl { font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11.4px; font-weight: 700; fill: #BED0DF; }
   </style>
 
-  <!-- Tactile paper-cut sky offset shadow -->
-  <rect x="5" y="6" width="353" height="232" rx="16" fill="#07101A"/>
-  <rect x="1" y="1" width="353" height="232" rx="16" fill="#0F1824" stroke="#20384F" stroke-width="1.2"/>
-  <path d="M1,1 L162,1 Q128,44 72,52 Q28,58 1,90 Z" fill="#14273A" clip-path="url(#pd-clip)"/>
+  <!-- Soft frameless cloud-watercolor halo drifting behind open STATUS spread -->
+  <ellipse cx="105" cy="64" rx="115" ry="62" fill="url(#pd-wash)"/>
+  <circle cx="332" cy="52" r="3" fill="#38C6F0" opacity="0.22"/>
+  <circle cx="322" cy="62" r="1.8" fill="#F49EC0" opacity="0.32"/>
 
-  <!-- STATUS section -->
-  <text x="26" y="29" class="sec">STATUS</text>
-  <line x1="20" y1="36" x2="336" y2="36" stroke="#38C6F0" stroke-width="1.1" opacity="0.75"/>
-  <g transform="translate(20, 36)" fill="#38C6F0">
-    <path d="M0,-3.8 C0.4,-1.2 1.2,-0.4 3.8,0 C1.2,0.4 0.4,1.2 0,3.8 C-0.4,1.2 -1.2,0.4 -3.8,0 C-1.2,-0.4 -0.4,-1.2 0,-3.8 Z"/>
+  <!-- STATUS section (open hairline like amashiro.com) -->
+  <text x="18" y="24" class="sec">STATUS</text>
+  <line x1="12" y1="32" x2="346" y2="32" stroke="#38C6F0" stroke-width="1.15" opacity="0.78"/>
+  <g transform="translate(12, 32)" fill="#38C6F0">
+    <path d="M0,-4.2 C0.45,-1.3 1.3,-0.45 4.2,0 C1.3,0.45 0.45,1.3 0,4.2 C-0.45,1.3 -1.3,0.45 -4.2,0 C-1.3,-0.45 -0.45,-1.3 0,-4.2 Z"/>
   </g>
 
-  <text x="26" y="58" class="key">ROLE</text>
-  <text x="90" y="58" class="val">Agent &amp; Windows <tspan class="val-cn">开发者</tspan></text>
-  <text x="26" y="79" class="key">FOCUS</text>
-  <text x="90" y="79" class="val">Agent Memory · RAG · Eval</text>
-  <text x="26" y="100" class="key">STACK</text>
-  <text x="90" y="100" class="val">Python · TS · C++ · PowerShell</text>
+  <text x="18" y="57" class="key">ROLE</text>
+  <text x="86" y="57" class="val">Agent &amp; Windows <tspan class="val-cn">开发者</tspan></text>
+  <text x="18" y="81" class="key">FOCUS</text>
+  <text x="86" y="81" class="val">Agent Memory · RAG · Eval</text>
+  <text x="18" y="105" class="key">STACK</text>
+  <text x="86" y="105" class="val">Python · TS · C++ · PowerShell</text>
 
   <!-- LIKES section -->
-  <text x="26" y="129" class="sec">LIKES</text>
-  <line x1="20" y1="136" x2="336" y2="136" stroke="#38C6F0" stroke-width="1.1" opacity="0.75"/>
-  <g transform="translate(20, 136)" fill="#38C6F0">
-    <path d="M0,-3.8 C0.4,-1.2 1.2,-0.4 3.8,0 C1.2,0.4 0.4,1.2 0,3.8 C-0.4,1.2 -1.2,0.4 -3.8,0 C-1.2,-0.4 -0.4,-1.2 0,-3.8 Z"/>
+  <text x="18" y="136" class="sec">LIKES</text>
+  <line x1="12" y1="144" x2="346" y2="144" stroke="#38C6F0" stroke-width="1.15" opacity="0.78"/>
+  <g transform="translate(12, 144)" fill="#38C6F0">
+    <path d="M0,-4.2 C0.45,-1.3 1.3,-0.45 4.2,0 C1.3,0.45 0.45,1.3 0,4.2 C-0.45,1.3 -1.3,0.45 -4.2,0 C-1.3,-0.45 -0.45,-1.3 0,-4.2 Z"/>
   </g>
 
-  <circle cx="71.5" cy="177.5" r="25" fill="#07101A"/>
-  <circle cx="70" cy="175" r="25" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
-  <g transform="translate(70, 175)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-6.5" r="2.6" stroke="#38C6F0"/><circle cx="-7.5" cy="5" r="2.3"/><circle cx="7.5" cy="5" r="2.3"/><path d="M-1.5,-4.2 L-6,3 M1.5,-4.2 L6,3 M-5,5 L5,5"/><path d="M9,-9 C9.4,-7.5 10,-6.9 11.5,-6.5 C10,-6.1 9.4,-5.5 9,-4 C8.6,-5.5 8,-6.1 6.5,-6.5 C8,-6.9 8.6,-7.5 9,-9 Z" fill="#38C6F0" stroke="none"/></g>
-  <text x="70" y="216" class="med-lbl" text-anchor="middle">Memory</text>
-  <circle cx="181.5" cy="177.5" r="25" fill="#07101A"/>
-  <circle cx="180" cy="175" r="25" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
-  <g transform="translate(180, 175)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-10 L8,-6.8 V0.5 C8,5.5 4.6,9.2 0,10.8 C-4.6,9.2 -8,5.5 -8,0.5 V-6.8 Z"/><rect x="-3.2" y="-0.6" width="6.4" height="5.2" rx="1.2" stroke="#38C6F0"/><path d="M-1.8,-0.6 V-2.6 A1.8,1.8 0 0 1 1.8,-2.6 V-0.6" stroke="#38C6F0"/></g>
-  <text x="180" y="216" class="med-lbl" text-anchor="middle">Win32 Tools</text>
-  <circle cx="291.5" cy="177.5" r="25" fill="#07101A"/>
-  <circle cx="290" cy="175" r="25" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
-  <g transform="translate(290, 175)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M-9,5 L-7,-6.5 L-2,-2.2 Q0,-3 2,-2.2 L7,-6.5 L9,5 C9,9.5 5,11 0,11 C-5,11 -9,9.5 -9,5 Z"/><path d="M-4.2,3.2 Q-3,2 -1.8,3.2 M1.8,3.2 Q3,2 4.2,3.2"/><path d="M-1.8,6.2 Q0,7.8 1.8,6.2"/><circle cx="-5.5" cy="5.8" r="1.4" fill="#F4AFC4" stroke="none" opacity="0.85"/><circle cx="5.5" cy="5.8" r="1.4" fill="#F4AFC4" stroke="none" opacity="0.85"/><circle cx="5.4" cy="-3.2" r="1.3" fill="#38C6F0" stroke="none"/></g>
-  <text x="290" y="216" class="med-lbl" text-anchor="middle">Nachoneko</text>
+  <circle cx="70" cy="187" r="27" fill="#060E17" opacity="0.85"/>
+  <circle cx="68" cy="184" r="27" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
+  <circle cx="68" cy="184" r="21.5" fill="#132D42" opacity="0.82"/>
+  <g transform="translate(68, 184)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-6.5" r="2.6" stroke="#38C6F0"/><circle cx="-7.5" cy="5" r="2.3"/><circle cx="7.5" cy="5" r="2.3"/><path d="M-1.5,-4.2 L-6,3 M1.5,-4.2 L6,3 M-5,5 L5,5"/><path d="M9,-9 C9.4,-7.5 10,-6.9 11.5,-6.5 C10,-6.1 9.4,-5.5 9,-4 C8.6,-5.5 8,-6.1 6.5,-6.5 C8,-6.9 8.6,-7.5 9,-9 Z" fill="#38C6F0" stroke="none"/></g>
+  <text x="68" y="227" class="med-lbl" text-anchor="middle">Memory</text>
+  <circle cx="182" cy="187" r="27" fill="#060E17" opacity="0.85"/>
+  <circle cx="180" cy="184" r="27" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
+  <circle cx="180" cy="184" r="21.5" fill="#102D2E" opacity="0.82"/>
+  <g transform="translate(180, 184)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-10 L8,-6.8 V0.5 C8,5.5 4.6,9.2 0,10.8 C-4.6,9.2 -8,5.5 -8,0.5 V-6.8 Z"/><rect x="-3.2" y="-0.6" width="6.4" height="5.2" rx="1.2" stroke="#3CDCC6"/><path d="M-1.8,-0.6 V-2.6 A1.8,1.8 0 0 1 1.8,-2.6 V-0.6" stroke="#3CDCC6"/></g>
+  <text x="180" y="227" class="med-lbl" text-anchor="middle">Win32 Tools</text>
+  <circle cx="294" cy="187" r="27" fill="#060E17" opacity="0.85"/>
+  <circle cx="292" cy="184" r="27" fill="#122131" stroke="#25405B" stroke-width="1.3"/>
+  <circle cx="292" cy="184" r="21.5" fill="#2E1C2C" opacity="0.82"/>
+  <g transform="translate(292, 184)" fill="none" stroke="#F0F8FC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M-9,5 L-7,-6.5 L-2,-2.2 Q0,-3 2,-2.2 L7,-6.5 L9,5 C9,9.5 5,11 0,11 C-5,11 -9,9.5 -9,5 Z"/><path d="M-4.2,3.2 Q-3,2 -1.8,3.2 M1.8,3.2 Q3,2 4.2,3.2"/><path d="M-1.8,6.2 Q0,7.8 1.8,6.2"/><circle cx="-5.5" cy="5.8" r="1.5" fill="#F49EC0" stroke="none" opacity="0.9"/><circle cx="5.5" cy="5.8" r="1.5" fill="#F49EC0" stroke="none" opacity="0.9"/><circle cx="5.4" cy="-3.2" r="1.3" fill="#38C6F0" stroke="none"/></g>
+  <text x="292" y="227" class="med-lbl" text-anchor="middle">Nachoneko</text>
 </svg>

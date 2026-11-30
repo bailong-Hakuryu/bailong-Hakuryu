@@ -8,14 +8,14 @@
 
   <br>
 
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/whisper-dark.svg"><img src="./assets/whisper-light.svg" alt="白龙的动态打字介绍" width="400"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/whisper-dark.svg"><img src="./assets/whisper-light.svg" alt="白龙的动态打字介绍" width="410"></picture>
 
   <p align="center">
-    <a href="https://xn--9wyy09f.cn"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-blog-dark.svg"><img src="./assets/sns-blog-light.svg" width="56" alt="Blog · 白龙.cn"></picture></a>
+    <a href="https://xn--9wyy09f.cn"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-blog-dark.svg"><img src="./assets/sns-blog-light.svg" width="58" alt="Blog · 白龙.cn"></picture></a>
     &nbsp;&nbsp;
-    <a href="https://x.com/Hakuryubailong"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-x-dark.svg"><img src="./assets/sns-x-light.svg" width="56" alt="X · @Hakuryubailong"></picture></a>
+    <a href="https://x.com/Hakuryubailong"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-x-dark.svg"><img src="./assets/sns-x-light.svg" width="58" alt="X · @Hakuryubailong"></picture></a>
     &nbsp;&nbsp;
-    <a href="mailto:bailong996633@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-mail-dark.svg"><img src="./assets/sns-mail-light.svg" width="56" alt="Mail · bailong996633@gmail.com"></picture></a>
+    <a href="mailto:bailong996633@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sns-mail-dark.svg"><img src="./assets/sns-mail-light.svg" width="58" alt="Mail · bailong996633@gmail.com"></picture></a>
   </p>
 
   <br>
@@ -66,7 +66,7 @@
 
   <br>
 
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/signoff-dark.svg"><img src="./assets/signoff-light.svg" width="340" alt="谢谢你路过这间小小的代码房间，またね，下一段记忆见"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/signoff-dark.svg"><img src="./assets/signoff-light.svg" width="356" alt="谢谢你路过这间小小的代码房间，またね，下一段记忆见"></picture>
 
   <p>
     <sub>

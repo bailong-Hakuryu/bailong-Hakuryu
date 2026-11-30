@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Build refined 'Nacho Sky Atelier' visual assets inspired by amashiro.com/profile/.
+"""Build 'Nacho Sky Atelier — Gallery Edition' visual assets inspired by amashiro.com/profile/.
 
-Craft elevations:
-- Unified paper-cut sky-cyan offset shadow across all cards, SNS squares, and speech balloons.
-- Balanced masthead with offset-shadow chunky '白龙', floating sunlit bubbles, and bobbing 3-eyed cat.
-- Labeled amashiro-style cyan SNS squares (clear without hover on mobile).
-- Two-tone (deep ink + sky cyan / soft blush) circular LIKES medallions and Nachoneko-directed speech balloon.
-- Deliberate two-tier 2x2 Works hierarchy: 140px flagship cards (E.R.I.I, UpdateLock) + 118px sleek companion
-  cards (DeepSeek Harness, Kipfel Wardrobe) — flush 728px desktop grid & 95-100% 1:1 mobile stacking.
+Design principles:
+- Break box fatigue: frameless amashiro-style open editorial Profile spread (STATUS/LIKES + Nachoneko)
+  contrasted against tactile paper-cut Works showcase cards.
+- Signature Nacho details: subtle cat-ear 'PROFILE' watermark crest in masthead, frosted sky-glass
+  typewriter ribbon, crystal-sheen acrylic SNS keycaps, and harmonious 4-accent palette pulled directly
+  from the 3-eyed cat's pastel ring eyes (Cyan, Mint, Periwinkle, Blush).
+- Bespoke offline subsetted WOFF2 typography embedded per SVG (zero external font requests).
+- Desktop side-by-side (<=360px pairs) & Mobile 375px 1:1 legibility in both Light and Dark GitHub modes.
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ def font_face_css(*keys: str) -> str:
         )
     return "\n".join(rules)
 
+
 WHISPERS = [
     "Building memory for agents",
     "Quiet tools for Windows",
@@ -60,55 +62,80 @@ WHISPERS = [
 THEMES = {
     "light": {
         "card_bg": "#FFFFFF",
-        "card_shadow": "#DFF2FB",
+        "card_shadow": "#DDF0FA",
+        "glass_bg": "#F5FBFF",
+        "glass_border": "#CFE9F7",
+        "canvas_wash": "#EAF7FE",
         "cloud_wash": "#ECF8FE",
-        "cloud_beam": "#E2F4FC",
+        "cloud_beam": "#E1F3FC",
+        "wm": "#D8EFFB",
         "border": "#CFE9F6",
         "divider": "#E5F3FA",
         "ink": "#203142",
-        "ink_shadow": "#CBEBF9",
+        "ink_shadow": "#C7E9F9",
         "body": "#3B5368",
         "muted": "#6E879C",
         "cyan": "#1DB7E8",
-        "cyan_deep": "#1293C0",
-        "cyan_soft": "#E6F6FD",
-        "cyan_shadow": "#BFE8F8",
-        "blush": "#F4A9C0",
+        "cyan_deep": "#108FBC",
+        "cyan_soft": "#E6F7FE",
+        "cyan_shadow": "#BBE6F7",
+        "mint": "#1BB8A5",
+        "mint_deep": "#0E8A7B",
+        "mint_soft": "#E4FAF6",
+        "peri": "#5588EE",
+        "peri_deep": "#3866C9",
+        "peri_soft": "#EAF1FF",
+        "blush": "#E67EA5",
+        "blush_deep": "#C25580",
+        "blush_soft": "#FDF0F5",
         "medallion_bg": "#FFFFFF",
-        "medallion_ring": "#D0E8F5",
-        "bubble_bg": "#F6FCFF",
+        "medallion_ring": "#CFE8F5",
+        "bubble_bg": "#FFFFFF",
         "bubble_border": "#C7E6F5",
         "cat_body": "#1E2630",
         "cat_rim": "#364454",
-        "whisper": "#467087",
+        "whisper": "#3C647B",
     },
     "dark": {
         "card_bg": "#0F1824",
-        "card_shadow": "#07101A",
+        "card_shadow": "#060E17",
+        "glass_bg": "#101E2E",
+        "glass_border": "#1F3850",
+        "canvas_wash": "#102133",
         "cloud_wash": "#14273A",
         "cloud_beam": "#172E44",
+        "wm": "#15283C",
         "border": "#20384F",
         "divider": "#1B2F43",
         "ink": "#F0F8FC",
-        "ink_shadow": "#103D54",
+        "ink_shadow": "#104059",
         "body": "#BED0DF",
         "muted": "#7D98AF",
         "cyan": "#38C6F0",
-        "cyan_deep": "#6AD7F6",
-        "cyan_soft": "#162E43",
-        "cyan_shadow": "#0E394E",
-        "blush": "#F4AFC4",
+        "cyan_deep": "#75DDF9",
+        "cyan_soft": "#132D42",
+        "cyan_shadow": "#0D384D",
+        "mint": "#3CDCC6",
+        "mint_deep": "#78EBDB",
+        "mint_soft": "#102D2E",
+        "peri": "#7BA8FF",
+        "peri_deep": "#A7C5FF",
+        "peri_soft": "#162643",
+        "blush": "#F49EC0",
+        "blush_deep": "#FAC1D7",
+        "blush_soft": "#2E1C2C",
         "medallion_bg": "#122131",
         "medallion_ring": "#25405B",
-        "bubble_bg": "#132233",
-        "bubble_border": "#25415C",
+        "bubble_bg": "#122131",
+        "bubble_border": "#26435F",
         "cat_body": "#1B2533",
-        "cat_rim": "#466380",
-        "whisper": "#8BCADF",
+        "cat_rim": "#496885",
+        "whisper": "#94D1E6",
     },
 }
 
 SPARKLE = "M0,-5.5 C0.6,-1.8 1.8,-0.6 5.5,0 C1.8,0.6 0.6,1.8 0,5.5 C-0.6,1.8 -1.8,0.6 -5.5,0 C-1.8,-0.6 -0.6,-1.8 0,-5.5 Z"
+HEART = "M2.4,-1.0 C2.4,-2.4 0.6,-2.9 0,-1.7 C-0.6,-2.9 -2.4,-2.4 -2.4,-1.0 C-2.4,0.6 0,2.2 0,2.2 C0,2.2 2.4,0.6 2.4,-1.0 Z"
 
 
 def write_svg(path: Path, content: str) -> None:
@@ -128,7 +155,7 @@ def build_framed_banner() -> None:
     w, h = img.size
     scale = 4
     sw, sh = w * scale, h * scale
-    radius = 24 * scale
+    radius = 26 * scale
 
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw - 1, sh - 1), radius=radius, fill=255)
@@ -137,26 +164,26 @@ def build_framed_banner() -> None:
     out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     out.paste(img, (0, 0), mask)
 
-    # Dual-layer glass plate rim: subtle sky-cyan outer + whisper white inner highlight
+    # Crystal acrylic gallery rim: sky-cyan outer hairline + inner luminous daylight bevel
     rim = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     rdraw = ImageDraw.Draw(rim)
     rdraw.rounded_rectangle(
         (2, 2, sw - 3, sh - 3),
         radius=radius - 2,
-        outline=(120, 218, 248, 165),
+        outline=(118, 218, 248, 175),
         width=6,
     )
     rdraw.rounded_rectangle(
-        (8, 8, sw - 9, sh - 9),
-        radius=radius - 8,
-        outline=(255, 255, 255, 85),
+        (9, 9, sw - 10, sh - 10),
+        radius=radius - 9,
+        outline=(255, 255, 255, 105),
         width=3,
     )
     rim = rim.resize((w, h), Image.Resampling.LANCZOS)
     out = Image.alpha_composite(out, rim)
 
     dst = ASSETS_DIR / "banner-framed.webp"
-    out.save(dst, format="WEBP", quality=89, method=6)
+    out.save(dst, format="WEBP", quality=90, method=6)
     print(f"WEBP OK: {dst} ({w}x{h}, {dst.stat().st_size} bytes)")
 
 
@@ -166,7 +193,7 @@ def load_sticker_data_uri() -> str:
 
 
 def three_eyed_cat_svg(x: float, y: float, scale: float, t: dict, animate: bool = True) -> str:
-    """Original plump 3-eyed black spirit-cat with glowing pastel ring eyes and fuwafuwa float."""
+    """Original plump 3-eyed black spirit-cat with glowing cyan/mint/pink ring eyes and fuwafuwa float."""
     anim = (
         '<animateTransform attributeName="transform" type="translate" '
         'values="0 0;0 -4;0 0" dur="2.9s" calcMode="spline" '
@@ -189,34 +216,53 @@ def three_eyed_cat_svg(x: float, y: float, scale: float, t: dict, animate: bool 
 
 
 def build_masthead_svg(theme_key: str) -> str:
-    """Balanced amashiro-style masthead: Quicksand eyebrow, ZCOOL KuaiLe '白龙', 3-eyed cat, ZCOOL XiaoWei tagline."""
+    """Gallery Edition amashiro-inspired masthead: cat-ear PROFILE crest, plump ZCOOL KuaiLe '白龙', 3-eyed cat, ZCOOL XiaoWei tagline."""
     t = THEMES[theme_key]
-    cat = three_eyed_cat_svg(280, 48, 0.72, t, animate=True)
-    ff = font_face_css("masthead_en", "masthead_cn_display", "masthead_cn_tag")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="114" viewBox="0 0 360 114" role="img" aria-label="白龙 Bailong Hakuryu — 让 Agent 记得走过的路，也让工具安静地解决问题。">
+    cat = three_eyed_cat_svg(282, 72, 0.76, t, animate=True)
+    ff = font_face_css("masthead_wm", "masthead_en", "masthead_cn_display", "masthead_cn_tag")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="136" viewBox="0 0 360 136" role="img" aria-label="白龙 Bailong Hakuryu — 让 Agent 记得走过的路，也让工具安静地解决问题。">
+  <defs>
+    <clipPath id="wm-clip"><rect x="70" y="0" width="220" height="23"/></clipPath>
+  </defs>
   <style>
 {ff}
+    .wm {{
+      font-family: "AtWm", "Outfit", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 7px;
+      fill: {t["wm"]};
+      text-anchor: middle;
+    }}
     .eyebrow {{
       font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 3.1px;
       fill: {t["cyan"]};
     }}
     .name-shadow {{
       font-family: "AtKuaiLe", "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 400;
-      letter-spacing: 8px;
+      letter-spacing: 9px;
       fill: {t["ink_shadow"]};
+      stroke: {t["ink_shadow"]};
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+      paint-order: stroke;
       text-anchor: middle;
     }}
     .name {{
       font-family: "AtKuaiLe", "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 400;
-      letter-spacing: 8px;
+      letter-spacing: 9px;
       fill: {t["ink"]};
+      stroke: {t["ink"]};
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+      paint-order: stroke;
       text-anchor: middle;
     }}
     .tagline {{
@@ -235,52 +281,60 @@ def build_masthead_svg(theme_key: str) -> str:
     }}
   </style>
 
+  <!-- Signature amashiro-inspired half-peeking cat-ear 'PROFILE' watermark crest -->
+  <g clip-path="url(#wm-clip)" opacity="0.92">
+    <text x="184" y="26" class="wm">PROFILE</text>
+    <!-- Cute tiny cat ears perched centered above the 'O' -->
+    <path d="M152.3,8.5 L155.0,2.5 L159.0,6.8 Z" fill="{t["wm"]}"/>
+    <path d="M169.0,8.5 L166.3,2.5 L162.3,6.8 Z" fill="{t["wm"]}"/>
+  </g>
+  <path d="M108,24 Q180,18 252,24" fill="none" stroke="{t["divider"]}" stroke-width="1" stroke-linecap="round"/>
+
   <!-- Wide-tracked rounded sky-cyan subtitle -->
-  <text x="167" y="18" class="eyebrow" text-anchor="end">Bailong</text>
-  <g transform="translate(180, 14)" fill="{t["cyan"]}">
+  <text x="167" y="42" class="eyebrow" text-anchor="end">Bailong</text>
+  <g transform="translate(180, 38)" fill="{t["cyan"]}">
     <path d="{SPARKLE}">
       <animate attributeName="opacity" values="0.5;1;0.5" dur="3.2s" repeatCount="indefinite"/>
     </path>
   </g>
-  <text x="193" y="18" class="eyebrow" text-anchor="start">Hakuryu</text>
+  <text x="193" y="42" class="eyebrow" text-anchor="start">Hakuryu</text>
 
-  <!-- Left balancing sunlit sky-bubbles & sparkle -->
-  <circle cx="80" cy="52" r="5.5" fill="{t["cyan_soft"]}" stroke="{t["cyan"]}" stroke-width="1" opacity="0.85"/>
-  <circle cx="67" cy="40" r="2.8" fill="{t["blush"]}" opacity="0.72"/>
-  <g transform="translate(95, 36) scale(0.75)" fill="{t["cyan"]}" opacity="0.82">
+  <!-- Left balancing trio of pastel sunlit bubbles (cyan + mint + blush) -->
+  <circle cx="80" cy="76" r="5.6" fill="{t["cyan_soft"]}" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.9"/>
+  <circle cx="66" cy="63" r="3.2" fill="{t["blush"]}" opacity="0.72"/>
+  <circle cx="94" cy="86" r="2.6" fill="{t["mint"]}" opacity="0.72"/>
+  <g transform="translate(95, 59) scale(0.76)" fill="{t["cyan"]}" opacity="0.85">
     <path d="{SPARKLE}"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.8s" repeatCount="indefinite"/></path>
   </g>
 
-  <!-- Hand-crafted rounded display name with subtle tactile cyan offset shadow -->
-  <text x="186" y="70.5" class="name-shadow">白龙</text>
-  <text x="184" y="68" class="name">白龙</text>
+  <!-- Plump bolded hand-crafted display wordmark with crisp 3D sky offset shadow -->
+  <text x="186.5" y="95" class="name-shadow">白龙</text>
+  <text x="184" y="92.5" class="name">白龙</text>
 
   <!-- Right floating cute 3-eyed black cat -->
 {cat}
 
   <!-- Editorial poetic tagline folded cleanly into hero -->
-  <text x="180" y="102" class="tagline">让 <tspan class="tag-en">Agent</tspan> 记得走过的路，也让工具安静地解决问题。</text>
+  <circle cx="14" cy="121" r="1.6" fill="{t["cyan"]}" opacity="0.55"/>
+  <text x="180" y="125" class="tagline">让 <tspan class="tag-en">Agent</tspan> 记得走过的路，也让工具安静地解决问题。</text>
+  <circle cx="346" cy="121" r="1.6" fill="{t["blush"]}" opacity="0.55"/>
 </svg>
 '''
 
 
 def build_whisper_svg(theme_key: str) -> str:
-    """True character-by-character stepped SMIL typewriter + fast backspace + blinking sky-cyan cursor.
-
-    Uses embedded JetBrains Mono (English) and ZCOOL XiaoWei (CJK) with per-cell <tspan x="..."> centering,
-    ensuring zero glyph clipping and consistent custom typography across Windows, macOS, iOS, and Android.
-    """
+    """Frosted sky-glass whisper ribbon with stepped SMIL typewriter, left-anchored for balanced composition."""
     t = THEMES[theme_key]
     ff = font_face_css("whisper_mono", "whisper_cn")
-    font_size = 13.0
+    font_size = 12.6
     slot = 4.4
     total = slot * len(WHISPERS)
-    center_x = 210.0
+    anchor_x = 38.0
 
     def char_width(ch: str) -> float:
         if ord(ch) > 0x2E80:
-            return 14.4
-        return 7.9
+            return 14.2
+        return 7.65
 
     def kt(sec: float) -> str:
         return f"{min(1.0, max(0.0, sec / total)):.6f}"
@@ -292,20 +346,16 @@ def build_whisper_svg(theme_key: str) -> str:
         is_cn = any(ord(ch) > 0x2E80 for ch in text)
         line_cls = "line-cn" if is_cn else "line"
 
-        # Cumulative cell boundaries after each character
         cum = [0.0]
         for ch in text:
             cum.append(round(cum[-1] + char_width(ch), 2))
-        total_w = cum[-1]
-        start_x = round(center_x - total_w / 2.0, 2)
         n = len(text)
 
-        # Render each non-space glyph centered in its exact cell [cum[i], cum[i+1]]
         tspans = []
         for i, ch in enumerate(text):
             if ch == " ":
                 continue
-            cx = round(start_x + (cum[i] + cum[i + 1]) / 2.0, 2)
+            cx = round(anchor_x + (cum[i] + cum[i + 1]) / 2.0, 2)
             tspans.append(f'<tspan x="{cx:.2f}">{escape(ch)}</tspan>')
         tspans_str = "".join(tspans)
 
@@ -315,13 +365,11 @@ def build_whisper_svg(theme_key: str) -> str:
         erase_end = s0 + 4.18
         slot_end = s0 + 4.30
 
-        # Build strictly monotonically increasing discrete keyTimes (< 1.0 per SMIL discrete spec)
         times: list[float] = []
         w_vals: list[float] = []
         c_vals: list[str] = []
 
         if idx == 0:
-            # Start immediately at t=0 with char 1 visible so first paint is never empty
             times.append(0.0)
             w_vals.append(round(cum[1] + 1.0, 2))
             c_vals.append(f"{round(cum[1] + 2.0, 2)} 0")
@@ -335,7 +383,6 @@ def build_whisper_svg(theme_key: str) -> str:
             c_vals.append("0 0")
             first_step = 1
 
-        # Type forward character-by-character
         for step in range(first_step, n + 1):
             ts = s0 + (type_dur * step / n)
             w = cum[step]
@@ -343,7 +390,6 @@ def build_whisper_svg(theme_key: str) -> str:
             w_vals.append(round(w + 1.0, 2))
             c_vals.append(f"{round(w + 2.0, 2)} 0")
 
-        # Backspace swiftly (~2 chars per step) after hold
         erase_steps = list(range(n - 2, -1, -2))
         if not erase_steps or erase_steps[-1] != 0:
             erase_steps.append(0)
@@ -361,7 +407,7 @@ def build_whisper_svg(theme_key: str) -> str:
         init_w = w_vals[0]
         masks_xml.append(
             f'    <mask id="tm{idx}">\n'
-            f'      <rect x="{start_x - 1.0:.2f}" y="0" width="{init_w:.2f}" height="28" fill="#FFFFFF">\n'
+            f'      <rect x="{anchor_x - 1.0:.2f}" y="0" width="{init_w:.2f}" height="38" fill="#FFFFFF">\n'
             f'        <animate attributeName="width" dur="{total:.1f}s" calcMode="discrete" repeatCount="indefinite"\n'
             f'                 values="{w_str}" keyTimes="{kt_str}"/>\n'
             f'      </rect>\n'
@@ -381,8 +427,8 @@ def build_whisper_svg(theme_key: str) -> str:
             f'  <g class="t-grp t-grp-{idx}" opacity="{init_op}">\n'
             f'    <animate attributeName="opacity" dur="{total:.1f}s" calcMode="discrete" repeatCount="indefinite"\n'
             f'             values="{vis_vals}" keyTimes="{vis_times}"/>\n'
-            f'    <text y="19" class="{line_cls}" mask="url(#tm{idx})">{tspans_str}</text>\n'
-            f'    <rect class="cursor" x="{start_x:.2f}" y="6.5" width="2" height="15.5" rx="1">\n'
+            f'    <text y="22.5" class="{line_cls}" mask="url(#tm{idx})">{tspans_str}</text>\n'
+            f'    <rect class="cursor" x="{anchor_x:.2f}" y="10.5" width="2" height="15" rx="1">\n'
             f'      <animateTransform attributeName="transform" type="translate" dur="{total:.1f}s" calcMode="discrete" repeatCount="indefinite"\n'
             f'                        values="{c_str}" keyTimes="{kt_str}"/>\n'
             f'      <animate attributeName="opacity" values="1;0;1" dur="0.78s" calcMode="discrete" repeatCount="indefinite"/>\n'
@@ -390,7 +436,7 @@ def build_whisper_svg(theme_key: str) -> str:
             f'  </g>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="28" viewBox="0 0 420 28" role="img" aria-label="白龙的动态打字介绍">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="38" viewBox="0 0 420 38" role="img" aria-label="白龙的动态打字介绍">
   <defs>
 {chr(10).join(masks_xml)}
   </defs>
@@ -405,7 +451,7 @@ def build_whisper_svg(theme_key: str) -> str:
     }}
     .line-cn {{
       font-family: "AtXiaoWei", "ZCOOL XiaoWei", "PingFang SC", "Microsoft YaHei", serif;
-      font-size: 13.8px;
+      font-size: 13.6px;
       font-weight: 400;
       fill: {t["whisper"]};
       text-anchor: middle;
@@ -418,16 +464,44 @@ def build_whisper_svg(theme_key: str) -> str:
       .cursor {{ display: none; }}
     }}
   </style>
+
+  <!-- Frosted sky-glass whisper ribbon with delicate offset shadow -->
+  <rect x="6" y="6" width="408" height="30" rx="15" fill="{t["card_shadow"]}" opacity="0.75"/>
+  <rect x="4" y="3" width="408" height="30" rx="15" fill="{t["glass_bg"]}" stroke="{t["glass_border"]}" stroke-width="1.1"/>
+
+  <!-- Left gently breathing sparkle anchor -->
+  <g transform="translate(22, 18) scale(0.92)" fill="{t["cyan"]}">
+    <path d="{SPARKLE}">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="3.0s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Right subtle pastel cat-paw stamp -->
+  <g transform="translate(396, 18.5) rotate(12) scale(0.46)" fill="{t["cyan"]}" opacity="0.32">
+    <ellipse cx="0" cy="5.5" rx="7.5" ry="5.5"/>
+    <circle cx="-8.5" cy="-2" r="3.1"/>
+    <circle cx="-2.8" cy="-6.4" r="3.2"/>
+    <circle cx="3.2" cy="-6.2" r="3.2"/>
+    <circle cx="8.6" cy="-1.8" r="3.0"/>
+  </g>
+
 {chr(10).join(groups_xml)}
 </svg>
 '''
 
 
 def build_sns_btn_svg(theme_key: str, short_label: str, aria_label: str, icon_svg: str) -> str:
-    """amashiro.com offset-shadow sky-cyan rounded square + crisp Quicksand micro-label (56x60)."""
+    """amashiro.com acrylic keycap cyan square with crystal sheen & offset shadow + Quicksand label (58x62)."""
     t = THEMES[theme_key]
     ff = font_face_css("sns_en")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="56" height="60" viewBox="0 0 56 60" role="img" aria-label="{escape(aria_label)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="58" height="62" viewBox="0 0 58 62" role="img" aria-label="{escape(aria_label)}">
+  <defs>
+    <clipPath id="btn-clip"><rect x="9" y="3" width="38" height="38" rx="11"/></clipPath>
+    <linearGradient id="btn-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{t["cyan"]}"/>
+      <stop offset="100%" stop-color="{t["cyan_deep"] if theme_key == 'light' else t["cyan"]}" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
   <style>
 {ff}
     .lbl {{
@@ -439,26 +513,28 @@ def build_sns_btn_svg(theme_key: str, short_label: str, aria_label: str, icon_sv
       text-anchor: middle;
     }}
   </style>
-  <rect x="12" y="7" width="36" height="36" rx="10" fill="{t["cyan_shadow"]}"/>
-  <rect x="9" y="3" width="36" height="36" rx="10" fill="{t["cyan"]}"/>
-  <g transform="translate(18, 12)" fill="#FFFFFF" stroke="#FFFFFF">{icon_svg}</g>
-  <text x="28" y="55" class="lbl">{escape(short_label)}</text>
+  <rect x="12.5" y="7" width="38" height="38" rx="11" fill="{t["cyan_shadow"]}"/>
+  <rect x="9" y="3" width="38" height="38" rx="11" fill="url(#btn-grad)"/>
+  <!-- Subtle diagonal acrylic sheen -->
+  <path d="M9,3 L35,3 L9,29 Z" fill="#FFFFFF" opacity="0.16" clip-path="url(#btn-clip)"/>
+  <g transform="translate(19, 13)" fill="#FFFFFF" stroke="#FFFFFF">{icon_svg}</g>
+  <text x="29" y="56.5" class="lbl">{escape(short_label)}</text>
 </svg>
 '''
 
 
 def build_section_rule_svg(theme_key: str, en_label: str, cn_label: str) -> str:
-    """Centered 340px amashiro-style cyan winged sparkle title — Quicksand + ZCOOL XiaoWei."""
+    """Centered 340px amashiro-style cyan winged sparkle title with pastel micro-dots."""
     t = THEMES[theme_key]
     ff = font_face_css("sec_en", "sec_cn")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="340" height="36" viewBox="0 0 340 36" role="img" aria-label="{escape(en_label)} {escape(cn_label)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="340" height="38" viewBox="0 0 340 38" role="img" aria-label="{escape(en_label)} {escape(cn_label)}">
   <defs>
-    <linearGradient id="wl" x1="12" y1="0" x2="108" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="wl" x1="12" y1="0" x2="102" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="{t["cyan"]}" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="{t["cyan"]}" stop-opacity="0.85"/>
     </linearGradient>
-    <linearGradient id="wr" x1="232" y1="0" x2="328" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0.8"/>
+    <linearGradient id="wr" x1="238" y1="0" x2="328" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="{t["cyan"]}" stop-opacity="0"/>
     </linearGradient>
   </defs>
@@ -466,9 +542,9 @@ def build_section_rule_svg(theme_key: str, en_label: str, cn_label: str) -> str:
 {ff}
     .en {{
       font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 12px;
+      font-size: 12.2px;
       font-weight: 700;
-      letter-spacing: 2.6px;
+      letter-spacing: 2.8px;
       fill: {t["cyan"]};
       text-anchor: middle;
     }}
@@ -476,29 +552,33 @@ def build_section_rule_svg(theme_key: str, en_label: str, cn_label: str) -> str:
       font-family: "AtXiaoWei", "ZCOOL XiaoWei", "PingFang SC", "Microsoft YaHei", serif;
       font-size: 12px;
       font-weight: 400;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       fill: {t["muted"]};
       text-anchor: middle;
     }}
   </style>
-  <line x1="12" y1="12" x2="100" y2="12" stroke="url(#wl)" stroke-width="1.2" stroke-linecap="round"/>
-  <g transform="translate(108, 12) scale(0.75)" fill="{t["cyan"]}"><path d="{SPARKLE}"/></g>
-  <text x="170" y="16" class="en">{escape(en_label)}</text>
-  <g transform="translate(232, 12) scale(0.75)" fill="{t["cyan"]}"><path d="{SPARKLE}"/></g>
-  <line x1="240" y1="12" x2="328" y2="12" stroke="url(#wr)" stroke-width="1.2" stroke-linecap="round"/>
-  <text x="170" y="32" class="cn">{escape(cn_label)}</text>
+  <line x1="12" y1="13" x2="96" y2="13" stroke="url(#wl)" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="101" cy="13" r="1.5" fill="{t["mint"]}" opacity="0.85"/>
+  <g transform="translate(110, 13) scale(0.78)" fill="{t["cyan"]}"><path d="{SPARKLE}"/></g>
+  <text x="170" y="17" class="en">{escape(en_label)}</text>
+  <g transform="translate(230, 13) scale(0.78)" fill="{t["cyan"]}"><path d="{SPARKLE}"/></g>
+  <circle cx="239" cy="13" r="1.5" fill="{t["blush"]}" opacity="0.85"/>
+  <line x1="244" y1="13" x2="328" y2="13" stroke="url(#wr)" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="170" y="34" class="cn">{escape(cn_label)}</text>
 </svg>
 '''
 
 
 def build_profile_dossier_svg(theme_key: str) -> str:
-    """Left 360x240 amashiro STATUS + two-tone LIKES circular medallion card with Quicksand & LXGW Marker Gothic."""
+    """FRAMELESS amashiro.com open STATUS + pastel-halo LIKES spread (360x248) — zero boxy cage!"""
     t = THEMES[theme_key]
     ff = font_face_css("dossier_en", "dossier_cn")
     medallions = [
         (
-            70,
+            68,
             "Memory",
+            t["cyan"],
+            t["cyan_soft"],
             f'<circle cx="0" cy="-6.5" r="2.6" stroke="{t["cyan"]}"/><circle cx="-7.5" cy="5" r="2.3"/><circle cx="7.5" cy="5" r="2.3"/>'
             '<path d="M-1.5,-4.2 L-6,3 M1.5,-4.2 L6,3 M-5,5 L5,5"/>'
             f'<path d="M9,-9 C9.4,-7.5 10,-6.9 11.5,-6.5 C10,-6.1 9.4,-5.5 9,-4 C8.6,-5.5 8,-6.1 6.5,-6.5 C8,-6.9 8.6,-7.5 9,-9 Z" fill="{t["cyan"]}" stroke="none"/>',
@@ -506,68 +586,77 @@ def build_profile_dossier_svg(theme_key: str) -> str:
         (
             180,
             "Win32 Tools",
+            t["mint"],
+            t["mint_soft"],
             '<path d="M0,-10 L8,-6.8 V0.5 C8,5.5 4.6,9.2 0,10.8 C-4.6,9.2 -8,5.5 -8,0.5 V-6.8 Z"/>'
-            f'<rect x="-3.2" y="-0.6" width="6.4" height="5.2" rx="1.2" stroke="{t["cyan"]}"/>'
-            f'<path d="M-1.8,-0.6 V-2.6 A1.8,1.8 0 0 1 1.8,-2.6 V-0.6" stroke="{t["cyan"]}"/>',
+            f'<rect x="-3.2" y="-0.6" width="6.4" height="5.2" rx="1.2" stroke="{t["mint"]}"/>'
+            f'<path d="M-1.8,-0.6 V-2.6 A1.8,1.8 0 0 1 1.8,-2.6 V-0.6" stroke="{t["mint"]}"/>',
         ),
         (
-            290,
+            292,
             "Nachoneko",
+            t["blush"],
+            t["blush_soft"],
             '<path d="M-9,5 L-7,-6.5 L-2,-2.2 Q0,-3 2,-2.2 L7,-6.5 L9,5 C9,9.5 5,11 0,11 C-5,11 -9,9.5 -9,5 Z"/>'
             '<path d="M-4.2,3.2 Q-3,2 -1.8,3.2 M1.8,3.2 Q3,2 4.2,3.2"/>'
             '<path d="M-1.8,6.2 Q0,7.8 1.8,6.2"/>'
-            f'<circle cx="-5.5" cy="5.8" r="1.4" fill="{t["blush"]}" stroke="none" opacity="0.85"/>'
-            f'<circle cx="5.5" cy="5.8" r="1.4" fill="{t["blush"]}" stroke="none" opacity="0.85"/>'
+            f'<circle cx="-5.5" cy="5.8" r="1.5" fill="{t["blush"]}" stroke="none" opacity="0.9"/>'
+            f'<circle cx="5.5" cy="5.8" r="1.5" fill="{t["blush"]}" stroke="none" opacity="0.9"/>'
             f'<circle cx="5.4" cy="-3.2" r="1.3" fill="{t["cyan"]}" stroke="none"/>',
         ),
     ]
     med_xml = []
-    for cx, label, icon in medallions:
+    for cx, label, acc, soft, icon in medallions:
         med_xml.append(
-            f'  <circle cx="{cx + 1.5}" cy="177.5" r="25" fill="{t["card_shadow"]}"/>\n'
-            f'  <circle cx="{cx}" cy="175" r="25" fill="{t["medallion_bg"]}" stroke="{t["medallion_ring"]}" stroke-width="1.3"/>\n'
-            f'  <g transform="translate({cx}, 175)" fill="none" stroke="{t["ink"]}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">{icon}</g>\n'
-            f'  <text x="{cx}" y="216" class="med-lbl" text-anchor="middle">{escape(label)}</text>'
+            f'  <circle cx="{cx + 2}" cy="187" r="27" fill="{t["card_shadow"]}" opacity="0.85"/>\n'
+            f'  <circle cx="{cx}" cy="184" r="27" fill="{t["medallion_bg"]}" stroke="{t["medallion_ring"]}" stroke-width="1.3"/>\n'
+            f'  <circle cx="{cx}" cy="184" r="21.5" fill="{soft}" opacity="0.82"/>\n'
+            f'  <g transform="translate({cx}, 184)" fill="none" stroke="{t["ink"]}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">{icon}</g>\n'
+            f'  <text x="{cx}" y="227" class="med-lbl" text-anchor="middle">{escape(label)}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" role="img" aria-label="白龙 STATUS 与 LIKES">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="248" viewBox="0 0 360 248" role="img" aria-label="白龙 STATUS 与 LIKES">
   <defs>
-    <clipPath id="pd-clip"><rect x="1" y="1" width="353" height="232" rx="16"/></clipPath>
+    <radialGradient id="pd-wash" cx="22%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="{t["canvas_wash"]}" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="{t["canvas_wash"]}" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="{t["canvas_wash"]}" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <style>
 {ff}
     text {{ font-family: "AtQuick", "AtMarker", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }}
-    .sec {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; fill: {t["cyan"]}; }}
-    .key {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.6px; font-weight: 700; letter-spacing: 0.9px; fill: {t["cyan"]}; }}
-    .val {{ font-family: "AtQuick", "AtMarker", sans-serif; font-size: 11.8px; font-weight: 700; fill: {t["ink"]}; }}
-    .val-cn {{ font-family: "AtMarker", "LXGW Marker Gothic", sans-serif; font-size: 12px; font-weight: 400; fill: {t["ink"]}; }}
-    .med-lbl {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11.2px; font-weight: 700; fill: {t["body"]}; }}
+    .sec {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11.2px; font-weight: 700; letter-spacing: 2.2px; fill: {t["cyan"]}; }}
+    .key {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.8px; font-weight: 700; letter-spacing: 1px; fill: {t["cyan"]}; }}
+    .val {{ font-family: "AtQuick", "AtMarker", sans-serif; font-size: 12.2px; font-weight: 700; fill: {t["ink"]}; }}
+    .val-cn {{ font-family: "AtMarker", "LXGW Marker Gothic", sans-serif; font-size: 12.4px; font-weight: 400; fill: {t["ink"]}; }}
+    .med-lbl {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 11.4px; font-weight: 700; fill: {t["body"]}; }}
   </style>
 
-  <!-- Tactile paper-cut sky offset shadow -->
-  <rect x="5" y="6" width="353" height="232" rx="16" fill="{t["card_shadow"]}"/>
-  <rect x="1" y="1" width="353" height="232" rx="16" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
-  <path d="M1,1 L162,1 Q128,44 72,52 Q28,58 1,90 Z" fill="{t["cloud_wash"]}" clip-path="url(#pd-clip)"/>
+  <!-- Soft frameless cloud-watercolor halo drifting behind open STATUS spread -->
+  <ellipse cx="105" cy="64" rx="115" ry="62" fill="url(#pd-wash)"/>
+  <circle cx="332" cy="52" r="3" fill="{t["cyan"]}" opacity="0.22"/>
+  <circle cx="322" cy="62" r="1.8" fill="{t["blush"]}" opacity="0.32"/>
 
-  <!-- STATUS section -->
-  <text x="26" y="29" class="sec">STATUS</text>
-  <line x1="20" y1="36" x2="336" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
-  <g transform="translate(20, 36)" fill="{t["cyan"]}">
-    <path d="M0,-3.8 C0.4,-1.2 1.2,-0.4 3.8,0 C1.2,0.4 0.4,1.2 0,3.8 C-0.4,1.2 -1.2,0.4 -3.8,0 C-1.2,-0.4 -0.4,-1.2 0,-3.8 Z"/>
+  <!-- STATUS section (open hairline like amashiro.com) -->
+  <text x="18" y="24" class="sec">STATUS</text>
+  <line x1="12" y1="32" x2="346" y2="32" stroke="{t["cyan"]}" stroke-width="1.15" opacity="0.78"/>
+  <g transform="translate(12, 32)" fill="{t["cyan"]}">
+    <path d="M0,-4.2 C0.45,-1.3 1.3,-0.45 4.2,0 C1.3,0.45 0.45,1.3 0,4.2 C-0.45,1.3 -1.3,0.45 -4.2,0 C-1.3,-0.45 -0.45,-1.3 0,-4.2 Z"/>
   </g>
 
-  <text x="26" y="58" class="key">ROLE</text>
-  <text x="90" y="58" class="val">Agent &amp; Windows <tspan class="val-cn">开发者</tspan></text>
-  <text x="26" y="79" class="key">FOCUS</text>
-  <text x="90" y="79" class="val">Agent Memory · RAG · Eval</text>
-  <text x="26" y="100" class="key">STACK</text>
-  <text x="90" y="100" class="val">Python · TS · C++ · PowerShell</text>
+  <text x="18" y="57" class="key">ROLE</text>
+  <text x="86" y="57" class="val">Agent &amp; Windows <tspan class="val-cn">开发者</tspan></text>
+  <text x="18" y="81" class="key">FOCUS</text>
+  <text x="86" y="81" class="val">Agent Memory · RAG · Eval</text>
+  <text x="18" y="105" class="key">STACK</text>
+  <text x="86" y="105" class="val">Python · TS · C++ · PowerShell</text>
 
   <!-- LIKES section -->
-  <text x="26" y="129" class="sec">LIKES</text>
-  <line x1="20" y1="136" x2="336" y2="136" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
-  <g transform="translate(20, 136)" fill="{t["cyan"]}">
-    <path d="M0,-3.8 C0.4,-1.2 1.2,-0.4 3.8,0 C1.2,0.4 0.4,1.2 0,3.8 C-0.4,1.2 -1.2,0.4 -3.8,0 C-1.2,-0.4 -0.4,-1.2 0,-3.8 Z"/>
+  <text x="18" y="136" class="sec">LIKES</text>
+  <line x1="12" y1="144" x2="346" y2="144" stroke="{t["cyan"]}" stroke-width="1.15" opacity="0.78"/>
+  <g transform="translate(12, 144)" fill="{t["cyan"]}">
+    <path d="M0,-4.2 C0.45,-1.3 1.3,-0.45 4.2,0 C1.3,0.45 0.45,1.3 0,4.2 C-0.45,1.3 -1.3,0.45 -4.2,0 C-1.3,-0.45 -0.45,-1.3 0,-4.2 Z"/>
   </g>
 
 {chr(10).join(med_xml)}
@@ -576,183 +665,224 @@ def build_profile_dossier_svg(theme_key: str) -> str:
 
 
 def build_profile_nacho_svg(theme_key: str, sticker_uri: str) -> str:
-    """Right 360x240 companion card with ZCOOL XiaoWei speech note, JetBrains Mono motto, and Caveat autograph."""
+    """FRAMELESS open illustrated Nachoneko companion scene with floating speech note & sunlit cloud aura."""
     t = THEMES[theme_key]
     ff = font_face_css("nacho_en", "nacho_cn", "nacho_mono", "nacho_sign")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" role="img" aria-label="关于白龙与 Nachoneko">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="248" viewBox="0 0 360 248" role="img" aria-label="关于白龙与 Nachoneko">
   <defs>
-    <clipPath id="pn-clip"><rect x="1" y="1" width="353" height="232" rx="16"/></clipPath>
-    <radialGradient id="nacho-sun" cx="76%" cy="46%" r="50%">
-      <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="{t["cyan"]}" stop-opacity="0"/>
+    <radialGradient id="nacho-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="{t["canvas_wash"]}" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="{t["canvas_wash"]}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nacho-blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{t["blush"]}" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="{t["blush"]}" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <style>
 {ff}
-    .tag {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; fill: {t["cyan"]}; }}
-    .quote-b {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 14px; font-weight: 400; letter-spacing: 0.4px; fill: {t["ink"]}; stroke: {t["ink"]}; stroke-width: 0.35; paint-order: stroke; }}
-    .quote {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 12.6px; font-weight: 400; letter-spacing: 0.2px; fill: {t["body"]}; }}
-    .motto {{ font-family: "AtMono", "JetBrains Mono", monospace; font-size: 7.9px; font-weight: 500; fill: {t["muted"]}; }}
-    .autograph {{ font-family: "AtCaveat", "Caveat", cursive; font-size: 12.6px; font-weight: 600; fill: {t["muted"]}; }}
+    .tag {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.6px; font-weight: 700; letter-spacing: 2.2px; fill: {t["cyan"]}; }}
+    .quote-b {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 14.4px; font-weight: 400; letter-spacing: 0.4px; fill: {t["ink"]}; stroke: {t["ink"]}; stroke-width: 0.38; paint-order: stroke; }}
+    .quote {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 12.6px; font-weight: 400; letter-spacing: 0.25px; fill: {t["body"]}; }}
+    .motto {{ font-family: "AtMono", "JetBrains Mono", monospace; font-size: 8.1px; font-weight: 500; fill: {t["muted"]}; }}
+    .autograph {{ font-family: "AtCaveat", "Caveat", cursive; font-size: 13.2px; font-weight: 600; fill: {t["muted"]}; }}
   </style>
 
-  <!-- Tactile paper-cut sky offset shadow -->
-  <rect x="5" y="6" width="353" height="232" rx="16" fill="{t["card_shadow"]}"/>
-  <rect x="1" y="1" width="353" height="232" rx="16" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <!-- Open sunlit organic cloud aura floating behind Nachoneko (no outer box!) -->
+  <ellipse cx="268" cy="112" rx="90" ry="86" fill="url(#nacho-aura)"/>
+  <ellipse cx="298" cy="166" rx="52" ry="38" fill="url(#nacho-blush)"/>
 
-  <!-- Sunlit diagonal sky beam matching banner.jpg -->
-  <path d="M180,1 L354,1 L354,233 L112,233 Z" fill="{t["cloud_wash"]}" opacity="0.72" clip-path="url(#pn-clip)"/>
-  <path d="M242,1 L296,1 L190,233 L142,233 Z" fill="{t["cloud_beam"]}" opacity="0.5" clip-path="url(#pn-clip)"/>
-  <rect x="1" y="1" width="353" height="232" rx="16" fill="url(#nacho-sun)" clip-path="url(#pn-clip)"/>
-
-  <!-- Subtle pawprint & sunlit dots -->
-  <g transform="translate(322, 34) rotate(14) scale(0.76)" fill="{t["cyan"]}" opacity="0.18">
+  <!-- Delicate floating pawprint & 3-color Nacho sparkles -->
+  <g transform="translate(332, 26) rotate(16) scale(0.72)" fill="{t["cyan"]}" opacity="0.22">
     <ellipse cx="0" cy="6" rx="8" ry="6"/>
     <circle cx="-9" cy="-2" r="3.4"/>
     <circle cx="-3" cy="-6.8" r="3.5"/>
     <circle cx="3.6" cy="-6.5" r="3.5"/>
     <circle cx="9.2" cy="-1.8" r="3.3"/>
   </g>
-  <circle cx="222" cy="186" r="3.2" fill="{t["blush"]}" opacity="0.45"/>
-  <g transform="translate(218, 28) scale(0.75)" fill="{t["cyan"]}" opacity="0.75">
-    <path d="{SPARKLE}"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.6s" repeatCount="indefinite"/></path>
+  <g transform="translate(219, 24) scale(0.82)" fill="{t["cyan"]}" opacity="0.88">
+    <path d="{SPARKLE}"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.4s" repeatCount="indefinite"/></path>
   </g>
+  <g transform="translate(342, 134) scale(0.58)" fill="{t["mint"]}" opacity="0.82">
+    <path d="{SPARKLE}"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.1s" repeatCount="indefinite"/></path>
+  </g>
+  <circle cx="222" cy="186" r="3.2" fill="{t["blush"]}" opacity="0.62"/>
+  <circle cx="328" cy="182" r="2.2" fill="{t["cyan"]}" opacity="0.45"/>
 
-  <!-- Speech bubble with tail pointing cleanly right toward Nachoneko -->
-  <path d="M30,24 H192 Q204,24 204,36 V96 L214,104 L204,112 V160 Q204,172 192,172 H30 Q18,172 18,160 V36 Q18,24 30,24 Z"
-        fill="{t["bubble_bg"]}" stroke="{t["bubble_border"]}" stroke-width="1.2"/>
-  <text x="32" y="45" class="tag">ABOUT ME</text>
-  <text x="32" y="70" class="quote-b">你好，我是白龙</text>
-  <text x="32" y="93" class="quote">比起堆叠功能，更在意系统</text>
-  <text x="32" y="112" class="quote">能否真正复用过去的经验，</text>
-  <text x="32" y="131" class="quote">也偏爱原生、克制、随时可</text>
-  <text x="32" y="150" class="quote">回退的工具与清亮猫系世界。</text>
+  <!-- Tactile paper-cut speech bubble floating cleanly beside Nachoneko -->
+  <path d="M26,20 H188 Q200,20 200,32 V94 L211,103 L200,112 V166 Q200,178 188,178 H26 Q14,178 14,166 V32 Q14,20 26,20 Z"
+        fill="{t["card_shadow"]}"/>
+  <path d="M22,16 H184 Q196,16 196,28 V90 L207,99 L196,108 V162 Q196,174 184,174 H22 Q10,174 10,162 V28 Q10,16 22,16 Z"
+        fill="{t["bubble_bg"]}" stroke="{t["bubble_border"]}" stroke-width="1.25"/>
+  <text x="25" y="39" class="tag">ABOUT ME</text>
+  <line x1="25" y1="46" x2="92" y2="46" stroke="{t["cyan"]}" stroke-width="1" opacity="0.5"/>
+  <text x="25" y="68" class="quote-b">你好，我是白龙</text>
+  <text x="25" y="92" class="quote">比起堆叠功能，更在意系统</text>
+  <text x="25" y="112" class="quote">能否真正复用过去的经验，</text>
+  <text x="25" y="132" class="quote">也偏爱原生、克制、随时可</text>
+  <text x="25" y="152" class="quote">回退的工具与清亮猫系世界。</text>
 
-  <!-- Smiling Nachoneko sticker with gentle fuwafuwa float -->
+  <!-- Free-floating smiling Nachoneko with gentle fuwafuwa bobbing -->
   <g>
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.4s"
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -4.5;0 0" dur="3.4s"
                       calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95" repeatCount="indefinite"/>
-    <image href="{sticker_uri}" x="216" y="40" width="128" height="156" preserveAspectRatio="xMidYMid meet"/>
+    <image href="{sticker_uri}" x="210" y="28" width="138" height="168" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <!-- Bottom engineering motto & handwritten artist signature -->
-  <text x="18" y="214" class="motto">Context first · Evidence driven · Reversible</text>
-  <text x="331" y="215" class="autograph" text-anchor="end">Insp. Nachoneko</text>
-  <path d="M338.5,210.5 C338.5,209.1 336.7,208.6 336.1,209.8 C335.5,208.6 333.7,209.1 333.7,210.5 C333.7,212.1 336.1,213.7 336.1,213.7 C336.1,213.7 338.5,212.1 338.5,210.5 Z"
-        fill="{t["blush"]}" opacity="0.9"/>
+  <!-- Open editorial bottom strip with whisper-light dotted divider -->
+  <line x1="12" y1="210" x2="348" y2="210" stroke="{t["divider"]}" stroke-width="1.1" stroke-dasharray="3 4"/>
+  <text x="12" y="231" class="motto">Context first · Evidence driven · Reversible</text>
+  <text x="336" y="232" class="autograph" text-anchor="end">Insp. Nachoneko</text>
+  <g transform="translate(343.5, 229)" fill="{t["blush"]}" opacity="0.92"><path d="{HEART}"/></g>
 </svg>
 '''
 
 
 def build_flagship_work_svg(theme_key: str, cfg: dict) -> str:
-    """Tier-1 Flagship work card (360x142): Outfit title, Quicksand pill, LXGW Marker Gothic body, JetBrains Mono meta."""
+    """Tier-1 Flagship work card (360x146): accent-tinted medallion & pill, bespoke line-art watermark, clickable arrow."""
     t = THEMES[theme_key]
+    acc_key = cfg["accent"]
+    acc = t[acc_key]
+    acc_deep = t[f"{acc_key}_deep"]
+    acc_soft = t[f"{acc_key}_soft"]
     ff = font_face_css("works_title", "works_pill", "works_mono", f"work_{cfg['slug']}_cn")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="142" viewBox="0 0 360 142" role="img" aria-labelledby="wt wd">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="146" viewBox="0 0 360 146" role="img" aria-labelledby="wt wd">
   <title id="wt">{escape(cfg["title"])} — {escape(cfg["subtitle"])}</title>
   <desc id="wd">{escape(cfg["line1"] + cfg["line2"])}</desc>
   <defs>
-    <clipPath id="wk-clip"><rect x="1" y="1" width="353" height="134" rx="16"/></clipPath>
+    <clipPath id="wk-clip"><rect x="1" y="1" width="353" height="138" rx="16"/></clipPath>
   </defs>
   <style>
 {ff}
     .w-title {{ font-family: "AtOutfit", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16.5px; font-weight: 700; letter-spacing: -0.2px; fill: {t["ink"]}; }}
     .w-sub {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 10.8px; font-weight: 400; fill: {t["muted"]}; }}
     .w-body {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 12px; font-weight: 400; fill: {t["body"]}; }}
-    .w-pill {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.4px; font-weight: 700; fill: {t["cyan_deep"]}; }}
+    .w-pill {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.4px; font-weight: 700; fill: {acc_deep}; }}
     .w-meta {{ font-family: "AtMono", "JetBrains Mono", Consolas, monospace; font-size: 10px; font-weight: 500; fill: {t["muted"]}; }}
   </style>
 
-  <rect x="5" y="6" width="353" height="134" rx="16" fill="{t["card_shadow"]}"/>
-  <rect x="1" y="1" width="353" height="134" rx="16" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
-  <path d="M242,1 L354,1 L354,74 Q298,62 266,32 Q250,16 242,1 Z" fill="{t["cloud_wash"]}" clip-path="url(#wk-clip)"/>
+  <rect x="5" y="6" width="353" height="138" rx="16" fill="{t["card_shadow"]}"/>
+  <rect x="1" y="1" width="353" height="138" rx="16" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
 
-  <!-- Circular two-tone line-art medallion -->
-  <circle cx="38" cy="36" r="19" fill="{t["medallion_bg"]}" stroke="{t["medallion_ring"]}" stroke-width="1.25"/>
-  <g transform="translate(38, 36)" fill="none" stroke="{t["ink"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    {cfg["icon"].format(cyan=t["cyan"], blush=t["blush"])}
+  <!-- Pastel corner cloud wash & bespoke project decorative line-art -->
+  <g clip-path="url(#wk-clip)">
+    <path d="M232,1 L354,1 L354,84 Q292,70 258,36 Q242,18 232,1 Z" fill="{acc_soft}" opacity="0.88"/>
+    {cfg["bg_art"].format(acc=acc, soft=acc_soft)}
   </g>
 
-  <text x="68" y="33" class="w-title">{escape(cfg["title"])}</text>
-  <text x="68" y="49" class="w-sub">{escape(cfg["subtitle"])}</text>
+  <!-- Subtle top-left accent marker dash -->
+  <rect x="20" y="1" width="34" height="2.6" rx="1.3" fill="{acc}" opacity="0.85"/>
 
-  <!-- Soft sky-cyan language tag -->
-  <rect x="{cfg["pill_x"]}" y="20" width="{cfg["pill_w"]}" height="20" rx="10" fill="{t["cyan_soft"]}"/>
-  <text x="{cfg["pill_x"] + cfg["pill_w"] / 2:.1f}" y="33.5" class="w-pill" text-anchor="middle">{escape(cfg["lang"])}</text>
+  <!-- Circular pastel-halo line-art medallion -->
+  <circle cx="38" cy="38" r="20" fill="{t["medallion_bg"]}" stroke="{t["medallion_ring"]}" stroke-width="1.25"/>
+  <circle cx="38" cy="38" r="15.5" fill="{acc_soft}" opacity="0.72"/>
+  <g transform="translate(38, 38)" fill="none" stroke="{t["ink"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    {cfg["icon"].format(acc=acc, blush=t["blush"])}
+  </g>
 
-  <text x="22" y="79" class="w-body">{escape(cfg["line1"])}</text>
-  <text x="22" y="98" class="w-body">{escape(cfg["line2"])}</text>
+  <text x="68" y="35" class="w-title">{escape(cfg["title"])}</text>
+  <text x="68" y="51" class="w-sub">{escape(cfg["subtitle"])}</text>
 
-  <line x1="22" y1="109" x2="334" y2="109" stroke="{t["divider"]}" stroke-width="1"/>
-  <text x="22" y="124.5" class="w-meta">{escape(cfg["meta"])}</text>
-  <g transform="translate(330, 121) scale(0.68)" fill="{t["cyan"]}" opacity="0.85">
-    <path d="{SPARKLE}"/>
+  <!-- Harmonious pastel language capsule -->
+  <rect x="{cfg["pill_x"]}" y="22" width="{cfg["pill_w"]}" height="20" rx="10" fill="{acc_soft}" stroke="{acc}" stroke-opacity="0.28" stroke-width="0.9"/>
+  <text x="{cfg["pill_x"] + cfg["pill_w"] / 2:.1f}" y="35.5" class="w-pill" text-anchor="middle">{escape(cfg["lang"])}</text>
+
+  <text x="22" y="82" class="w-body">{escape(cfg["line1"])}</text>
+  <text x="22" y="101" class="w-body">{escape(cfg["line2"])}</text>
+
+  <line x1="22" y1="112" x2="334" y2="112" stroke="{t["divider"]}" stroke-width="1"/>
+  <text x="22" y="128" class="w-meta">{escape(cfg["meta"])}</text>
+
+  <!-- Crisp clickable external arrow cue -->
+  <g transform="translate(329, 124)" fill="none" stroke="{acc}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+    <path d="M-3.5,3.5 L3.5,-3.5 M-1.5,-3.5 H3.5 V1.5"/>
   </g>
 </svg>
 '''
 
 
 def build_companion_work_svg(theme_key: str, cfg: dict) -> str:
-    """Tier-2 Sleek companion work card (360x120): Outfit title, Quicksand pill, LXGW Marker Gothic body."""
+    """Tier-2 Sleek companion work card (360x124): accent-tinted medallion, bespoke corner watermark, clickable arrow."""
     t = THEMES[theme_key]
+    acc_key = cfg["accent"]
+    acc = t[acc_key]
+    acc_deep = t[f"{acc_key}_deep"]
+    acc_soft = t[f"{acc_key}_soft"]
     ff = font_face_css("works_title", "works_pill", f"work_{cfg['slug']}_cn")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" role="img" aria-labelledby="ct cd">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="124" viewBox="0 0 360 124" role="img" aria-labelledby="ct cd">
   <title id="ct">{escape(cfg["title"])} — {escape(cfg["subtitle"])}</title>
   <desc id="cd">{escape(cfg["line1"] + cfg["line2"])}</desc>
+  <defs>
+    <clipPath id="ck-clip"><rect x="1" y="1" width="354" height="117" rx="14"/></clipPath>
+  </defs>
   <style>
 {ff}
     .w-title {{ font-family: "AtOutfit", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.2px; fill: {t["ink"]}; }}
     .w-sub {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 10.6px; font-weight: 400; fill: {t["muted"]}; }}
     .w-body {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 11.8px; font-weight: 400; fill: {t["body"]}; }}
-    .w-lang {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.2px; font-weight: 700; fill: {t["cyan_deep"]}; }}
+    .w-lang {{ font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.2px; font-weight: 700; fill: {acc_deep}; }}
   </style>
 
-  <rect x="4" y="5" width="354" height="113" rx="14" fill="{t["card_shadow"]}"/>
-  <rect x="1" y="1" width="354" height="113" rx="14" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.15"/>
+  <rect x="4" y="5" width="354" height="117" rx="14" fill="{t["card_shadow"]}"/>
+  <rect x="1" y="1" width="354" height="117" rx="14" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.15"/>
 
-  <circle cx="34" cy="31" r="15.5" fill="{t["medallion_bg"]}" stroke="{t["medallion_ring"]}" stroke-width="1.2"/>
-  <g transform="translate(34, 31) scale(0.86)" fill="none" stroke="{t["ink"]}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-    {cfg["icon"].format(cyan=t["cyan"], blush=t["blush"])}
+  <g clip-path="url(#ck-clip)">
+    <path d="M254,1 L355,1 L355,66 Q306,56 278,28 Q264,14 254,1 Z" fill="{acc_soft}" opacity="0.65"/>
+    {cfg["bg_art"].format(acc=acc, soft=acc_soft)}
   </g>
 
-  <text x="59" y="29" class="w-title">{escape(cfg["title"])}</text>
-  <text x="59" y="44" class="w-sub">{escape(cfg["subtitle"])}</text>
+  <circle cx="34" cy="33" r="16.5" fill="{t["medallion_bg"]}" stroke="{t["medallion_ring"]}" stroke-width="1.2"/>
+  <circle cx="34" cy="33" r="12.5" fill="{acc_soft}" opacity="0.72"/>
+  <g transform="translate(34, 33) scale(0.86)" fill="none" stroke="{t["ink"]}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    {cfg["icon"].format(acc=acc, blush=t["blush"])}
+  </g>
 
-  <rect x="{cfg["pill_x"]}" y="18" width="{cfg["pill_w"]}" height="19" rx="9.5" fill="{t["cyan_soft"]}"/>
-  <text x="{cfg["pill_x"] + cfg["pill_w"] / 2:.1f}" y="30.8" class="w-lang" text-anchor="middle">{escape(cfg["lang"])}</text>
+  <text x="60" y="31" class="w-title">{escape(cfg["title"])}</text>
+  <text x="60" y="46" class="w-sub">{escape(cfg["subtitle"])}</text>
 
-  <text x="20" y="72" class="w-body">{escape(cfg["line1"])}</text>
-  <text x="20" y="92" class="w-body">{escape(cfg["line2"])}</text>
+  <rect x="{cfg["pill_x"]}" y="19" width="{cfg["pill_w"]}" height="19" rx="9.5" fill="{acc_soft}" stroke="{acc}" stroke-opacity="0.26" stroke-width="0.9"/>
+  <text x="{cfg["pill_x"] + cfg["pill_w"] / 2:.1f}" y="31.8" class="w-lang" text-anchor="middle">{escape(cfg["lang"])}</text>
+
+  <text x="20" y="75" class="w-body">{escape(cfg["line1"])}</text>
+  <text x="20" y="95" class="w-body">{escape(cfg["line2"])}</text>
+
+  <g transform="translate(334, 98)" fill="none" stroke="{acc}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+    <path d="M-3,3 L3,-3 M-1.2,-3 H3 V1.2"/>
+  </g>
 </svg>
 '''
 
 
 def build_signoff_svg(theme_key: str) -> str:
-    """amashiro.com Hennyano-style balloon with ZCOOL XiaoWei whisper & ZCOOL KuaiLe farewell + bobbing 3-eyed cat."""
+    """amashiro.com Hennyano-style balloon with plump ZCOOL KuaiLe farewell + 3-color starlight floating cat (356x96)."""
     t = THEMES[theme_key]
-    cat = three_eyed_cat_svg(288, 49, 0.92, t, animate=True)
+    cat = three_eyed_cat_svg(298, 52, 0.96, t, animate=True)
     ff = font_face_css("signoff_sub", "signoff_main")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="340" height="90" viewBox="0 0 340 90" role="img" aria-label="谢谢你路过这间小小的代码房间，またね，下一段记忆见">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="356" height="96" viewBox="0 0 356 96" role="img" aria-label="谢谢你路过这间小小的代码房间，またね，下一段记忆见">
   <style>
 {ff}
-    .b-sub {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 11.6px; font-weight: 400; letter-spacing: 0.4px; fill: {t["muted"]}; text-anchor: middle; }}
-    .b-main {{ font-family: "AtKuaiLe", "ZCOOL KuaiLe", sans-serif; font-size: 16.8px; font-weight: 400; letter-spacing: 1px; fill: {t["ink"]}; text-anchor: middle; }}
+    .b-sub {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 11.8px; font-weight: 400; letter-spacing: 0.4px; fill: {t["muted"]}; text-anchor: middle; }}
+    .b-main {{ font-family: "AtKuaiLe", "ZCOOL KuaiLe", sans-serif; font-size: 17.5px; font-weight: 400; letter-spacing: 1.2px; fill: {t["ink"]}; stroke: {t["ink"]}; stroke-width: 0.6; stroke-linejoin: round; paint-order: stroke; text-anchor: middle; }}
   </style>
 
   <!-- Soft offset shadow behind speech balloon -->
-  <path d="M25,18 H231 Q243,18 243,30 V44 L253,50 L243,56 V66 Q243,78 231,78 H25 Q13,78 13,66 V30 Q13,18 25,18 Z"
+  <path d="M25,19 H237 Q249,19 249,31 V46 L260,52 L249,58 V70 Q249,82 237,82 H25 Q13,82 13,70 V31 Q13,19 25,19 Z"
         fill="{t["card_shadow"]}"/>
-  <path d="M22,14 H228 Q240,14 240,26 V40 L250,46 L240,52 V62 Q240,74 228,74 H22 Q10,74 10,62 V26 Q10,14 22,14 Z"
-        fill="{t["bubble_bg"]}" stroke="{t["bubble_border"]}" stroke-width="1.2"/>
-  <text x="120" y="37" class="b-sub">谢谢你路过这间小小的代码房间</text>
-  <path d="M214.2,32.5 C214.2,31.1 212.4,30.6 211.8,31.8 C211.2,30.6 209.4,31.1 209.4,32.5 C209.4,34.1 211.8,35.7 211.8,35.7 C211.8,35.7 214.2,34.1 214.2,32.5 Z"
-        fill="{t["blush"]}" opacity="0.9"/>
-  <text x="125" y="60" class="b-main">またね，下一段记忆见</text>
+  <path d="M22,15 H234 Q246,15 246,27 V42 L257,48 L246,54 V66 Q246,78 234,78 H22 Q10,78 10,66 V27 Q10,15 22,15 Z"
+        fill="{t["bubble_bg"]}" stroke="{t["bubble_border"]}" stroke-width="1.25"/>
+  <text x="122" y="39" class="b-sub">谢谢你路过这间小小的代码房间</text>
+  <g transform="translate(216.5, 36.2)" fill="{t["blush"]}" opacity="0.92"><path d="{HEART}"/></g>
+  <text x="128" y="63.5" class="b-main">またね，下一段记忆见</text>
 
-  <!-- Twinkling sparkle beside the floating cat -->
-  <g transform="translate(316, 20) scale(0.68)" fill="{t["cyan"]}">
-    <path d="{SPARKLE}"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.4s" repeatCount="indefinite"/></path>
+  <!-- Three pastel sparkles mirroring the 3-eyed cat's glowing eyes (cyan, mint, blush) -->
+  <g transform="translate(328, 22) scale(0.74)" fill="{t["cyan"]}">
+    <path d="{SPARKLE}"><animate attributeName="opacity" values="0.3;1;0.3" dur="3.2s" repeatCount="indefinite"/></path>
   </g>
+  <g transform="translate(268, 22) scale(0.55)" fill="{t["mint"]}">
+    <path d="{SPARKLE}"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.9s" repeatCount="indefinite"/></path>
+  </g>
+  <circle cx="336" cy="72" r="2.6" fill="{t["blush"]}" opacity="0.72"/>
 {cat}
 </svg>
 '''
@@ -776,32 +906,50 @@ ICON_MAIL = (
 FLAGSHIP_WORKS = [
     {
         "slug": "erii",
+        "accent": "cyan",
         "title": "E.R.I.I",
         "subtitle": "双轨长期记忆引擎 · Agent Memory",
         "lang": "Python",
         "pill_x": 280,
-        "pill_w": 54,
+        "pill_w": 56,
         "line1": "双轨长期记忆引擎，覆盖经验回想与印象整合，",
         "line2": "让 LLM Agent 在后续任务中直接复用过去经验。",
         "meta": "Agent Memory · RAG · Zero-Dependency",
+        "bg_art": (
+            '<g stroke="{acc}" fill="none" stroke-width="1" opacity="0.18">'
+            '<path d="M276,60 L306,42 L338,54 M306,42 L322,18 M288,16 L306,42"/>'
+            '<circle cx="276" cy="60" r="2.6" fill="{acc}"/>'
+            '<circle cx="306" cy="42" r="3.4" fill="{acc}"/>'
+            '<circle cx="338" cy="54" r="2.4" fill="{acc}"/>'
+            '<circle cx="322" cy="18" r="2.2" fill="{acc}"/>'
+            '</g>'
+        ),
         "icon": (
-            '<circle cx="0" cy="-6" r="2.3" stroke="{cyan}"/><circle cx="-6.8" cy="4.8" r="2.1"/><circle cx="6.8" cy="4.8" r="2.1"/>'
+            '<circle cx="0" cy="-6" r="2.3" stroke="{acc}"/><circle cx="-6.8" cy="4.8" r="2.1"/><circle cx="6.8" cy="4.8" r="2.1"/>'
             '<path d="M-1.4,-3.8 L-5.4,2.8 M1.4,-3.8 L5.4,2.8 M-4.5,4.8 L4.5,4.8"/>'
         ),
     },
     {
         "slug": "updatelock",
+        "accent": "mint",
         "title": "UpdateLock",
         "subtitle": "Windows 更新守卫 · Native ACL",
         "lang": "C++",
         "pill_x": 290,
-        "pill_w": 44,
+        "pill_w": 46,
         "line1": "基于原生 Win32 API 与 NTFS ACL 的更新守卫，",
         "line2": "安静暂停或恢复微信等软件自动更新，清晰可逆。",
         "meta": "Win32 API · NTFS ACL · PowerShell",
+        "bg_art": (
+            '<g stroke="{acc}" fill="none" stroke-width="1" opacity="0.18">'
+            '<circle cx="336" cy="18" r="26"/>'
+            '<circle cx="336" cy="18" r="42" stroke-dasharray="4 4"/>'
+            '<circle cx="336" cy="18" r="58" opacity="0.65"/>'
+            '</g>'
+        ),
         "icon": (
             '<path d="M0,-9 L7.2,-6 V0.6 C7.2,5 4.2,8.4 0,9.8 C-4.2,8.4 -7.2,5 -7.2,0.6 V-6 Z"/>'
-            '<path d="M-2.6,0.8 L-0.6,2.8 L3.2,-1.4" stroke="{cyan}"/>'
+            '<path d="M-2.6,0.8 L-0.6,2.8 L3.2,-1.4" stroke="{acc}"/>'
         ),
     },
 ]
@@ -809,32 +957,47 @@ FLAGSHIP_WORKS = [
 COMPANION_WORKS = [
     {
         "slug": "dsh",
+        "accent": "peri",
         "title": "DeepSeek Harness",
         "subtitle": "工程编排 & 安全门禁双插件",
         "lang": "TypeScript",
-        "pill_x": 268,
-        "pill_w": 68,
+        "pill_x": 266,
+        "pill_w": 72,
         "line1": "面向 AI 研发流程的控制面双插件：支持 /mission",
         "line2": "任务编排发布门禁，以及 /security 策略评估裁决。",
+        "bg_art": (
+            '<g stroke="{acc}" fill="none" stroke-width="1" opacity="0.16">'
+            '<path d="M294,48 H318 V32 H346 M318,48 V64 H348"/>'
+            '<circle cx="294" cy="48" r="2.2" fill="{acc}"/>'
+            '<circle cx="318" cy="48" r="2.2" fill="{acc}"/>'
+            '</g>'
+        ),
         "icon": (
             '<rect x="-8" y="-6.5" width="6" height="5" rx="1.4"/>'
-            '<rect x="2" y="1.5" width="6" height="5" rx="1.4" stroke="{cyan}"/>'
-            '<circle cx="5" cy="-4" r="2.2" stroke="{cyan}"/>'
+            '<rect x="2" y="1.5" width="6" height="5" rx="1.4" stroke="{acc}"/>'
+            '<circle cx="5" cy="-4" r="2.2" stroke="{acc}"/>'
             '<path d="M-2,-4 H2.6 M-5,-1.5 V4 H2"/>'
         ),
     },
     {
         "slug": "kipfel",
+        "accent": "blush",
         "title": "Kipfel Wardrobe",
         "subtitle": "L4D2 创意工坊装扮管理工具",
         "lang": "Python",
         "pill_x": 282,
-        "pill_w": 54,
+        "pill_w": 56,
         "line1": "L4D2 Kipfel 模组桌面端装扮管理工具，支持",
         "line2": "实时 3D 预览、配饰开关、染色、夜光与一键恢复。",
+        "bg_art": (
+            '<g stroke="{acc}" fill="none" stroke-width="1" opacity="0.2">'
+            '<polygon points="324,34 340,43 340,61 324,70 308,61 308,43"/>'
+            '<path d="M324,34 V52 M324,52 L340,43 M324,52 L308,43"/>'
+            '</g>'
+        ),
         "icon": (
             '<path d="M0,-8.5 L7.2,-4.2 V4.2 L0,8.5 L-7.2,4.2 V-4.2 Z"/>'
-            '<path d="M0,-8.5 V0 M0,0 L7.2,-4.2 M0,0 L-7.2,-4.2 M0,0 V8.5" stroke="{cyan}"/>'
+            '<path d="M0,-8.5 V0 M0,0 L7.2,-4.2 M0,0 L-7.2,-4.2 M0,0 V8.5" stroke="{acc}"/>'
             '<circle cx="0" cy="0" r="2" fill="{blush}" stroke="none"/>'
         ),
     },
@@ -856,10 +1019,10 @@ def main() -> None:
         write_svg(ASSETS_DIR / f"profile-nacho-{theme}.svg", build_profile_nacho_svg(theme, sticker_uri))
         write_svg(ASSETS_DIR / f"sec-works-{theme}.svg", build_section_rule_svg(theme, "WORKS", "正在做的事"))
         write_svg(ASSETS_DIR / f"sec-footprint-{theme}.svg", build_section_rule_svg(theme, "FOOTPRINT", "足迹与统计"))
-        for work in FLAGSHIP_WORKS:
-            write_svg(ASSETS_DIR / f"work-{work['slug']}-{theme}.svg", build_flagship_work_svg(theme, work))
-        for work in COMPANION_WORKS:
-            write_svg(ASSETS_DIR / f"work-{work['slug']}-{theme}.svg", build_companion_work_svg(theme, work))
+        for cfg in FLAGSHIP_WORKS:
+            write_svg(ASSETS_DIR / f"work-{cfg['slug']}-{theme}.svg", build_flagship_work_svg(theme, cfg))
+        for cfg in COMPANION_WORKS:
+            write_svg(ASSETS_DIR / f"work-{cfg['slug']}-{theme}.svg", build_companion_work_svg(theme, cfg))
         write_svg(ASSETS_DIR / f"signoff-{theme}.svg", build_signoff_svg(theme))
 
 

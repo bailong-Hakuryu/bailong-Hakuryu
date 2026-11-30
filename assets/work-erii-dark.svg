@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="142" viewBox="0 0 360 142" role="img" aria-labelledby="wt wd">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="146" viewBox="0 0 360 146" role="img" aria-labelledby="wt wd">
   <title id="wt">E.R.I.I — 双轨长期记忆引擎 · Agent Memory</title>
   <desc id="wd">双轨长期记忆引擎，覆盖经验回想与印象整合，让 LLM Agent 在后续任务中直接复用过去经验。</desc>
   <defs>
-    <clipPath id="wk-clip"><rect x="1" y="1" width="353" height="134" rx="16"/></clipPath>
+    <clipPath id="wk-clip"><rect x="1" y="1" width="353" height="138" rx="16"/></clipPath>
   </defs>
   <style>
     @font-face { font-family: "AtOutfit"; font-style: normal; font-weight: 700; src: url("data:font/woff2;base64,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") format("woff2"); }
@@ -12,33 +12,44 @@
     .w-title { font-family: "AtOutfit", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16.5px; font-weight: 700; letter-spacing: -0.2px; fill: #F0F8FC; }
     .w-sub { font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 10.8px; font-weight: 400; fill: #7D98AF; }
     .w-body { font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 12px; font-weight: 400; fill: #BED0DF; }
-    .w-pill { font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.4px; font-weight: 700; fill: #6AD7F6; }
+    .w-pill { font-family: "AtQuick", "Quicksand", sans-serif; font-size: 10.4px; font-weight: 700; fill: #75DDF9; }
     .w-meta { font-family: "AtMono", "JetBrains Mono", Consolas, monospace; font-size: 10px; font-weight: 500; fill: #7D98AF; }
   </style>
 
-  <rect x="5" y="6" width="353" height="134" rx="16" fill="#07101A"/>
-  <rect x="1" y="1" width="353" height="134" rx="16" fill="#0F1824" stroke="#20384F" stroke-width="1.2"/>
-  <path d="M242,1 L354,1 L354,74 Q298,62 266,32 Q250,16 242,1 Z" fill="#14273A" clip-path="url(#wk-clip)"/>
+  <rect x="5" y="6" width="353" height="138" rx="16" fill="#060E17"/>
+  <rect x="1" y="1" width="353" height="138" rx="16" fill="#0F1824" stroke="#20384F" stroke-width="1.2"/>
 
-  <!-- Circular two-tone line-art medallion -->
-  <circle cx="38" cy="36" r="19" fill="#122131" stroke="#25405B" stroke-width="1.25"/>
-  <g transform="translate(38, 36)" fill="none" stroke="#F0F8FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pastel corner cloud wash & bespoke project decorative line-art -->
+  <g clip-path="url(#wk-clip)">
+    <path d="M232,1 L354,1 L354,84 Q292,70 258,36 Q242,18 232,1 Z" fill="#132D42" opacity="0.88"/>
+    <g stroke="#38C6F0" fill="none" stroke-width="1" opacity="0.18"><path d="M276,60 L306,42 L338,54 M306,42 L322,18 M288,16 L306,42"/><circle cx="276" cy="60" r="2.6" fill="#38C6F0"/><circle cx="306" cy="42" r="3.4" fill="#38C6F0"/><circle cx="338" cy="54" r="2.4" fill="#38C6F0"/><circle cx="322" cy="18" r="2.2" fill="#38C6F0"/></g>
+  </g>
+
+  <!-- Subtle top-left accent marker dash -->
+  <rect x="20" y="1" width="34" height="2.6" rx="1.3" fill="#38C6F0" opacity="0.85"/>
+
+  <!-- Circular pastel-halo line-art medallion -->
+  <circle cx="38" cy="38" r="20" fill="#122131" stroke="#25405B" stroke-width="1.25"/>
+  <circle cx="38" cy="38" r="15.5" fill="#132D42" opacity="0.72"/>
+  <g transform="translate(38, 38)" fill="none" stroke="#F0F8FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="0" cy="-6" r="2.3" stroke="#38C6F0"/><circle cx="-6.8" cy="4.8" r="2.1"/><circle cx="6.8" cy="4.8" r="2.1"/><path d="M-1.4,-3.8 L-5.4,2.8 M1.4,-3.8 L5.4,2.8 M-4.5,4.8 L4.5,4.8"/>
   </g>
 
-  <text x="68" y="33" class="w-title">E.R.I.I</text>
-  <text x="68" y="49" class="w-sub">双轨长期记忆引擎 · Agent Memory</text>
+  <text x="68" y="35" class="w-title">E.R.I.I</text>
+  <text x="68" y="51" class="w-sub">双轨长期记忆引擎 · Agent Memory</text>
 
-  <!-- Soft sky-cyan language tag -->
-  <rect x="280" y="20" width="54" height="20" rx="10" fill="#162E43"/>
-  <text x="307.0" y="33.5" class="w-pill" text-anchor="middle">Python</text>
+  <!-- Harmonious pastel language capsule -->
+  <rect x="280" y="22" width="56" height="20" rx="10" fill="#132D42" stroke="#38C6F0" stroke-opacity="0.28" stroke-width="0.9"/>
+  <text x="308.0" y="35.5" class="w-pill" text-anchor="middle">Python</text>
 
-  <text x="22" y="79" class="w-body">双轨长期记忆引擎，覆盖经验回想与印象整合，</text>
-  <text x="22" y="98" class="w-body">让 LLM Agent 在后续任务中直接复用过去经验。</text>
+  <text x="22" y="82" class="w-body">双轨长期记忆引擎，覆盖经验回想与印象整合，</text>
+  <text x="22" y="101" class="w-body">让 LLM Agent 在后续任务中直接复用过去经验。</text>
 
-  <line x1="22" y1="109" x2="334" y2="109" stroke="#1B2F43" stroke-width="1"/>
-  <text x="22" y="124.5" class="w-meta">Agent Memory · RAG · Zero-Dependency</text>
-  <g transform="translate(330, 121) scale(0.68)" fill="#38C6F0" opacity="0.85">
-    <path d="M0,-5.5 C0.6,-1.8 1.8,-0.6 5.5,0 C1.8,0.6 0.6,1.8 0,5.5 C-0.6,1.8 -1.8,0.6 -5.5,0 C-1.8,-0.6 -0.6,-1.8 0,-5.5 Z"/>
+  <line x1="22" y1="112" x2="334" y2="112" stroke="#1B2F43" stroke-width="1"/>
+  <text x="22" y="128" class="w-meta">Agent Memory · RAG · Zero-Dependency</text>
+
+  <!-- Crisp clickable external arrow cue -->
+  <g transform="translate(329, 124)" fill="none" stroke="#38C6F0" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+    <path d="M-3.5,3.5 L3.5,-3.5 M-1.5,-3.5 H3.5 V1.5"/>
   </g>
 </svg>

@@ -47,48 +47,54 @@ def font_face_css(*keys: str) -> str:
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
         "surface": "#FFFFFF",
-        "shadow": "#DFF2FB",
+        "shadow": "#DDF0FA",
         "cloud": "#ECF8FE",
         "border": "#CFE9F6",
         "divider": "#E5F3FA",
         "cyan": "#1DB7E8",
+        "mint": "#1BB8A5",
+        "peri": "#5588EE",
+        "blush": "#E67EA5",
         "title": "#223244",
         "numeral": "#1498C6",
         "body": "#3B5268",
         "muted": "#72899E",
-        "bar_bg": "#E9F5FB",
+        "bar_bg": "#EBF6FC",
         "lang_colors": {
             "TypeScript": "#1DB7E8",
-            "Python": "#3A8FD6",
-            "C++": "#5ECDF0",
-            "JavaScript": "#7FA8D4",
-            "PowerShell": "#9EC2DF",
-            "CSS": "#96C7E0",
-            "CMake": "#B2D3E6",
-            "Other": "#C8DFEC",
+            "Python": "#5588EE",
+            "C++": "#1BB8A5",
+            "JavaScript": "#6AC4EC",
+            "PowerShell": "#94A8E6",
+            "CSS": "#8BCBE5",
+            "CMake": "#A8CCE2",
+            "Other": "#E69BB8",
         },
     },
     "dark": {
         "surface": "#0F1824",
-        "shadow": "#07101A",
+        "shadow": "#060E17",
         "cloud": "#14273A",
         "border": "#20384F",
         "divider": "#1B2E42",
         "cyan": "#38C6F0",
+        "mint": "#3CDCC6",
+        "peri": "#7BA8FF",
+        "blush": "#F49EC0",
         "title": "#EFF7FB",
         "numeral": "#5CD4F6",
         "body": "#BDD0DF",
         "muted": "#7C97AE",
-        "bar_bg": "#182A3D",
+        "bar_bg": "#172A3D",
         "lang_colors": {
             "TypeScript": "#38C6F0",
-            "Python": "#4DA6E0",
-            "C++": "#76D8F6",
-            "JavaScript": "#8AB6DB",
-            "PowerShell": "#5E87AD",
-            "CSS": "#76A0C4",
-            "CMake": "#53799B",
-            "Other": "#3F5E7A",
+            "Python": "#7BA8FF",
+            "C++": "#3CDCC6",
+            "JavaScript": "#68C4E8",
+            "PowerShell": "#8CA3DE",
+            "CSS": "#6FA7C9",
+            "CMake": "#547A9C",
+            "Other": "#E899B9",
         },
     },
 }
@@ -278,41 +284,50 @@ def render_overview_svg(m: dict[str, Any], theme_key: str) -> str:
         k4_sub = "持续记录与迭代"
 
     cells = [
-        (22, 78, str(m["original_count"]), "原创仓库", f"共 {m['public_count']} 个公开"),
-        (196, 78, str(m["total_stars"]), "Stars 收藏", f"{m['total_forks']} Fork · {m['followers']} 关注"),
-        (22, 138, k3_val, k3_lbl, k3_sub),
-        (196, 138, k4_val, k4_lbl, k4_sub),
+        (24, 74, str(m["original_count"]), "原创仓库", f"共 {m['public_count']} 个公开", t["cyan"]),
+        (196, 74, str(m["total_stars"]), "Stars 收藏", f"{m['total_forks']} Fork · {m['followers']} 关注", t["blush"]),
+        (24, 142, k3_val, k3_lbl, k3_sub, t["mint"]),
+        (196, 142, k4_val, k4_lbl, k4_sub, t["peri"]),
     ]
     cells_xml = []
-    for x, y, val, lbl, sub in cells:
+    for x, y, val, lbl, sub, dot in cells:
         cells_xml.append(
             f'  <text x="{x}" y="{y}" class="num">{escape(val)}</text>\n'
-            f'  <text x="{x}" y="{y + 17}" class="lbl">{escape(lbl)}</text>\n'
-            f'  <text x="{x}" y="{y + 31}" class="sub">{escape(sub)}</text>'
+            f'  <circle cx="{x + 3.2}" cy="{y + 13.5}" r="2.6" fill="{dot}"/>\n'
+            f'  <text x="{x + 10}" y="{y + 17.5}" class="lbl">{escape(lbl)}</text>\n'
+            f'  <text x="{x}" y="{y + 32}" class="sub">{escape(sub)}</text>'
         )
 
     ff = font_face_css("stats_ov_hd", "stats_num", "stats_mono", "stats_ov_cn")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190" role="img" aria-label="工程概览">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="194" viewBox="0 0 360 194" role="img" aria-label="工程概览">
   <defs>
-    <clipPath id="ov-clip"><rect x="1" y="1" width="353" height="182" rx="16"/></clipPath>
+    <clipPath id="ov-clip"><rect x="1" y="1" width="353" height="186" rx="16"/></clipPath>
   </defs>
   <style>
 {ff}
     .hd {{ font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: {t["cyan"]}; }}
-    .meta {{ font-family: "AtMono", "JetBrains Mono", Consolas, monospace; font-size: 10.2px; font-weight: 500; fill: {t["muted"]}; }}
+    .meta {{ font-family: "AtMono", "JetBrains Mono", Consolas, monospace; font-size: 10px; font-weight: 500; fill: {t["muted"]}; }}
     .num {{ font-family: "AtOutfit", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.3px; fill: {t["numeral"]}; }}
-    .lbl {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 11.8px; font-weight: 400; fill: {t["title"]}; }}
-    .sub {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 10.6px; font-weight: 400; fill: {t["muted"]}; }}
+    .lbl {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 11.6px; font-weight: 400; fill: {t["title"]}; }}
+    .sub {{ font-family: "AtMarker", "AtQuick", "PingFang SC", sans-serif; font-size: 10.4px; font-weight: 400; fill: {t["muted"]}; }}
   </style>
 
-  <rect x="5" y="6" width="353" height="182" rx="16" fill="{t["shadow"]}"/>
-  <rect x="1" y="1" width="353" height="182" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
-  <path d="M1,1 L150,1 Q118,38 66,46 Q26,52 1,80 Z" fill="{t["cloud"]}" clip-path="url(#ov-clip)"/>
+  <rect x="5" y="6" width="353" height="186" rx="16" fill="{t["shadow"]}"/>
+  <rect x="1" y="1" width="353" height="186" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <path d="M1,1 L156,1 Q120,40 66,48 Q26,54 1,84 Z" fill="{t["cloud"]}" clip-path="url(#ov-clip)"/>
+  <rect x="20" y="1" width="34" height="2.6" rx="1.3" fill="{t["cyan"]}" opacity="0.85"/>
   <text x="26" y="29" class="hd">OVERVIEW</text>
   <text x="334" y="29" class="meta" text-anchor="end">{escape(m["updated_date"])}</text>
-  <line x1="20" y1="36" x2="336" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
+  <line x1="20" y1="36" x2="336" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.72"/>
   <g transform="translate(20, 36)" fill="{t["cyan"]}">
     <path d="M0,-3.6 C0.4,-1.2 1.2,-0.4 3.6,0 C1.2,0.4 0.4,1.2 0,3.6 C-0.4,1.2 -1.2,0.4 -3.6,0 C-1.2,-0.4 -0.4,-1.2 0,-3.6 Z"/>
+  </g>
+
+  <!-- Subtle precision crosshair grid separating the 4 telemetry cells -->
+  <line x1="178" y1="50" x2="178" y2="176" stroke="{t["divider"]}" stroke-width="1"/>
+  <line x1="22" y1="115" x2="334" y2="115" stroke="{t["divider"]}" stroke-width="1"/>
+  <g transform="translate(178, 115)" fill="{t["cyan"]}" opacity="0.72">
+    <path d="M0,-3.4 C0.35,-1.1 1.1,-0.35 3.4,0 C1.1,0.35 0.35,1.1 0,3.4 C-0.35,1.1 -1.1,0.35 -3.4,0 C-1.1,-0.35 -0.35,-1.1 0,-3.4 Z"/>
   </g>
 {chr(10).join(cells_xml)}
 </svg>
@@ -322,23 +337,26 @@ def render_overview_svg(m: dict[str, Any], theme_key: str) -> str:
 def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
     t = THEMES[theme_key]
     langs = m["languages"]
-    bar_x, bar_y, bar_w, bar_h = 22.0, 52.0, 312.0, 6.5
+    bar_x, bar_y, bar_w, bar_h = 22.0, 52.0, 312.0, 7.0
+    gap = 2.0
+    n_segs = len(langs)
+    usable_w = bar_w - gap * max(0, n_segs - 1)
 
     segs = []
     cx = bar_x
     for idx, item in enumerate(langs):
-        sw = bar_w * (item["pct"] / 100.0)
-        if idx == len(langs) - 1:
-            sw = max(0.0, (bar_x + bar_w) - cx)
+        sw = max(4.0, usable_w * (item["pct"] / 100.0))
+        if idx == n_segs - 1:
+            sw = max(4.0, (bar_x + bar_w) - cx)
         col = t["lang_colors"].get(item["name"], t["lang_colors"]["Other"])
         segs.append(
-            f'    <rect x="{cx:.2f}" y="{bar_y:.1f}" width="{sw:.2f}" height="{bar_h:.1f}" fill="{col}"/>'
+            f'  <rect x="{cx:.2f}" y="{bar_y:.1f}" width="{sw:.2f}" height="{bar_h:.1f}" rx="3.2" fill="{col}"/>'
         )
-        cx += sw
+        cx += sw + gap
 
     rows = []
     for idx, item in enumerate(langs[:MAX_DISPLAY_LANGS]):
-        y = 79 + idx * 17.0
+        y = 81 + idx * 17.5
         col = t["lang_colors"].get(item["name"], t["lang_colors"]["Other"])
         meta = (
             item.get("label") or "Misc"
@@ -348,15 +366,14 @@ def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
         rows.append(
             f'  <circle cx="26" cy="{y - 3.6:.1f}" r="3.4" fill="{col}"/>\n'
             f'  <text x="37" y="{y:.1f}" class="lname">{escape(item["name"])}</text>\n'
-            f'  <text x="274" y="{y:.1f}" class="lmeta" text-anchor="end">{escape(meta)}</text>\n'
+            f'  <text x="272" y="{y:.1f}" class="lmeta" text-anchor="end">{escape(meta)}</text>\n'
             f'  <text x="334" y="{y:.1f}" class="lpct" text-anchor="end">{item["pct"]:.1f}%</text>'
         )
 
     ff = font_face_css("stats_st_en", "stats_mono", "stats_st_cn")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190" role="img" aria-label="原创代码构成">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="194" viewBox="0 0 360 194" role="img" aria-label="原创代码构成">
   <defs>
-    <clipPath id="st-clip"><rect x="1" y="1" width="353" height="182" rx="16"/></clipPath>
-    <clipPath id="st-bar"><rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3.2"/></clipPath>
+    <clipPath id="st-clip"><rect x="1" y="1" width="353" height="186" rx="16"/></clipPath>
   </defs>
   <style>
 {ff}
@@ -367,20 +384,19 @@ def render_stack_svg(m: dict[str, Any], theme_key: str) -> str:
     .lpct {{ font-family: "AtMono", "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 500; fill: {t["title"]}; }}
   </style>
 
-  <rect x="5" y="6" width="353" height="182" rx="16" fill="{t["shadow"]}"/>
-  <rect x="1" y="1" width="353" height="182" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
-  <path d="M235,1 L354,1 L354,64 Q305,54 270,28 Q248,12 235,1 Z" fill="{t["cloud"]}" clip-path="url(#st-clip)"/>
+  <rect x="5" y="6" width="353" height="186" rx="16" fill="{t["shadow"]}"/>
+  <rect x="1" y="1" width="353" height="186" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <path d="M235,1 L354,1 L354,66 Q305,56 270,30 Q248,14 235,1 Z" fill="{t["cloud"]}" clip-path="url(#st-clip)"/>
+  <rect x="20" y="1" width="34" height="2.6" rx="1.3" fill="{t["mint"]}" opacity="0.85"/>
   <text x="26" y="29" class="hd">CODE STACK</text>
   <text x="334" y="29" class="meta" text-anchor="end">{m["original_count"]} 个原创项目加权</text>
-  <line x1="20" y1="36" x2="336" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.75"/>
+  <line x1="20" y1="36" x2="336" y2="36" stroke="{t["cyan"]}" stroke-width="1.1" opacity="0.72"/>
   <g transform="translate(20, 36)" fill="{t["cyan"]}">
     <path d="M0,-3.6 C0.4,-1.2 1.2,-0.4 3.6,0 C1.2,0.4 0.4,1.2 0,3.6 C-0.4,1.2 -1.2,0.4 -3.6,0 C-1.2,-0.4 -0.4,-1.2 0,-3.6 Z"/>
   </g>
 
-  <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3.2" fill="{t["bar_bg"]}"/>
-  <g clip-path="url(#st-bar)">
+  <!-- Segmented tactile pill language distribution bar -->
 {chr(10).join(segs)}
-  </g>
 {chr(10).join(rows)}
 </svg>
 '''
