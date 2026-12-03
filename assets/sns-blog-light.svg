@@ -1,10 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="58" height="62" viewBox="0 0 58 62" role="img" aria-label="Blog · 白龙.cn">
+<svg xmlns="http://www.w3.org/2000/svg" width="66" height="70" viewBox="0 0 66 70" role="img" aria-label="Blog · 白龙.cn">
   <defs>
-    <clipPath id="btn-clip"><rect x="9" y="3" width="38" height="38" rx="11"/></clipPath>
-    <linearGradient id="btn-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1DB7E8"/>
-      <stop offset="100%" stop-color="#108FBC" stop-opacity="0.92"/>
+    <filter id="kc-sh" x="-30%" y="-25%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4.8" result="b"/>
+      <feOffset dx="0" dy="5" in="b" result="o"/>
+      <feFlood flood-color="#20A8E0" flood-opacity="0.32" result="c"/>
+      <feComposite in="c" in2="o" operator="in" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="kc-fill" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#54CEFA"/>
+      <stop offset="54%" stop-color="#20A9E4"/>
+      <stop offset="100%" stop-color="#1389C4"/>
     </linearGradient>
+    <linearGradient id="kc-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CEF4FF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#107DB5" stop-opacity="0.72"/>
+    </linearGradient>
+    <clipPath id="kc-clip"><rect x="13" y="6" width="40" height="40" rx="12"/></clipPath>
   </defs>
   <style>
     @font-face { font-family: "AtQuick"; font-style: normal; font-weight: 700; src: url("data:font/woff2;base64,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") format("woff2"); }
@@ -12,15 +24,22 @@
       font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 10.6px;
       font-weight: 700;
-      letter-spacing: 0.3px;
-      fill: #6E879C;
+      letter-spacing: 0.35px;
+      fill: #6B849A;
       text-anchor: middle;
     }
   </style>
-  <rect x="12.5" y="7" width="38" height="38" rx="11" fill="#BBE6F7"/>
-  <rect x="9" y="3" width="38" height="38" rx="11" fill="url(#btn-grad)"/>
-  <!-- Subtle diagonal acrylic sheen -->
-  <path d="M9,3 L35,3 L9,29 Z" fill="#FFFFFF" opacity="0.16" clip-path="url(#btn-clip)"/>
-  <g transform="translate(19, 13)" fill="#FFFFFF" stroke="#FFFFFF"><circle cx="9" cy="9" r="7" fill="none" stroke-width="1.6"/><ellipse cx="9" cy="9" rx="3.4" ry="7" fill="none" stroke-width="1.4"/><line x1="2.2" y1="9" x2="15.8" y2="9" stroke-width="1.4"/></g>
-  <text x="29" y="56.5" class="lbl">Blog</text>
+
+  <!-- Material C: Translucent glazed acrylic keycap + caustic shadow -->
+  <rect x="13" y="6" width="40" height="40" rx="12" fill="url(#kc-fill)" filter="url(#kc-sh)"/>
+  <g clip-path="url(#kc-clip)">
+    <!-- Soft curved skylight sheen -->
+    <ellipse cx="33" cy="5" rx="22" ry="12" fill="#FFFFFF" opacity="0.34"/>
+    <!-- Internal bottom optical bounce-light -->
+    <ellipse cx="33" cy="46" rx="16" ry="5" fill="#8CE6FF" opacity="0.38"/>
+  </g>
+  <rect x="13" y="6" width="40" height="40" rx="12" fill="none" stroke="url(#kc-rim)" stroke-width="1.1"/>
+  <rect x="14.2" y="7.2" width="37.6" height="37.6" rx="10.8" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.52"/>
+  <g transform="translate(24, 17)" fill="#FFFFFF" stroke="#FFFFFF"><circle cx="9" cy="9" r="7" fill="none" stroke-width="1.6"/><ellipse cx="9" cy="9" rx="3.4" ry="7" fill="none" stroke-width="1.4"/><line x1="2.2" y1="9" x2="15.8" y2="9" stroke-width="1.4"/></g>
+  <text x="33" y="62.5" class="lbl">Blog</text>
 </svg>

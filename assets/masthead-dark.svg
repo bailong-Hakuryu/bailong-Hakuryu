@@ -1,6 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="136" viewBox="0 0 360 136" role="img" aria-label="白龙 Bailong Hakuryu — 让 Agent 记得走过的路，也让工具安静地解决问题。">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="138" viewBox="0 0 360 138" role="img" aria-label="白龙 Bailong Hakuryu — 让 Agent 记得走过的路，也让工具安静地解决问题。">
   <defs>
-    <clipPath id="wm-clip"><rect x="70" y="0" width="220" height="23"/></clipPath>
+    <clipPath id="wm-clip"><rect x="66" y="0" width="228" height="23"/></clipPath>
+    <linearGradient id="wm-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2B4463"/>
+      <stop offset="100%" stop-color="#162538"/>
+    </linearGradient>
+    <linearGradient id="mhcat-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#273549"/>
+      <stop offset="100%" stop-color="#151D29"/>
+    </linearGradient>
+    <linearGradient id="crest-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38C8F2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38C8F2" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38C8F2" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <style>
     @font-face { font-family: "AtWm"; font-style: normal; font-weight: 800; src: url("data:font/woff2;base64,d09GMgABAAAAAARYABAAAAAACGAAAAP+AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiAbgW4cKAZgP1NUQVQqAFwRCAqEGIMtCxQAATYCJAMkBCAFhDgHIAwHG80GyAQe+PfKPxcDl0jXmJ0yJRdStpC+lD7AjP/Pfi6/nbMQNYqWvJq+6N08mSQRJW2ETiJBpLHIT0AzS2KlSciNBXYGa8HLfzcCCCIogoUnB0Hy5EXBTwJ5yLnzl5YS7m1a108Y3Vj8aXT0tK3px8uwtlUj8cYX4+cxDtYZIwGJ6qD+SrUQQCC5kGtKngtIX+/CkK6zmlaqmcaEocsaN54OI87PSOdnFE2aXORWPbYXwvkbSYo0ucmj7XW+R+JyPsLr/KnSX4HfN2pIIkk/hGXEzXKxh6xVBq4peURWAkv8o4h68kQixoZI3ah9TVMHD2JQrL78/19QXwpdbxFfyceSBr4tw1uCYe7YOOTGjs51Ig5IYNKnjP4USUOBAgoc1yzkEcZf243BfBaxlJUULzxpMC+tW/ErzpfOvc7dzp3O7c5ti+RPvug4RCj4+NIQYDipnCQDTwMC2oWeGtKUFbmppWcPGzJCD9M64Iro5pAKlpWUraxZVVoccAW0X4RoF9n0enUs1n1H05HXX39d7H7jjTcCR1977TV2vfrqq+VH33hD7H795df9R159lV2vvfRahQgcvecGsfv6u/1+0YhlfuZvdAV0jQgcfUDsvr+MWl80UF1RZT426bGrNuS/kT/ykrOffPJs5bvnlVeuxXzslscS7V32zoknak/UhOwtdnY6wWs32PUJtpXkm/wzZ5efjR0sPlzU3jL5wPLlsX1tLYejxcWHo20tsf3Ll8f2t7UeihZfMK0iP7vOzBqzJLpgfOa0irzsuhk5Y5ZGF4zj2f/2Hxtz6VkTJ5596Zhj+6+Z2xc1WxfON9v7CufG/nvslsd4dsKugxlfJyZ8m3Fw/4ULewun15nmjHqrYEnShMdueey557IvTPqnHACEfcbos9sfrHymITLtN69SX5YV3n3ns//9kz6cMjLN2fl/S2S2SsN9dbjLx1/GrSPrnZ3//R2ZfRHewicvwJRrMWU1psjFlEWYKoOxchemtDG5a+LtfNxKmGW4u/NXM+FnR6jqy5S+UgxRnQKDn52SMJ86FVGuX9f1ThdTWMde70Ap6QgTZUJNCIIMHRO+a/u4eWxiHWtoYjYWvbRSQRtddNDJOnt0HQOsZQrZ3GlraWENXQywjrVkked30UsWFmvoIJsVzH9Cf7WedbTTxToyB6dyrOk2atGPQS5ZtJLDlabSQTsFCzS6lhpyyGIyfTCPIupItA+3tw6mTkXFx3ewnl6aWAP0ZXTOwWKAzVvkEZg0yCOHPHIRPayTNowBtFayBotu2mhJY1YNOjFR1lK7p6CIjk7anaynmSxasOjDbmlAFpkdcslM5qPF4u5P/Wsw/H7nkofRfqdw9t+ojwM=") format("woff2"); }
@@ -12,23 +25,23 @@
       font-size: 27px;
       font-weight: 800;
       letter-spacing: 7px;
-      fill: #15283C;
+      fill: url(#wm-grad);
       text-anchor: middle;
     }
     .eyebrow {
       font-family: "AtQuick", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 11.5px;
+      font-size: 11.4px;
       font-weight: 700;
-      letter-spacing: 3.1px;
-      fill: #38C6F0;
+      letter-spacing: 3.2px;
+      fill: #38C8F2;
     }
     .name-shadow {
       font-family: "AtKuaiLe", "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 44px;
       font-weight: 400;
       letter-spacing: 9px;
-      fill: #104059;
-      stroke: #104059;
+      fill: #0F405A;
+      stroke: #0F405A;
       stroke-width: 1.6;
       stroke-linejoin: round;
       paint-order: stroke;
@@ -51,63 +64,63 @@
       font-size: 13.0px;
       font-weight: 400;
       letter-spacing: 0.35px;
-      fill: #BED0DF;
+      fill: #C0D3E2;
       text-anchor: middle;
     }
     .tag-en {
       font-family: "AtQuick", "Quicksand", sans-serif;
       font-size: 12.6px;
       font-weight: 700;
-      fill: #75DDF9;
+      fill: #7EE1FC;
     }
   </style>
 
-  <!-- Signature amashiro-inspired half-peeking cat-ear 'PROFILE' watermark crest -->
-  <g clip-path="url(#wm-clip)" opacity="0.92">
+  <!-- Signature etched cat-ear PROFILE crest (legible in both Light & Dark!) -->
+  <g clip-path="url(#wm-clip)">
     <text x="184" y="26" class="wm">PROFILE</text>
-    <!-- Cute tiny cat ears perched centered above the 'O' -->
-    <path d="M152.3,8.5 L155.0,2.5 L159.0,6.8 Z" fill="#15283C"/>
-    <path d="M169.0,8.5 L166.3,2.5 L162.3,6.8 Z" fill="#15283C"/>
+    <path d="M152.3,8.5 L155.0,2.5 L159.0,6.8 Z" fill="url(#wm-grad)"/>
+    <path d="M169.0,8.5 L166.3,2.5 L162.3,6.8 Z" fill="url(#wm-grad)"/>
   </g>
-  <path d="M108,24 Q180,18 252,24" fill="none" stroke="#1B2F43" stroke-width="1" stroke-linecap="round"/>
+  <line x1="94" y1="24" x2="266" y2="24" stroke="url(#crest-rule)" stroke-width="1"/>
 
-  <!-- Wide-tracked rounded sky-cyan subtitle -->
-  <text x="167" y="42" class="eyebrow" text-anchor="end">Bailong</text>
-  <g transform="translate(180, 38)" fill="#38C6F0">
+  <text x="167" y="43" class="eyebrow" text-anchor="end">Bailong</text>
+  <g transform="translate(180, 39)" fill="#38C8F2">
     <path d="M0,-5.5 C0.6,-1.8 1.8,-0.6 5.5,0 C1.8,0.6 0.6,1.8 0,5.5 C-0.6,1.8 -1.8,0.6 -5.5,0 C-1.8,-0.6 -0.6,-1.8 0,-5.5 Z">
       <animate attributeName="opacity" values="0.5;1;0.5" dur="3.2s" repeatCount="indefinite"/>
     </path>
   </g>
-  <text x="193" y="42" class="eyebrow" text-anchor="start">Hakuryu</text>
+  <text x="193" y="43" class="eyebrow" text-anchor="start">Hakuryu</text>
 
-  <!-- Left balancing trio of pastel sunlit bubbles (cyan + mint + blush) -->
-  <circle cx="80" cy="76" r="5.6" fill="#132D42" stroke="#38C6F0" stroke-width="1.1" opacity="0.9"/>
-  <circle cx="66" cy="63" r="3.2" fill="#F49EC0" opacity="0.72"/>
-  <circle cx="94" cy="86" r="2.6" fill="#3CDCC6" opacity="0.72"/>
-  <g transform="translate(95, 59) scale(0.76)" fill="#38C6F0" opacity="0.85">
+  <!-- Left balancing trio of pastel sunlit bubbles -->
+  <circle cx="80" cy="76" r="5.6" fill="#122E44" stroke="#38C8F2" stroke-width="1.1" opacity="0.9"/>
+  <circle cx="66" cy="63" r="3.1" fill="#F49EC0" opacity="0.72"/>
+  <circle cx="94" cy="86" r="2.6" fill="#38DFC6" opacity="0.72"/>
+  <g transform="translate(95, 59) scale(0.76)" fill="#38C8F2" opacity="0.85">
     <path d="M0,-5.5 C0.6,-1.8 1.8,-0.6 5.5,0 C1.8,0.6 0.6,1.8 0,5.5 C-0.6,1.8 -1.8,0.6 -5.5,0 C-1.8,-0.6 -0.6,-1.8 0,-5.5 Z"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.8s" repeatCount="indefinite"/></path>
   </g>
 
-  <!-- Plump bolded hand-crafted display wordmark with crisp 3D sky offset shadow -->
-  <text x="186.5" y="95" class="name-shadow">白龙</text>
-  <text x="184" y="92.5" class="name">白龙</text>
+  <text x="186.5" y="96" class="name-shadow">白龙</text>
+  <text x="184" y="93.5" class="name">白龙</text>
 
-  <!-- Right floating cute 3-eyed black cat -->
   <g transform="translate(282, 72) scale(0.76)">
     <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.9s" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -3.8;0 0" dur="3.0s" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95" repeatCount="indefinite"/>
       <path d="M-19,-4 L-15,-20 L-5,-12 Q0,-14 5,-12 L15,-20 L19,-4 C23,8 17,18 0,18 C-17,18 -23,8 -19,-4 Z"
-            fill="#1B2533" stroke="#496885" stroke-width="1.2"/>
-      <ellipse cx="-10" cy="17.5" rx="3.4" ry="2.2" fill="#1B2533"/>
-      <ellipse cx="10" cy="17.5" rx="3.4" ry="2.2" fill="#1B2533"/>
+            fill="url(#mhcat-body)" stroke="#547799" stroke-width="1.15"/>
+      <!-- Subtle specular crown sheen on glossy obsidian seal -->
+      <path d="M-11,-9 Q0,-12.5 11,-9" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.22"/>
+      <ellipse cx="-10" cy="17.5" rx="3.4" ry="2.2" fill="#151D29"/>
+      <ellipse cx="10" cy="17.5" rx="3.4" ry="2.2" fill="#151D29"/>
       <circle cx="-10.5" cy="2.5" r="4.1" fill="none" stroke="#5CE1FF" stroke-width="2.1"/>
       <circle cx="0" cy="1.8" r="4.3" fill="none" stroke="#A6F5D2" stroke-width="2.1"/>
       <circle cx="10.5" cy="2.5" r="4.1" fill="none" stroke="#F8B4D9" stroke-width="2.1"/>
+      <circle cx="-11.7" cy="1.2" r="0.9" fill="#FFFFFF" opacity="0.82"/>
+      <circle cx="-1.2" cy="0.5" r="0.9" fill="#FFFFFF" opacity="0.82"/>
+      <circle cx="9.3" cy="1.2" r="0.9" fill="#FFFFFF" opacity="0.82"/>
     </g>
   </g>
 
-  <!-- Editorial poetic tagline folded cleanly into hero -->
-  <circle cx="14" cy="121" r="1.6" fill="#38C6F0" opacity="0.55"/>
-  <text x="180" y="125" class="tagline">让 <tspan class="tag-en">Agent</tspan> 记得走过的路，也让工具安静地解决问题。</text>
-  <circle cx="346" cy="121" r="1.6" fill="#F49EC0" opacity="0.55"/>
+  <circle cx="14" cy="122" r="1.5" fill="#38C8F2" opacity="0.55"/>
+  <text x="180" y="126" class="tagline">让 <tspan class="tag-en">Agent</tspan> 记得走过的路，也让工具安静地解决问题。</text>
+  <circle cx="346" cy="122" r="1.5" fill="#F49EC0" opacity="0.55"/>
 </svg>

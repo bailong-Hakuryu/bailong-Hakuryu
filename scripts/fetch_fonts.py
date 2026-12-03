@@ -94,12 +94,12 @@ FONT_SPECS: dict[str, dict[str, str]] = {
         "weight": "400",
         "text": "正在做的事足迹与统计",
     },
-    # Profile dossier (STATUS & LIKES)
+    # Profile dossier (STATUS & LIKES + monograph micro-header & motto)
     "dossier_en": {
         "family": "Quicksand:wght@700",
         "css_name": "AtQuick",
         "weight": "700",
-        "text": "STATUSLIKESROLEFOCUSSTACKAgent&WindowsMemoryRAGEvalPythonTSC++PowerShellWin32ToolsNachoneko· ",
+        "text": "STATUSLIKESROLEFOCUSSTACKAgent&WindowsMemoryRAGEvalPythonTSC++PowerShellWin32ToolsNachonekoNO.01DOSSIER· ",
     },
     "dossier_cn": {
         "family": "LXGW Marker Gothic",
@@ -107,12 +107,12 @@ FONT_SPECS: dict[str, dict[str, str]] = {
         "weight": "400",
         "text": "开发者",
     },
-    # Profile Nacho card (ABOUT ME + speech bubble + autograph)
+    # Profile Nacho card (ABOUT ME · DAY / 03:00 + frosted bio + autograph)
     "nacho_en": {
         "family": "Quicksand:wght@700",
         "css_name": "AtQuick",
         "weight": "700",
-        "text": "ABOUTME ",
+        "text": "ABOUTMEDAY03:0· ",
     },
     "nacho_cn": {
         "family": "ZCOOL XiaoWei",
@@ -120,17 +120,15 @@ FONT_SPECS: dict[str, dict[str, str]] = {
         "weight": "400",
         "text": (
             "你好，我是白龙"
-            "比起堆叠功能，更在意系统"
-            "能否真正复用过去的经验，"
-            "也偏爱原生、克制、随时可"
-            "回退的工具与清亮猫系世界。"
+            "比起堆叠功能，更在意系统能否真正复用过去的经验，"
+            "也偏爱原生、克制、随时可回退的工具与清亮猫系世界。"
         ),
     },
     "nacho_mono": {
         "family": "JetBrains Mono:wght@500",
         "css_name": "AtMono",
         "weight": "500",
-        "text": "Context first · Evidence driven · Reversible",
+        "text": "NO. 01 · DOSSIER Context first · Evidence driven · Reversible",
     },
     "nacho_sign": {
         "family": "Caveat:wght@600",
@@ -155,7 +153,10 @@ FONT_SPECS: dict[str, dict[str, str]] = {
         "family": "JetBrains Mono:wght@500",
         "css_name": "AtMono",
         "weight": "500",
-        "text": "Agent Memory · RAG · Zero-Dependency Win32 API · NTFS ACL · PowerShell",
+        "text": (
+            "01 / MEMORY 02 / WIN32 03 / HARNESS 04 / DESKTOP "
+            "Agent Memory · RAG · Zero-Dependency Win32 API · NTFS ACL · PowerShell"
+        ),
     },
     "work_erii_cn": {
         "family": "LXGW Marker Gothic",
@@ -256,6 +257,7 @@ def main() -> None:
     import sys
 
     force = "--force" in sys.argv
+    only_keys = {a for a in sys.argv[1:] if not a.startswith("-")}
     out: dict[str, dict[str, str]] = (
         json.loads(OUT_PATH.read_text(encoding="utf-8"))
         if OUT_PATH.exists() and not force
@@ -263,7 +265,8 @@ def main() -> None:
     )
     total_raw = 0
     for key, spec in FONT_SPECS.items():
-        if key in out and out[key].get("family") == spec["family"] and not force:
+        should_fetch = force or (key not in out) or (key in only_keys)
+        if not should_fetch:
             raw_len = len(base64.b64decode(out[key]["woff2_b64"]))
             total_raw += raw_len
             continue
