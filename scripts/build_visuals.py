@@ -1064,7 +1064,7 @@ def build_profile_nacho_svg(theme_key: str, plate_uri: str) -> str:
   <text x="316" y="224" class="sign" text-anchor="end">Insp. Nachoneko</text>
   <g transform="translate(323.5, 221)" fill="{t["sakura"]}" opacity="0.92"><path d="{HEART}"/></g>
   <text x="34" y="248" class="bio">比起堆叠功能，更在意系统能否真正复用过去的经验，</text>
-  <text x="34" y="268" class="bio">也偏爱原生、克制、随时可回退的工具与清亮猫系世界。</text>
+  <text x="34" y="268" class="bio">也偏爱原生、克制、随时可撤销的工具与清亮猫系世界。</text>
 </svg>
 '''
 
@@ -1171,7 +1171,7 @@ def build_signoff_svg(theme_key: str, sticker_uri: str) -> str:
     """Colophon Signoff (360x114): Material A frosted speech capsule + grounded Day (#39) / 3AM Night (#52) Nacho & Hennyano."""
     t = THEMES[theme_key]
     is_dark = theme_key == "dark"
-    ff = font_face_css("signoff_sub", "signoff_main")
+    ff = font_face_css("signoff_sub", "signoff_main", "signoff_kana")
     defs_mat = svg_card_defs("sg", t, 12, 16, 232, 74, 16, t["cyan"], is_dark)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="114" viewBox="0 0 360 114" role="img" aria-label="谢谢你路过这间小小的代码房间，またね，下一段记忆见">
@@ -1185,7 +1185,7 @@ def build_signoff_svg(theme_key: str, sticker_uri: str) -> str:
   <style>
 {ff}
     .b-sub {{ font-family: "AtXiaoWei", "ZCOOL XiaoWei", serif; font-size: 11.4px; font-weight: 400; letter-spacing: 0.35px; fill: {t["muted"]}; text-anchor: middle; }}
-    .b-main {{ font-family: "AtKuaiLe", "ZCOOL KuaiLe", sans-serif; font-size: 17.0px; font-weight: 400; letter-spacing: 1.1px; fill: {t["ink"]}; stroke: {t["ink"]}; stroke-width: 0.55; stroke-linejoin: round; paint-order: stroke; text-anchor: middle; }}
+    .b-main {{ font-family: "AtKuaiLe", "AtYusei", "ZCOOL KuaiLe", sans-serif; font-size: 17.0px; font-weight: 400; letter-spacing: 1.1px; fill: {t["ink"]}; stroke: {t["ink"]}; stroke-width: 0.55; stroke-linejoin: round; paint-order: stroke; text-anchor: middle; }}
   </style>
 
   <!-- Material A Colophon Speech Capsule -->

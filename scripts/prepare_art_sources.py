@@ -116,8 +116,9 @@ def main() -> None:
         im = Image.open(p)
         print(f"SAVED {p}: {im.size} {im.mode} ({p.stat().st_size // 1024} KB)")
 
-    # Quick side-by-side visual proof of Day vs 3AM Night portrait crops & banner grading into scratch/
-    scratch = Path(r"C:\Users\ROG\.gemini\antigravity\brain\3cf56204-5835-4ce0-9520-1c917fb58f33\scratch")
+    # Quick side-by-side visual proof of Day vs 3AM Night portrait crops & banner grading (.preview/ is git-ignored)
+    scratch = Path(".preview")
+    scratch.mkdir(parents=True, exist_ok=True)
     night_graded = add_film_grain(grade_night_studio(night_crop, strength=0.88, vignette=0.22), sigma=3.0)
     day_graded = add_film_grain(ImageEnhance.Brightness(day_crop).enhance(1.03), sigma=2.4)
 

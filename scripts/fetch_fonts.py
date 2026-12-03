@@ -121,7 +121,7 @@ FONT_SPECS: dict[str, dict[str, str]] = {
         "text": (
             "你好，我是白龙"
             "比起堆叠功能，更在意系统能否真正复用过去的经验，"
-            "也偏爱原生、克制、随时可回退的工具与清亮猫系世界。"
+            "也偏爱原生、克制、随时可撤销的工具与清亮猫系世界。"
         ),
     },
     "nacho_mono": {
@@ -162,7 +162,7 @@ FONT_SPECS: dict[str, dict[str, str]] = {
         "family": "LXGW Marker Gothic",
         "css_name": "AtMarker",
         "weight": "400",
-        "text": "双轨长期记忆引擎，覆盖经验回想与印象整合，让LLMAgent在后续任务中直接复用过去经验。· ",
+        "text": "双轨长期记忆引擎·AgentMemory覆盖经验回想与印象整合，让LLM在后续任务中直接复用过去经验。 ",
     },
     "work_updatelock_cn": {
         "family": "LXGW Marker Gothic",
@@ -194,6 +194,13 @@ FONT_SPECS: dict[str, dict[str, str]] = {
         "css_name": "AtKuaiLe",
         "weight": "400",
         "text": "またね，下一段记忆见",
+    },
+    # ZCOOL KuaiLe ships no kana, so またね falls through to this marker-style Japanese face
+    "signoff_kana": {
+        "family": "Yusei Magic",
+        "css_name": "AtYusei",
+        "weight": "400",
+        "text": "またね",
     },
     # Stats cards (generate_stats.py — runs offline in GitHub Actions!)
     "stats_ov_hd": {
